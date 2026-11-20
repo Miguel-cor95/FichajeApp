@@ -8,6 +8,18 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 
 ---
 
+## Origen de la idea (apartado 1.1 de la memoria)
+
+- Inspirada en el **teletrabajo**: la jornada suele empezar con un mensaje por **Teams** o **WhatsApp** ("buenos días, empiezo"), que no queda como registro horario. La idea es fichar con ese mismo gesto.
+- Según el alumno, Teams y WhatsApp son las más usadas en España; Telegram y Slack, en menor medida.
+- Datos que lo apoyan:
+  - WhatsApp: 94 % de penetración mensual entre internautas (IAB Spain, Estudio de Redes Sociales 2026).
+  - Teletrabajo: 1 de cada 4 ocupados teletrabaja, 19 % híbrido y 6 % remoto (VI Radiografía del Teletrabajo de InfoJobs, 2026, vía MuyPymes).
+  - Ley 10/2021 de trabajo a distancia, art. 14: el registro horario también es obligatorio en teletrabajo (inicio y fin de jornada).
+- ❓ Sin dato fiable todavía sobre el uso de Teams y Slack en empresas españolas.
+
+---
+
 ## Herramientas y tecnologías
 
 ### Control de versiones y gestión
@@ -82,6 +94,9 @@ Comprobado el 20/11/2026:
 | Meta — Pricing on the WhatsApp Business Platform — https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing | Coste de la API de WhatsApp (cambio del 01/10/2026). | 20/11/2026 |
 | Microsoft — Azure AI Bot Service, Upload your custom app y M365 Developer Program (Microsoft Learn) | Coste y requisitos de acceso para un bot de Teams. | 20/11/2026 |
 | Slack — Usage limits for free workspaces — https://slack.com/help/articles/115002422943 | Límites del plan gratuito de Slack. | 20/11/2026 |
+| Ley 10/2021, de trabajo a distancia, art. 14 — https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472 | Registro horario en teletrabajo. | 20/11/2026 |
+| IAB Spain — Estudio de Redes Sociales 2026 — https://iabspain.es/iab-spain-presenta-estudio-rrss-2026/ | Uso de WhatsApp en España (94 %). | 20/11/2026 |
+| MuyPymes (datos de InfoJobs) — https://www.muypymes.com/2026/09/24/importante-teletrabajo-espana | Porcentaje de teletrabajo en España (25 %). | 20/11/2026 |
 | Plantilla de memoria y memoria de ejemplo (Campus Digitech) | Estructura y nivel esperado de la memoria. | 20/11/2026 |
 
 ---

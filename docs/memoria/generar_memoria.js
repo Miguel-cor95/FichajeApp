@@ -122,8 +122,13 @@ const contenido = [
   h1("1. Introducción"),
   p("**FichajeApp** es una aplicación para el **registro de la jornada laboral** pensada para pequeñas y medianas empresas. Los empleados fichan la entrada y la salida desde **Telegram**, una aplicación de mensajería que ya llevan en el móvil, sin tener que instalar nada nuevo ni acudir a un terminal físico. Cada empresa dispone además de un **panel web de administración** desde el que consultar y gestionar los fichajes de su plantilla."),
   p("La aplicación es **multiempresa**: varias empresas comparten la misma instalación, pero cada administrador solo puede ver y gestionar los datos de la suya."),
-  p("En esta primera versión el único canal de fichaje es Telegram. Más adelante se prevé añadir **Slack**, **Microsoft Teams** y **WhatsApp**; el apartado 12.2 explica por qué no se incluyen todavía."),
-  pending("Ampliar con la motivación personal del proyecto y el contexto en el que surge la idea."),
+  h2("1.1. Origen de la idea"),
+  p("La idea del proyecto nace de la experiencia del **teletrabajo**. Cuando se trabaja desde casa, es habitual que la jornada empiece con un mensaje en la aplicación de mensajería del equipo, normalmente **Microsoft Teams** o **WhatsApp**: un «buenos días, empiezo» que, en la práctica, marca el inicio de la jornada, pero que no queda guardado como registro horario. FichajeApp propone aprovechar ese mismo gesto: que fichar sea tan sencillo como escribir un mensaje en la aplicación que el trabajador ya tiene abierta."),
+  p("El teletrabajo tiene hoy un peso importante en España. Según la VI Radiografía del Teletrabajo de InfoJobs (2026), **uno de cada cuatro ocupados teletrabaja**: un 19 % en modalidad híbrida y un 6 % totalmente en remoto."),
+  p("En cuanto a las aplicaciones, **WhatsApp** es la más extendida: según el Estudio de Redes Sociales 2026 de IAB Spain, la utiliza el **94 % de los internautas** cada mes. En el entorno de empresa también está muy presente **Microsoft Teams**, la herramienta de comunicación de Microsoft 365, y en menor medida se usan **Telegram** y **Slack**."),
+  pending("Si se encuentra un dato fiable de uso de Teams y Slack en las empresas españolas, añadirlo aquí con su fuente."),
+  h2("1.2. Alcance de esta versión"),
+  p("El objetivo a largo plazo es que el empleado pueda fichar desde cualquiera de estas aplicaciones. Esta primera versión empieza por **Telegram**, porque su API es gratuita y permite hacer la demostración desde un PC sin publicar la aplicación en Internet. **Slack**, **Microsoft Teams** y **WhatsApp** quedan como líneas futuras: WhatsApp cobra por mensaje y Teams requiere una organización de Microsoft 365 para poder probar el bot (apartado 12.2)."),
 
   // 2
   h1("2. Justificación y marco legal"),
@@ -131,7 +136,8 @@ const contenido = [
   bullet("El registro debe incluir el **horario concreto de inicio y de finalización** de la jornada de cada trabajador."),
   bullet("La empresa debe **conservar los registros durante cuatro años**."),
   bullet("Los registros deben estar a disposición de los **trabajadores**, de sus **representantes legales** y de la **Inspección de Trabajo y Seguridad Social**."),
-  p("Muchas pequeñas empresas siguen cumpliendo esta obligación con hojas en papel o de cálculo, que son fáciles de olvidar, de modificar sin dejar rastro y difíciles de consultar. FichajeApp busca ofrecer una alternativa sencilla para el empleado y con un registro fiable para la empresa."),
+  p("La obligación alcanza también al **teletrabajo**. El **artículo 14 de la Ley 10/2021, de trabajo a distancia**, establece que el registro horario debe reflejar fielmente el tiempo que la persona que trabaja a distancia dedica a su actividad laboral, incluido el **inicio y la finalización de la jornada**."),
+  p("Muchas pequeñas empresas siguen cumpliendo esta obligación con hojas en papel o de cálculo, que son fáciles de olvidar, de modificar sin dejar rastro y difíciles de consultar. En el teletrabajo el problema es mayor, porque no hay un terminal de fichaje en la oficina y el inicio de la jornada suele quedar reducido a un mensaje informal. FichajeApp busca ofrecer una alternativa sencilla para el empleado y con un registro fiable para la empresa."),
   pending("Añadir, si se quiere, una comparativa breve con soluciones existentes en el mercado."),
 
   // 3
@@ -284,6 +290,9 @@ const contenido = [
   h1("13. Bibliografía"),
   ...[
     "Agencia Estatal Boletín Oficial del Estado. (2015). Real Decreto Legislativo 2/2015, de 23 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto de los Trabajadores (art. 34.9). https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 [Consulta: 20/11/2026]",
+    "Agencia Estatal Boletín Oficial del Estado. (2021). Ley 10/2021, de 9 de julio, de trabajo a distancia (art. 14). https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472 [Consulta: 20/11/2026]",
+    "IAB Spain. (2026). Estudio de Redes Sociales 2026. https://iabspain.es/iab-spain-presenta-estudio-rrss-2026/ [Consulta: 20/11/2026]",
+    "MuyPymes. (2026, 24 de septiembre). ¿Cómo de importante es el teletrabajo en España? [Datos de la VI Radiografía del Teletrabajo de InfoJobs]. https://www.muypymes.com/2026/09/24/importante-teletrabajo-espana [Consulta: 20/11/2026]",
     "Spring. (s. f.). Spring Boot documentation. https://docs.spring.io/spring-boot/ [Consulta: 20/11/2026]",
     "Apache Software Foundation. (s. f.). Maven Central Repository. https://repo.maven.apache.org/maven2/ [Consulta: 20/11/2026]",
     "Telegram. (s. f.). Telegram Bot API. https://core.telegram.org/bots/api [Consulta: 20/11/2026]",
