@@ -122,6 +122,7 @@ const contenido = [
   h1("1. Introducción"),
   p("**FichajeApp** es una aplicación para el **registro de la jornada laboral** pensada para pequeñas y medianas empresas. Los empleados fichan la entrada y la salida desde **Telegram**, una aplicación de mensajería que ya llevan en el móvil, sin tener que instalar nada nuevo ni acudir a un terminal físico. Cada empresa dispone además de un **panel web de administración** desde el que consultar y gestionar los fichajes de su plantilla."),
   p("La aplicación es **multiempresa**: varias empresas comparten la misma instalación, pero cada administrador solo puede ver y gestionar los datos de la suya."),
+  p("En esta primera versión el único canal de fichaje es Telegram. Más adelante se prevé añadir **Slack**, **Microsoft Teams** y **WhatsApp**; el apartado 12.2 explica por qué no se incluyen todavía."),
   pending("Ampliar con la motivación personal del proyecto y el contexto en el que surge la idea."),
 
   // 2
@@ -172,7 +173,7 @@ const contenido = [
   h2("5.1. Arquitectura"),
   p("La aplicación se organiza en tres partes que comparten el mismo lenguaje (Java) y la misma base de datos:"),
   bullet("**Núcleo:** contiene las entidades y las reglas de negocio del registro de jornada."),
-  bullet("**Bot de Telegram:** canal por el que el empleado ficha. La comunicación con Telegram se encapsula en un **adaptador aislado**, de forma que el resto de la aplicación no depende de la librería concreta que se use."),
+  bullet("**Bot de Telegram:** canal por el que el empleado ficha. La comunicación con Telegram se encapsula en un **adaptador aislado**, de forma que el resto de la aplicación no depende de la librería concreta que se use. Este mismo diseño permitirá añadir otros canales de mensajería en el futuro (apartado 12.2) sin modificar el núcleo."),
   bullet("**Panel de administración:** aplicación web, renderizada en el servidor, desde la que el administrador gestiona su empresa."),
   pending("Insertar diagrama de arquitectura."),
   h2("5.2. Modelo de datos"),
@@ -265,7 +266,19 @@ const contenido = [
   pending("Capturas de la aplicación funcionando: bot de Telegram y panel de administración."),
 
   h1("12. Conclusiones y líneas futuras"),
-  pending("Valoración final, dificultades encontradas y posibles mejoras."),
+  h2("12.1. Conclusiones"),
+  pending("Valoración final y dificultades encontradas."),
+  h2("12.2. Líneas futuras: nuevos canales de fichaje"),
+  p("Como ampliación del proyecto se prevé que los empleados puedan fichar también desde **Slack**, **Microsoft Teams** y **WhatsApp**, de modo que cada empresa use la herramienta de mensajería con la que ya trabaja. Gracias al adaptador aislado descrito en el apartado 5.1, cada nuevo canal se añadiría como un adaptador más, sin cambiar las reglas de negocio."),
+  p("Antes de incluirlos se revisaron las condiciones de uso de cada plataforma (consulta realizada el 20/11/2026):"),
+  table(["Canal", "Situación"], [
+    ["Slack", "Su API se puede usar sin coste: los espacios de trabajo gratuitos admiten hasta 10 aplicaciones. Además, el modo **Socket Mode** permite recibir los mensajes sin publicar una URL, igual que el long polling de Telegram. Es el canal más sencillo de añadir."],
+    ["Microsoft Teams", "La API en sí **no es de pago**: Teams es un canal estándar de Azure AI Bot Service, que no tiene coste. La barrera es el **acceso**: para probar el bot hace falta una organización de Microsoft 365 con Teams en la que un administrador permita subir aplicaciones propias, y el entorno de pruebas gratuito de Microsoft (Microsoft 365 Developer Program) solo está disponible para suscriptores de Visual Studio Professional o Enterprise y para socios de Microsoft. Además, Teams entrega los mensajes en una URL pública (HTTPS), por lo que la demostración no se podría hacer desde el PC como con Telegram."],
+    ["WhatsApp", "El acceso a la API (WhatsApp Cloud API de Meta) es gratuito, pero **los mensajes se cobran por unidad**. Desde el 1 de octubre de 2026, Meta cobra también los mensajes de servicio (las respuestas a mensajes que envía el usuario) a partir de los 1.000 gratuitos al mes por número de teléfono, y las plantillas, que son los mensajes que inicia la empresa (por ejemplo, un recordatorio de fichar la salida), se cobran siempre. Las tarifas dependen del país."],
+  ], [2000, CONTENT_W - 2000]),
+  caption("Tabla 9. Condiciones de los canales de mensajería previstos."),
+  p("Por estos motivos, en esta versión se mantiene Telegram como único canal, al ser gratuito, no requerir licencias y permitir la demostración sin publicar la aplicación en Internet."),
+  pending("Otras posibles mejoras."),
 
   // 13
   h1("13. Bibliografía"),
@@ -275,6 +288,12 @@ const contenido = [
     "Apache Software Foundation. (s. f.). Maven Central Repository. https://repo.maven.apache.org/maven2/ [Consulta: 20/11/2026]",
     "Telegram. (s. f.). Telegram Bot API. https://core.telegram.org/bots/api [Consulta: 20/11/2026]",
     "Lagus, R. (s. f.). TelegramBots [Repositorio de código]. GitHub. https://github.com/rubenlagus/TelegramBots [Consulta: 20/11/2026]",
+    "Meta. (s. f.). Pricing on the WhatsApp Business Platform. Meta for Developers. https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing [Consulta: 20/11/2026]",
+    "Meta. (s. f.). Upcoming pricing updates for Meta Business Agent, service and utility messages. Meta for Developers. https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages [Consulta: 20/11/2026]",
+    "Microsoft. (s. f.). Azure AI Bot Service. https://azure.microsoft.com/en-us/products/ai-services/ai-bot-service [Consulta: 20/11/2026]",
+    "Microsoft. (s. f.). Upload your custom app. Microsoft Learn. https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload [Consulta: 20/11/2026]",
+    "Microsoft. (s. f.). Join the Microsoft 365 Developer Program with a Visual Studio Professional or Enterprise subscription. Microsoft Learn. https://learn.microsoft.com/office/developer-program/join-with-visual-studio [Consulta: 20/11/2026]",
+    "Slack. (s. f.). Usage limits for free workspaces. Slack Help Center. https://slack.com/help/articles/115002422943 [Consulta: 20/11/2026]",
     "Campus Digitech. (s. f.). Plantilla de memoria del proyecto y memoria de ejemplo [Documentación interna].",
   ].map((ref) => new Paragraph({ children: [new TextRun(ref)], spacing: { after: 160, line: 300 }, indent: { left: 567, hanging: 567 } })),
 
