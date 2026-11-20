@@ -1,0 +1,72 @@
+# Notas del proyecto FichajeApp
+
+Anotaciones de trabajo para redactar la memoria (sobre todo el apartado
+**9. Herramientas y Tecnologías Utilizadas** y el **13. Bibliografía**).
+La plantilla pide explicar la **función** de cada herramienta, no solo nombrarla.
+
+Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
+
+---
+
+## Herramientas y tecnologías
+
+### Control de versiones y gestión
+
+| Herramienta | Estado | Función en el proyecto |
+|---|---|---|
+| Git | ✅ | Control de versiones del código y de la documentación. |
+| GitHub (repositorio privado `FichajeApp`) | ✅ | Alojamiento remoto del repositorio y copia de seguridad del código. Creado el 20/11/2026. |
+| GitHub Projects | ❓ | Tablero de tareas y cronograma (equivalente a Trello, válido para el apartado 8.2 Planificación). |
+
+### Asistencia y entorno de desarrollo
+
+| Herramienta | Estado | Función en el proyecto |
+|---|---|---|
+| Claude Code (entorno en la nube de Anthropic) | ✅ | Asistente de IA usado para debatir la arquitectura, comparar alternativas tecnológicas y configurar el entorno de desarrollo en la nube. |
+| Entorno en la nube "FichajeApp" (contenedor Ubuntu 24.04) | ✅ | Entorno aislado donde se clona el repositorio y se prueban las instalaciones (Java, Maven, MySQL). Creado el 20/11/2026. |
+| IDE local (IntelliJ IDEA / VS Code) | ❓ | Edición y depuración del código en el PC. |
+
+### Lenguajes y frameworks
+
+| Herramienta | Estado | Función en el proyecto |
+|---|---|---|
+| Java 21 (OpenJDK) | 📌 | Lenguaje principal de toda la aplicación (núcleo, bot y panel). |
+| Maven 3.9 | 📌 | Gestión de dependencias y construcción del proyecto. |
+| Spring Boot 4.1.3 | 📌 | Framework base: configuración, inyección de dependencias y servidor web integrado. Se fija la 4.1.3 (estable) en lugar de la 4.2.0 (recién publicada). |
+| Spring Data JPA | 📌 | Acceso a la base de datos mediante entidades y repositorios. |
+| Spring Security | 📌 | Login del administrador y control de permisos (cada administrador solo ve su empresa). |
+| Thymeleaf | 📌 | Plantillas HTML del panel de administración, renderizadas en el servidor. |
+| Flyway | 📌 | Migraciones de la base de datos: el esquema queda versionado en archivos SQL. |
+
+### Canal de mensajería
+
+| Herramienta | Estado | Función en el proyecto |
+|---|---|---|
+| Telegram Bot API (long polling) | 📌 | Canal por el que el empleado ficha entrada y salida. Long polling permite hacer la demo desde el PC sin publicar una URL. |
+| TelegramBots (módulos sin Spring) **o** API HTTP directa | ❓ | Comunicación con Telegram desde un adaptador aislado. El starter para Spring de TelegramBots declara Spring Boot 3.5.5, por eso no se usa. |
+
+### Base de datos
+
+| Herramienta | Estado | Función en el proyecto |
+|---|---|---|
+| MySQL 8 | 📌 | Base de datos relacional (empresas, empleados, fichajes, correcciones…). Probada su instalación (8.0.46) en el entorno en la nube el 20/11/2026. |
+
+### Pruebas
+
+| Herramienta | Estado | Función en el proyecto |
+|---|---|---|
+| JUnit 5 | 📌 | Pruebas automáticas de las reglas de negocio (doble entrada, actualización duplicada de Telegram, jornada abierta, medianoche, cambio de hora). |
+| Spring Boot Test + MySQL real | 📌 | Pruebas de integración, incluida la prueba de aislamiento entre dos empresas ficticias. |
+
+---
+
+## Fuentes consultadas (para la Bibliografía)
+
+| Fuente | Para qué se consultó | Fecha |
+|---|---|---|
+| Documentación de Spring Boot — https://docs.spring.io/spring-boot/ | Versiones disponibles (4.2.0 y 4.1.3). | 20/11/2026 |
+| Maven Central — https://repo.maven.apache.org/maven2/ | Versiones de Spring Boot, TelegramBots y dependencias gestionadas. | 20/11/2026 |
+| `pom.xml` del starter de TelegramBots — https://github.com/rubenlagus/TelegramBots | Compatibilidad del starter con Spring Boot (declara 3.5.5). | 20/11/2026 |
+| Telegram Bot API — https://core.telegram.org/bots/api | Funcionamiento del bot, long polling y actualizaciones. | 20/11/2026 |
+| Estatuto de los Trabajadores, art. 34.9 — https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 | Requisitos del registro de jornada (inicio y fin diarios, conservación 4 años, acceso de trabajadores, representantes e Inspección). | 20/11/2026 |
+| Plantilla de memoria y memoria de ejemplo (Campus Digitech) | Estructura y nivel esperado de la memoria. | 20/11/2026 |
