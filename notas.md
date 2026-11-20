@@ -70,3 +70,11 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 | Telegram Bot API — https://core.telegram.org/bots/api | Funcionamiento del bot, long polling y actualizaciones. | 20/11/2026 |
 | Estatuto de los Trabajadores, art. 34.9 — https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 | Requisitos del registro de jornada (inicio y fin diarios, conservación 4 años, acceso de trabajadores, representantes e Inspección). | 20/11/2026 |
 | Plantilla de memoria y memoria de ejemplo (Campus Digitech) | Estructura y nivel esperado de la memoria. | 20/11/2026 |
+
+---
+
+## Entrega
+
+- **El código fuente se puede entregar como anexo o como archivo aparte** (no hace falta pegarlo entero en la memoria). Indicado por el alumno el 20/11/2026.
+- En el apartado **10. Desarrollo del Proyecto** la plantilla pide capturas de las partes **más relevantes** del código con la explicación de su lógica; el resto del código va en el anexo o en el archivo aparte.
+- ❓ Por confirmar con el tutor: formato de la entrega del código (ZIP, enlace al repositorio de GitHub, o anexo dentro del PDF) y fecha límite (14/01/2027; objetivo de entrega: finales de diciembre).
