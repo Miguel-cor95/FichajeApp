@@ -24,7 +24,7 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 |---|---|---|
 | Claude Code (entorno en la nube de Anthropic) | ✅ | Asistente de IA usado para debatir la arquitectura, comparar alternativas tecnológicas y configurar el entorno de desarrollo en la nube. |
 | Entorno en la nube "FichajeApp" (contenedor Ubuntu 24.04) | ✅ | Entorno aislado donde se clona el repositorio y se prueban las instalaciones (Java, Maven, MySQL). Creado el 20/11/2026. |
-| IDE local (IntelliJ IDEA / VS Code) | ❓ | Edición y depuración del código en el PC. |
+| Visual Studio Code (con extensiones de Java y Spring Boot) | 📌 | Editor para escribir, ejecutar y depurar el código en el PC. |
 
 ### Lenguajes y frameworks
 
