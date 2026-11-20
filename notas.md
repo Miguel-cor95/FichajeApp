@@ -16,7 +16,7 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 |---|---|---|
 | Git | ✅ | Control de versiones del código y de la documentación. |
 | GitHub (repositorio privado `FichajeApp`) | ✅ | Alojamiento remoto del repositorio y copia de seguridad del código. Creado el 20/11/2026. |
-| GitHub Projects | ❓ | Tablero de tareas y cronograma (equivalente a Trello, válido para el apartado 8.2 Planificación). |
+| GitHub Projects | 📌 | Tablero de tareas y cronograma del proyecto (equivalente a Trello, válido para el apartado 8.2 Planificación). Se usará para la captura del cronograma de la memoria. |
 
 ### Asistencia y entorno de desarrollo
 
