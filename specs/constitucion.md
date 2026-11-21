@@ -4,7 +4,7 @@ Principios que no cambian de una especificación a otra. Si una especificación 
 plan los contradice, manda la constitución; para cambiarla hay que hacerlo de forma
 explícita, subiendo la versión y anotando el motivo al final.
 
-**Versión 1.0** · 21/11/2026 · ✅ Aprobada
+**Versión 1.1** · 21/11/2026 · ✅ Aprobada
 
 ---
 
@@ -99,6 +99,19 @@ Cada decisión se anota en `notas.md`. Si algo cambia durante el desarrollo, pri
 se actualiza la especificación o el plan, y después el código. La memoria se
 alimenta de estos documentos.
 
+## XIII. Programación segura
+
+Reglas que cumple todo el código, sea cual sea la especificación:
+
+- En las plantillas Thymeleaf se usa siempre el texto escapado (`th:text`), nunca
+  `th:utext`.
+- Las consultas usan parámetros de JPA; nunca se construye SQL concatenando texto.
+- La empresa se toma siempre de la sesión del administrador, nunca de un parámetro
+  que llega del navegador.
+- Nunca se registran en los logs las URLs de Telegram, porque llevan el token dentro.
+- La aplicación se conecta a MySQL con un usuario propio con los permisos justos,
+  nunca con root.
+
 ---
 
 ## Historial de cambios
@@ -106,3 +119,4 @@ alimenta de estos documentos.
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 21/11/2026 | Primera versión, a partir de las decisiones del 20/11/2026. Aprobada el mismo día. |
+| 1.1 | 21/11/2026 | Se añade el art. XIII (programación segura) tras la revisión de seguridad. |

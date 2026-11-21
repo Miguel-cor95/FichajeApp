@@ -3,6 +3,7 @@
 - **Estado:** ✅ aprobada el 21/11/2026. Siguiente paso: `plan.md` (22/11/2026).
 - **Fecha:** 21/11/2026
 - **Fuentes:** `notas.md`, `planificacion.md`, borrador de la memoria y decisiones del 20/11/2026.
+- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1.
 
 > Este documento dice **qué** hace la aplicación y **por qué**. El **cómo** (clases,
 > tablas, librerías) irá en `plan.md`. Las decisiones que se tomaron al pulirla están
@@ -139,6 +140,7 @@ su código y el empleado se vincula con él (HU-01).
 
 1. **Dados** un usuario y una contraseña correctos, **entonces** entro al panel y solo veo
    mi empresa. Si son incorrectos, el mensaje de error no dice cuál de los dos falla.
+   Tras 5 intentos fallidos seguidos, la cuenta queda bloqueada 15 minutos (RN-16).
 2. **Cuando** doy de alta un empleado con nombre y apellidos, **entonces** aparece en
    la lista como «sin vincular».
 3. **Cuando** genero un código, **entonces** veo el código, su caducidad y el enlace
@@ -149,6 +151,13 @@ su código y el empleado se vincula con él (HU-01).
 5. **Cuando** doy de baja a un empleado, **entonces** ya no puede fichar y sus datos se
    conservan. No existe la opción de borrar.
 6. **Cuando** cierro la sesión, **entonces** hay que volver a iniciarla para entrar.
+7. **Dados** 30 minutos sin actividad en el panel, **entonces** la sesión se cierra sola.
+8. **Cuando** un empleado se vincula, **entonces** veo en su ficha el nombre de la cuenta
+   de Telegram y la fecha y hora de la vinculación, y puedo desvincularla si no la
+   reconozco (RF-21).
+9. *(P2)* **Cuando** doy de alta, edito o doy de baja a un empleado, genero un código,
+   desvinculo una cuenta o exporto datos, **entonces** queda anotado quién lo hizo y
+   cuándo (RF-22).
 
 ### HU-05 · Consultar los fichajes de mi empresa — Administrador · P1
 
@@ -249,6 +258,8 @@ registro siga siendo fiable.
 | RF-18 | Avisar al empleado por el bot cuando se corrige uno de sus fichajes. | HU-08 | P2 |
 | RF-19 | Consultar el historial de los últimos 30 días (`/historial`). | HU-08 | P2 |
 | RF-20 | Avisar al empleado cuando uno de sus tramos pasa a pendiente de salida. | HU-09 | P2 |
+| RF-21 | Mostrar en la ficha del empleado la cuenta de Telegram vinculada (su nombre visible) y la fecha y hora de la vinculación. | HU-04 | P1 |
+| RF-22 | Registrar las acciones del administrador (altas, ediciones, bajas, códigos generados, desvinculaciones y exportaciones) con su autor y su fecha. | HU-04 | P2 |
 
 ## 6. Reglas de negocio
 
@@ -270,9 +281,11 @@ el resto han salido al especificar. En la memoria están en el apartado 4.5.
 | RN-10 | **Coherencia de las correcciones** | Después de una corrección: cada salida es posterior a su entrada, no hay tramos solapados del mismo empleado, no hay nada en el futuro y hay como mucho un tramo abierto. El motivo es obligatorio. |
 | RN-11 | **Aislamiento entre empresas** | Un administrador solo ve y modifica datos de su empresa. Pedir un recurso de otra empresa (por ejemplo, cambiando el identificador en la URL) responde igual que si no existiera. |
 | RN-12 | **Código de vinculación** | 8 caracteres, un solo uso, caduca a las 24 horas. Generar uno nuevo anula el anterior. Máximo 5 intentos fallidos por cuenta de Telegram cada 15 minutos. |
-| RN-13 | **Una cuenta, un empleado** | Una cuenta de Telegram se vincula a un solo empleado en toda la instalación. |
+| RN-13 | **Una cuenta, un empleado** | Una cuenta de Telegram se vincula a un solo empleado en toda la instalación. La cuenta se identifica por su identificador numérico de usuario, nunca por su alias, que el usuario puede cambiar. |
 | RN-14 | **Baja y desvinculación** | Un empleado dado de baja o desvinculado no puede fichar. Sus registros se conservan. |
 | RN-15 | **Conservación** | En esta versión no se borra ningún registro. La purga pasados los cuatro años queda como trabajo futuro. |
+| RN-16 | **Bloqueo del inicio de sesión** | 5 intentos fallidos seguidos sobre una misma cuenta de administrador la bloquean 15 minutos. El mensaje de error sigue siendo genérico. |
+| RN-17 | **Fórmulas en el CSV** *(P2)* | Un valor que empiece por `=`, `+`, `-` o `@` se exporta precedido de un apóstrofo, para que la hoja de cálculo no lo ejecute como fórmula. |
 
 ## 7. Requisitos no funcionales
 
@@ -281,9 +294,9 @@ el resto han salido al especificar. En la memoria están en el apartado 4.5.
 | RNF-01 | **Aislamiento:** se verifica con una prueba de integración con dos empresas ficticias que cubre todas las pantallas del panel, incluido el acceso con identificadores de la otra empresa. |
 | RNF-02 | **Horas correctas:** las horas se muestran siempre en hora local y las duraciones son correctas a medianoche y en los cambios de hora (RN-05, RN-06). |
 | RNF-03 | **Trazabilidad:** a partir del historial se puede reconstruir cada fichaje y todas sus correcciones. |
-| RNF-04 | **Seguridad del panel:** contraseñas guardadas con un hash, nunca en claro; formularios protegidos frente a CSRF; cierre de sesión. |
+| RNF-04 | **Seguridad del panel:** contraseñas guardadas con un hash, nunca en claro; formularios protegidos frente a CSRF; cierre de sesión, y cierre automático tras 30 minutos de inactividad. |
 | RNF-05 | **Secretos:** el token del bot y las credenciales de la base de datos no están en el repositorio. |
-| RNF-06 | **Privacidad (RGPD):** del empleado solo se guardan los datos necesarios: nombre, apellidos, el identificador de su cuenta de Telegram y, si la empresa lo usa, un identificador interno. Ni teléfono ni ubicación. Al vincularse recibe un aviso breve de privacidad. |
+| RNF-06 | **Privacidad (RGPD):** del empleado solo se guardan los datos necesarios: nombre, apellidos, el identificador de su cuenta de Telegram, el nombre visible de esa cuenta al vincularse (para que el administrador la reconozca) y, si la empresa lo usa, un identificador interno. Ni teléfono ni ubicación. Al vincularse recibe un aviso breve de privacidad. |
 | RNF-07 | **Usabilidad del bot:** fichar es un toque desde los botones; la respuesta llega en menos de 3 segundos en condiciones normales; textos en español y horas en formato 24 h. |
 | RNF-08 | **Demostración local:** el bot funciona sin publicar ninguna URL en Internet y el panel se sirve desde el propio PC. |
 | RNF-09 | **Calidad:** cada RN tiene al menos una prueba automática y el esquema de la base de datos está versionado. |
@@ -295,11 +308,12 @@ el resto han salido al especificar. En la memoria están en el apartado 4.5.
 Sin detalle técnico; las tablas y columnas van en el plan.
 
 - **Empresa:** nombre y zona horaria.
-- **Administrador:** pertenece a una empresa; usuario y contraseña.
+- **Administrador:** pertenece a una empresa; usuario, contraseña e intentos fallidos de inicio de sesión.
 - **Empleado:** pertenece a una empresa; nombre, apellidos, identificador interno opcional y estado (activo o de baja).
-- **Vinculación:** une un empleado con una cuenta de Telegram; fechas de alta y de fin.
+- **Vinculación:** une un empleado con una cuenta de Telegram; nombre visible de la cuenta y fechas de alta y de fin.
 - **Código de vinculación:** para un empleado; caducidad y si ya se usó.
 - **Fichaje:** de un empleado; tipo (entrada o salida), instante y origen (bot o corrección).
+- **Registro de acciones** *(P2)*: acción, administrador, fecha y elemento afectado.
 - **Corrección:** sobre un fichaje (o añadiendo uno); tipo, valor anterior, valor nuevo, motivo, autor y fecha.
 
 ## 9. Criterios de éxito
@@ -326,6 +340,14 @@ Sin detalle técnico; las tablas y columnas van en el plan.
 - Purga automática de registros a los cuatro años.
 - Publicación en Internet: la demostración es local.
 - Otros idiomas.
+
+### 10.1. Limitaciones de seguridad aceptadas
+
+- **Sin HTTPS en la demostración:** el panel se sirve en local. Publicarlo exigiría HTTPS.
+- **Telegram es un tercero:** los chats con bots no tienen cifrado de extremo a extremo,
+  así que Telegram ve los mensajes. Por eso el bot solo intercambia horas y totales.
+- **Fichar por otro:** un compañero podría fichar desde el móvil de otro. Evitarlo
+  exigiría geolocalización o biometría, que quedan fuera de alcance.
 
 ---
 
