@@ -7,7 +7,7 @@ const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
   Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
-  LevelFormat, TableOfContents, PageBreak, Footer, Header, PageNumber,
+  LevelFormat, TableOfContents, PageBreak, Footer, Header, PageNumber, ImageRun,
 } = require("docx");
 
 const FONT = "Calibri";
@@ -71,8 +71,24 @@ function table(headers, rows, widths) {
   });
 }
 
+let nTabla = 0, nFigura = 0;
 const caption = (text) =>
   new Paragraph({ children: [new TextRun({ text, italics: true, size: 18, color: "595959" })], spacing: { before: 60, after: 240 }, alignment: AlignmentType.CENTER });
+
+const tcap = (text) => caption(`Tabla ${++nTabla}. ${text}`);
+const fcap = (text) => caption(`Figura ${++nFigura}. ${text}`);
+
+// Imagen centrada, ajustada a un ancho en píxeles.
+function img(file, widthPx) {
+  const data = fs.readFileSync(path.join(__dirname, "img", file));
+  const w = data.readUInt32BE(16), h = data.readUInt32BE(20); // cabecera PNG
+  return new Paragraph({
+    alignment: AlignmentType.CENTER,
+    keepNext: true,
+    spacing: { before: 120 },
+    children: [new ImageRun({ type: "png", data, transformation: { width: widthPx, height: Math.round(h * widthPx / w) } })],
+  });
+}
 
 // ---------- Portada ----------
 
@@ -172,7 +188,7 @@ const contenido = [
     ],
     [2800, CONTENT_W - 2800]
   ),
-  caption("Tabla 1. Reglas de negocio identificadas."),
+  tcap("Reglas de negocio identificadas."),
   pending("Explicar cómo se resuelve cada caso cuando esté implementado."),
 
   h1("5. Diseño de la aplicación"),
@@ -201,20 +217,41 @@ const contenido = [
   // 8
   h1("8. Gestión del proyecto"),
   h2("8.1. Metodología"),
-  pending("Describir la metodología de trabajo seguida."),
+  p("El proyecto se organiza en **seis fases**: análisis, diseño, implementación, pruebas, documentación, y despliegue y evaluación. Las fases no son estrictamente secuenciales: las pruebas empiezan mientras todavía se está implementando, y la documentación se redacta en paralelo durante todo el proyecto, a medida que se completa cada fase."),
+  p("Cada fase se registra como una incidencia (issue) del repositorio de GitHub y se sigue desde **GitHub Projects**."),
+  pending("Ampliar la descripción de la metodología si la plantilla lo pide."),
   h2("8.2. Planificación"),
-  p("La planificación y el seguimiento de las tareas se realizan con **GitHub Projects**, el tablero integrado en el propio repositorio del proyecto. Permite organizar las tareas por estado (pendiente, en curso, terminada) y visualizarlas en forma de cronograma."),
+  p("La planificación y el seguimiento de las tareas se realizan con **GitHub Projects**, el tablero integrado en el propio repositorio del proyecto. Permite organizar las tareas por estado (pendiente, en curso, terminada) y visualizarlas en forma de cronograma. La Tabla 2 resume las fechas de cada fase."),
+  table(
+    ["Fase", "Inicio", "Fin"],
+    [
+      ["1. Análisis", "21/11/2026", "21/11/2026"],
+      ["2. Diseño", "22/11/2026", "23/11/2026"],
+      ["3. Implementación", "24/11/2026", "01/12/2026"],
+      ["4. Pruebas", "26/11/2026", "02/12/2026"],
+      ["5. Documentación", "21/11/2026", "03/12/2026"],
+      ["6. Despliegue y evaluación", "02/12/2026", "03/12/2026"],
+    ],
+    [CONTENT_W - 4000, 2000, 2000]
+  ),
+  tcap("Fases del proyecto y sus fechas."),
   table(
     ["Hito", "Fecha"],
     [
-      ["Inicio del proyecto (creación del repositorio y del entorno)", "20/11/2026"],
-      ["Objetivo de entrega", "Finales de diciembre de 2026"],
+      ["Creación del repositorio y del entorno de desarrollo", "20/11/2026"],
+      ["Inicio de las fases del proyecto", "21/11/2026"],
+      ["Fin previsto de las fases", "03/12/2026"],
       ["Fecha límite de entrega", "14/01/2027"],
     ],
     [CONTENT_W - 2800, 2800]
   ),
-  caption("Tabla 2. Hitos del proyecto."),
-  pending("Insertar captura del cronograma de GitHub Projects."),
+  tcap("Hitos del proyecto."),
+  p("La Figura 1 muestra la vista de tabla del proyecto en GitHub Projects, con cada fase agrupada y sus fechas de inicio y fin."),
+  img("planificacion_tabla.png", 520),
+  fcap("Vista de tabla de las fases en GitHub Projects."),
+  p("La Figura 2 muestra el cronograma (vista Roadmap), donde se aprecia la duración de cada fase y cómo se solapan la implementación, las pruebas y la documentación."),
+  img("planificacion_cronograma.png", 600),
+  fcap("Cronograma del proyecto en GitHub Projects."),
 
   // 9
   h1("9. Herramientas y Tecnologías Utilizadas"),
@@ -225,14 +262,14 @@ const contenido = [
     ["GitHub", "Alojamiento remoto del repositorio privado FichajeApp y copia de seguridad del código."],
     ["GitHub Projects", "Tablero de tareas y cronograma del proyecto (apartado 8.2)."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 3. Herramientas de control de versiones y gestión."),
+  tcap("Herramientas de control de versiones y gestión."),
   h2("9.2. Asistencia y entorno de desarrollo"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Claude Code (Anthropic)", "Asistente de inteligencia artificial utilizado para debatir la arquitectura, comparar alternativas tecnológicas y configurar el entorno de desarrollo en la nube."],
     ["Entorno en la nube (contenedor Ubuntu 24.04)", "Entorno aislado donde se clona el repositorio y se prueban las instalaciones de Java, Maven y MySQL."],
     ["Visual Studio Code", "Editor, con las extensiones de Java y Spring Boot, para escribir, ejecutar y depurar el código."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 4. Herramientas de asistencia y entorno de desarrollo."),
+  tcap("Herramientas de asistencia y entorno de desarrollo."),
   h2("9.3. Lenguajes y frameworks"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Java 21 (OpenJDK)", "Lenguaje principal de toda la aplicación: núcleo, bot y panel."],
@@ -243,24 +280,24 @@ const contenido = [
     ["Thymeleaf", "Plantillas HTML del panel de administración, renderizadas en el servidor."],
     ["Flyway", "Migraciones de la base de datos: el esquema queda versionado en archivos SQL."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 5. Lenguajes y frameworks."),
+  tcap("Lenguajes y frameworks."),
   h2("9.4. Canal de mensajería"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Telegram Bot API (long polling)", "Canal por el que el empleado ficha la entrada y la salida. El modo long polling permite que la aplicación consulte los mensajes a Telegram, lo que hace posible la demostración desde un PC sin publicar una URL en Internet."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 6. Canal de mensajería."),
+  tcap("Canal de mensajería."),
   pending("Decidir si la comunicación con Telegram se hace con la librería TelegramBots (módulos sin Spring) o llamando directamente a la API HTTP. El starter de TelegramBots para Spring no se usa porque declara Spring Boot 3.5.5, incompatible con la versión elegida."),
   h2("9.5. Base de datos"),
   table(["Herramienta", "Función en el proyecto"], [
     ["MySQL 8", "Base de datos relacional que almacena empresas, empleados, fichajes y correcciones. Su instalación (versión 8.0.46) se probó en el entorno en la nube."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 7. Base de datos."),
+  tcap("Base de datos."),
   h2("9.6. Pruebas"),
   table(["Herramienta", "Función en el proyecto"], [
     ["JUnit 5", "Pruebas automáticas de las reglas de negocio: doble entrada, actualización duplicada de Telegram, jornada abierta, medianoche y cambio de hora."],
     ["Spring Boot Test + MySQL", "Pruebas de integración contra una base de datos real, incluida la prueba de aislamiento entre dos empresas ficticias."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 8. Herramientas de pruebas."),
+  tcap("Herramientas de pruebas."),
 
   // 10
   h1("10. Desarrollo del Proyecto"),
@@ -282,7 +319,7 @@ const contenido = [
     ["Microsoft Teams", "La API en sí **no es de pago**: Teams es un canal estándar de Azure AI Bot Service, que no tiene coste. La barrera es el **acceso**: para probar el bot hace falta una organización de Microsoft 365 con Teams en la que un administrador permita subir aplicaciones propias, y el entorno de pruebas gratuito de Microsoft (Microsoft 365 Developer Program) solo está disponible para suscriptores de Visual Studio Professional o Enterprise y para socios de Microsoft. Además, Teams entrega los mensajes en una URL pública (HTTPS), por lo que la demostración no se podría hacer desde el PC como con Telegram."],
     ["WhatsApp", "El acceso a la API (WhatsApp Cloud API de Meta) es gratuito, pero **los mensajes se cobran por unidad**. Desde el 1 de octubre de 2026, Meta cobra también los mensajes de servicio (las respuestas a mensajes que envía el usuario) a partir de los 1.000 gratuitos al mes por número de teléfono, y las plantillas, que son los mensajes que inicia la empresa (por ejemplo, un recordatorio de fichar la salida), se cobran siempre. Las tarifas dependen del país."],
   ], [2000, CONTENT_W - 2000]),
-  caption("Tabla 9. Condiciones de los canales de mensajería previstos."),
+  tcap("Condiciones de los canales de mensajería previstos."),
   p("Por estos motivos, en esta versión se mantiene Telegram como único canal, al ser gratuito, no requerir licencias y permitir la demostración sin publicar la aplicación en Internet."),
   pending("Otras posibles mejoras."),
 
