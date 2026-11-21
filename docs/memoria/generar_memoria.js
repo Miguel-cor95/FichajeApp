@@ -46,7 +46,7 @@ const bullet = (text) =>
 const border = { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6" };
 const borders = { top: border, bottom: border, left: border, right: border };
 
-function cell(text, width, { header = false, shade } = {}) {
+function cell(text, width, { header = false, shade, keep = false } = {}) {
   return new TableCell({
     width: { size: width, type: WidthType.DXA },
     borders,
@@ -54,18 +54,19 @@ function cell(text, width, { header = false, shade } = {}) {
       ? { fill: ACCENT, type: ShadingType.CLEAR, color: "auto" }
       : shade ? { fill: shade, type: ShadingType.CLEAR, color: "auto" } : undefined,
     margins: { top: 60, bottom: 60, left: 100, right: 100 },
-    children: [new Paragraph({ children: runs(text, header ? { bold: true, color: "FFFFFF" } : {}) })],
+    children: [new Paragraph({ keepNext: keep, children: runs(text, header ? { bold: true, color: "FFFFFF" } : {}) })],
   });
 }
 
-function table(headers, rows, widths) {
+// keep: mantiene la tabla entera en la misma página que su pie.
+function table(headers, rows, widths, { keep = false } = {}) {
   return new Table({
     width: { size: CONTENT_W, type: WidthType.DXA },
     columnWidths: widths,
     rows: [
-      new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, widths[i], { header: true })) }),
+      new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, widths[i], { header: true, keep })) }),
       ...rows.map((r, ri) =>
-        new TableRow({ children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined })) })
+        new TableRow({ children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined, keep })) })
       ),
     ],
   });
@@ -218,7 +219,10 @@ const contenido = [
   h1("8. Gestión del proyecto"),
   h2("8.1. Metodología"),
   p("El proyecto se organiza en **seis fases**: análisis, diseño, implementación, pruebas, documentación, y despliegue y evaluación. Las fases no son estrictamente secuenciales: las pruebas empiezan mientras todavía se está implementando, y la documentación se redacta en paralelo durante todo el proyecto, a medida que se completa cada fase."),
-  p("Cada fase se registra como una incidencia (issue) del repositorio de GitHub y se sigue desde **GitHub Projects**."),
+  p("Cada fase se registra como una incidencia (issue) del repositorio de GitHub (de la #3 a la #8) y se sigue desde **GitHub Projects**, donde un campo **Fase** agrupa las tareas y les asigna un color."),
+  p("Para controlar el riesgo de retraso se fijan dos puntos de control:"),
+  bullet("**Punto de control (26/11/2026):** si para ese día los fichajes no se guardan en la base de datos con sus pruebas, se recorta el alcance: el panel queda en consulta y exportación, y las correcciones pasan a líneas futuras."),
+  bullet("**Congelación del código (01/12/2026):** a partir de ese día no se añaden funcionalidades nuevas; solo se corrigen errores."),
   pending("Ampliar la descripción de la metodología si la plantilla lo pide."),
   h2("8.2. Planificación"),
   p("La planificación y el seguimiento de las tareas se realizan con **GitHub Projects**, el tablero integrado en el propio repositorio del proyecto. Permite organizar las tareas por estado (pendiente, en curso, terminada) y visualizarlas en forma de cronograma. La Tabla 2 resume las fechas de cada fase."),
@@ -240,10 +244,13 @@ const contenido = [
     [
       ["Creación del repositorio y del entorno de desarrollo", "20/11/2026"],
       ["Inicio de las fases del proyecto", "21/11/2026"],
+      ["Punto de control: fichajes guardados con sus pruebas", "26/11/2026"],
+      ["Congelación del código", "01/12/2026"],
       ["Fin previsto de las fases", "03/12/2026"],
       ["Fecha límite de entrega", "14/01/2027"],
     ],
-    [CONTENT_W - 2800, 2800]
+    [CONTENT_W - 2800, 2800],
+    { keep: true }
   ),
   tcap("Hitos del proyecto."),
   p("La Figura 1 muestra la vista de tabla del proyecto en GitHub Projects, con cada fase agrupada y sus fechas de inicio y fin."),
@@ -260,7 +267,7 @@ const contenido = [
   table(["Herramienta", "Función en el proyecto"], [
     ["Git", "Control de versiones del código y de la documentación."],
     ["GitHub", "Alojamiento remoto del repositorio privado FichajeApp y copia de seguridad del código."],
-    ["GitHub Projects", "Tablero de tareas y cronograma del proyecto (apartado 8.2)."],
+    ["GitHub Projects", "Tablero de tareas y cronograma del proyecto: las seis fases se registran como incidencias, se agrupan con el campo Fase y se visualizan en las vistas de tabla y de cronograma (apartado 8.2)."],
   ], [2800, CONTENT_W - 2800]),
   tcap("Herramientas de control de versiones y gestión."),
   h2("9.2. Asistencia y entorno de desarrollo"),

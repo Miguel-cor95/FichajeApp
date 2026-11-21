@@ -27,7 +27,7 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 - [x] Campo **Fase** creado (reutilizando el campo *Team* de la plantilla) con las seis fases y colores. El roadmap ya agrupa por Fase.
 - [ ] Meter las tareas de `planificacion.md` con *Start date* y *Target date* (se van metiendo día a día; hechas: Análisis).
 - [ ] Revisar y ajustar las fechas a tu disponibilidad real.
-- [ ] Hacer la captura del roadmap para el apartado 8.2.
+- [x] Hacer la captura del roadmap para el apartado 8.2 (vista de tabla y cronograma, ya en la memoria).
 - [ ] Limpiar lo que sobra: vistas *Quarterly roadmap* y *View 4*, campos *Iteration* y *Quarter*.
 
 ## Herramientas
