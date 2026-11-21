@@ -4,6 +4,8 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## Decisiones
 
+- [x] **Especificación (SDD):** constitución y especificación aprobadas el 21/11, con revisión de seguridad (`specs/`). Siguiente: `plan.md` y `tareas.md` (22–23/11).
+
 - [ ] **Conexión con Telegram:** librería TelegramBots (módulos sin Spring) o API HTTP directa.
   - Recomendación: la librería, por el plazo (menos código y menos riesgo).
   - Decidir **antes del viernes 27/11**, que es cuando empieza el bot.
@@ -15,6 +17,7 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
   - Falta la sección **6. Contextualización**.
   - **5. Objetivos** debe ir antes que **7. Justificación**.
   - Pruebas y resultados deben ir juntos en **11. Pruebas y Resultados** (en el borrador están separados en 7 y 11).
+  - El borrador tiene dos apartados que la plantilla no trae: **4. Análisis de requisitos** (resumen de la especificación SDD) y **6. Seguridad y protección de datos**. Al reordenar hay que decidir dónde van: por ejemplo, los requisitos en **8.1, Fase 1 (análisis)** y la seguridad dentro de **10. Desarrollo**.
 
 ## A confirmar con el tutor
 

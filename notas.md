@@ -20,6 +20,16 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 
 ---
 
+## Metodología (apartado 8.1 de la memoria)
+
+- 📌 **Spec-Driven Development (SDD)**, elegida por el alumno el 21/11/2026: primero se especifica qué hace la aplicación, después cómo, y solo entonces se programa.
+- Los documentos están en `specs/`: constitución (principios), especificación (historias, requisitos y reglas), plan técnico y tareas. El estado de cada uno, en `specs/README.md`.
+- ✅ 21/11/2026: constitución y especificación 001 aprobadas. Las 13 decisiones tomadas al pulirla están en el apartado 11 de `specs/001-fichaje-mvp/especificacion.md`.
+- ✅ 21/11/2026: revisión de seguridad. Se añaden RF-21, RF-22, RN-16 y RN-17 a la especificación, el art. XIII (programación segura) a la constitución y las limitaciones conocidas al apartado 6 de la memoria.
+- ❓ Fuente para la bibliografía: pendiente.
+
+---
+
 ## Herramientas y tecnologías
 
 ### Control de versiones y gestión
