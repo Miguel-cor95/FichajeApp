@@ -1,103 +1,145 @@
 # Planificación de FichajeApp
 
-Lista de tareas del proyecto. Las **fechas de cada fase son las de GitHub
-Projects** (las de las capturas del apartado 8.2 de la memoria). Las fechas de
-cada tarea son orientativas y encajan dentro de su fase. Algunas fases se
-solapan: las pruebas empiezan mientras se implementa y la documentación va en
-paralelo a todo el proyecto.
+Plan para tener el proyecto **terminado el jueves 03/12/2026**, organizado según la
+plantilla de la memoria de Digitech: las seis fases del apartado 8.1 y, para cada día,
+la parte de la memoria que se redacta.
 
-- **Inicio:** 21/11/2026
-- **Fin de las fases:** 03/12/2026
-- **Fecha límite oficial:** 14/01/2027 (del 04/12 al 14/01 queda como margen)
-- **Punto de control:** 27/11/2026. Si para ese día el núcleo no guarda fichajes en la base de datos con sus tests, se recorta el panel a solo consulta y exportación, y las correcciones pasan a «Trabajos futuros».
+- **Inicio:** sábado 21/11/2026
+- **Código cerrado (congelación de funcionalidades):** martes 01/12
+- **Proyecto terminado:** jueves 03/12
+- **Margen de la misma semana:** viernes 04/12 – domingo 06/12
+- **Fecha límite oficial:** 14/01/2027
+- **Dedicación estimada:** 4–6 horas al día durante 13 días
+- **Punto de control: jueves 26/11 por la noche.** Si los fichajes no se guardan en la base de datos con sus tests, se recorta: el panel queda en consulta + exportación y las correcciones pasan a «Trabajos futuros».
 
-## Resumen por fases (igual que en GitHub Projects)
+## Resumen por fases (para el cronograma del apartado 8.2)
 
-| Fase | Inicio | Fin | Duración |
+| Fase (apartado 8.1) | Inicio | Fin | Días |
 |---|---|---|---|
-| 1. Análisis | 21/11 | 21/11 | 1 día |
-| 2. Diseño | 22/11 | 23/11 | 2 días |
-| 3. Implementación | 24/11 | 01/12 | 8 días |
-| 4. Pruebas | 26/11 | 02/12 | 7 días |
-| 5. Documentación (en paralelo) | 21/11 | 03/12 | todo el proyecto |
-| 6. Despliegue y evaluación | 02/12 | 03/12 | 2 días |
+| 1. Análisis de necesidades y requisitos | 21/11 | 21/11 | 1 |
+| 2. Diseño de la solución | 22/11 | 23/11 | 2 |
+| 3. Implementación y configuración | 24/11 | 01/12 | 8 |
+| 4. Pruebas y verificación | 26/11 | 02/12 | tests desde el 26; pruebas finales el 02 |
+| 5. Documentación | 21/11 | 03/12 | en paralelo todos los días |
+| 6. Despliegue y evaluación | 02/12 | 03/12 | 2 |
 
-## Tareas
+## Plan día a día
 
-### Fase 1. Análisis (21/11)
+### Sábado 21/11 — Fase 1: Análisis
 
-| Tarea | Inicio | Fin |
-|---|---|---|
-| Describir el problema y el contexto (introducción, origen de la idea, justificación) | 21/11 | 21/11 |
-| Estudiar el registro de jornada (art. 34.9 ET y art. 14 de la Ley 10/2021) | 21/11 | 21/11 |
-| Definir los requisitos funcionales (bot y panel) | 21/11 | 21/11 |
-| Definir los roles (empleado y administrador) y los casos de uso | 21/11 | 21/11 |
-| Hacer un tutorial básico de Spring Boot | 21/11 | 21/11 |
+| Tarea | Memoria |
+|---|---|
+| Montar GitHub Projects (campos Fase, Start date, Target date) y meter estas tareas | 8.2 |
+| Requisitos funcionales y casos de uso (empleado y administrador) | 8.1 Fase 1 |
+| Introducción, objetivos, contextualización y justificación | 4, 5, 6 y 7 |
 
-### Fase 2. Diseño (22/11 – 23/11)
+### Domingo 22/11 — Fase 2: Diseño (1/2)
 
-| Tarea | Inicio | Fin |
-|---|---|---|
-| Diseñar el diagrama entidad-relación (empresas, empleados, vínculos, fichajes, correcciones, administradores) | 22/11 | 22/11 |
-| Definir la arquitectura (paquetes `dominio`, `aplicacion`, `infraestructura`) | 22/11 | 22/11 |
-| Diseñar el flujo de conversación del bot (vincular, fichar, consultar) | 23/11 | 23/11 |
-| Bocetar las pantallas del panel y el flujo de navegación | 23/11 | 23/11 |
+| Tarea | Memoria |
+|---|---|
+| Diagrama entidad-relación (empresas, empleados, vínculos, fichajes, correcciones, administradores) | 10. Base de datos |
+| Arquitectura: paquetes `dominio` / `aplicacion` / `infraestructura` | 10. Arquitectura |
 
-### Fase 3. Implementación (24/11 – 01/12)
+### Lunes 23/11 — Fase 2: Diseño (2/2)
 
-| Tarea | Inicio | Fin |
-|---|---|---|
-| Crear el esqueleto Spring Boot 4.1.3 y las migraciones Flyway con el esquema | 24/11 | 24/11 |
-| Programar el núcleo: fichajes como eventos y cálculo de jornadas | 25/11 | 27/11 |
-| Reglas de negocio: doble entrada, jornada abierta («pendiente de salida») | 25/11 | 27/11 |
-| Tests JUnit del núcleo | 25/11 | 27/11 |
-| **Punto de control (27/11): fichajes guardándose en la base de datos con tests** | 27/11 | 27/11 |
-| Bot de Telegram: vincular cuenta con código (caduca, un solo uso, solo chat privado) | 28/11 | 28/11 |
-| Bot de Telegram: fichar entrada y salida con botones, consultar horas de hoy y de la semana | 28/11 | 29/11 |
-| Bot de Telegram: protección frente a actualizaciones duplicadas (`update_id`) | 29/11 | 29/11 |
-| Panel: login de administrador con Spring Security | 30/11 | 30/11 |
-| Panel: gestión de empleados y generación del código de vinculación | 30/11 | 30/11 |
-| Panel: listado y filtro de fichajes | 30/11 | 01/12 |
-| Panel: correcciones con motivo y historial, y aviso al empleado por el bot | 01/12 | 01/12 |
-| Panel: exportación a CSV por fechas | 01/12 | 01/12 |
-| Aislamiento por empresa en todas las consultas | 30/11 | 01/12 |
+| Tarea | Memoria |
+|---|---|
+| Flujo de conversación del bot (vincular, fichar, consultar) | 10. Interfaces |
+| Bocetos de las pantallas del panel | 10. Interfaces |
+| Crear el bot en @BotFather y guardar el token en `.env` (nunca en el repo) | — |
+| Tutorial exprés de Spring Boot | — |
+| Redactar las fases de análisis y diseño | 8.1 Fases 1 y 2 |
 
-### Fase 4. Pruebas (26/11 – 02/12)
+### Martes 24/11 — Fase 3: Base del proyecto
 
-| Tarea | Inicio | Fin |
-|---|---|---|
-| Redactar los casos de prueba (como la tabla de la memoria de ejemplo) | 26/11 | 26/11 |
-| Pruebas funcionales del bot y del panel | 30/11 | 02/12 |
-| Prueba de aislamiento con dos empresas ficticias | 01/12 | 01/12 |
-| Pruebas de jornada que cruza la medianoche y de cambio de hora | 02/12 | 02/12 |
-| Documentar errores encontrados y soluciones aplicadas | 26/11 | 02/12 |
-| Capturas de evidencias | 01/12 | 02/12 |
+| Tarea | Memoria |
+|---|---|
+| Esqueleto Spring Boot 4.1.3 + Maven + conexión a MySQL | 10. Configuraciones |
+| Migración Flyway con el esquema, entidades JPA y repositorios | 10. Base de datos |
+| Redactar herramientas y tecnologías (a partir de `notas.md`) | 9. Herramientas |
 
-### Fase 5. Documentación (21/11 – 03/12)
+### Miércoles 25/11 — Fase 3: Núcleo
 
-| Tarea | Inicio | Fin |
-|---|---|---|
-| Ir redactando la memoria en paralelo a cada fase | 21/11 | 02/12 |
-| Capturas del código más relevante con su explicación (apartado 10) | 28/11 | 02/12 |
-| Preparar el anexo con el código fuente (o archivo aparte) | 02/12 | 02/12 |
-| Conclusiones, trabajos futuros y bibliografía | 02/12 | 03/12 |
-| Resumen, abstract y agradecimientos | 03/12 | 03/12 |
-| Revisión final y maquetación | 03/12 | 03/12 |
+| Tarea | Memoria |
+|---|---|
+| Fichajes como eventos y cálculo de jornadas | 10. Lógica |
+| Reglas: doble entrada, jornada abierta («pendiente de salida») | 10. Lógica |
 
-### Fase 6. Despliegue y evaluación (02/12 – 03/12)
+### Jueves 26/11 — Fase 4: Tests del núcleo · punto de control
 
-| Tarea | Inicio | Fin |
-|---|---|---|
-| Ensayar la demo completa (bot en el móvil y panel en el PC) | 02/12 | 02/12 |
-| Evaluar el grado de cumplimiento de los objetivos | 03/12 | 03/12 |
-| Versión final lista para entregar | 03/12 | 03/12 |
+| Tarea | Memoria |
+|---|---|
+| Tests JUnit: doble entrada, jornada abierta, medianoche, cambio de hora | 11. Pruebas |
+| **Punto de control: fichajes guardándose en la base de datos con tests** | — |
 
-### Margen (04/12 – 14/01)
+### Viernes 27/11 — Fase 3: Bot de Telegram (1/2)
 
-Retoques, corrección de la memoria y preparación de la defensa.
+| Tarea | Memoria |
+|---|---|
+| Vincular cuenta con código (caduca, un solo uso, solo chat privado) | 10. Módulos |
+| Fichar entrada y salida con botones | 10. Módulos |
 
-## Cómo está montado en GitHub Projects
+### Sábado 28/11 — Fase 3: Bot de Telegram (2/2)
 
-- Cada fase es una issue del repositorio (#3 a #8) con fecha de inicio (*Start date*) y de fin (*Target date*).
-- Vistas: **Backlog** (tabla agrupada por fase) y **Monthly roadmap** (cronograma). Son las dos capturas del apartado 8.2 de la memoria.
-- Mueve las tarjetas a *Hecho* según avances; la captura final sirve de evidencia.
+| Tarea | Memoria |
+|---|---|
+| Consultar horas de hoy y de la semana | 10. Módulos |
+| Protección frente a actualizaciones duplicadas (`update_id`) | 10. Lógica |
+
+### Domingo 29/11 — Fase 3: Panel (1/3)
+
+| Tarea | Memoria |
+|---|---|
+| Login de administrador con Spring Security | 10. Seguridad |
+| Gestión de empleados y generación del código de vinculación | 10. Interfaces |
+
+### Lunes 30/11 — Fase 3: Panel (2/3)
+
+| Tarea | Memoria |
+|---|---|
+| Listado y filtro de fichajes | 10. Interfaces |
+| Correcciones con motivo e historial | 10. Lógica |
+| Aviso al empleado por el bot cuando se corrige un fichaje | 10. Módulos |
+
+### Martes 01/12 — Fase 3: Panel (3/3) · congelación del código
+
+| Tarea | Memoria |
+|---|---|
+| Exportación a CSV por fechas | 10. Módulos |
+| Aislamiento por empresa en todas las consultas | 10. Seguridad |
+| **Fin del código nuevo: a partir de aquí solo se corrigen errores** | — |
+
+### Miércoles 02/12 — Fase 4: Pruebas · Fase 6: Despliegue
+
+| Tarea | Memoria |
+|---|---|
+| Tabla de casos de prueba (como la memoria de ejemplo) | 11. Casos de prueba |
+| Pruebas funcionales del bot y del panel | 11. Pruebas funcionales |
+| Prueba de aislamiento con dos empresas ficticias | 11. Pruebas funcionales |
+| Capturas de evidencias | 11. Evidencias |
+| Errores encontrados y soluciones aplicadas | 11. Errores y soluciones |
+| Ensayar la demo completa (bot en el móvil + panel en el PC) | 8.1 Fase 6 |
+
+### Jueves 03/12 — Fase 5: Documentación · Fase 6: Evaluación
+
+| Tarea | Memoria |
+|---|---|
+| Capturas del código más relevante con su explicación | 10. Desarrollo |
+| Preparar el anexo con el código fuente (o archivo aparte) | Anexo |
+| Conclusiones (cumplimiento de objetivos, dificultades) y trabajos futuros | 12 |
+| Bibliografía (a partir de `notas.md`) | 13 |
+| Captura final del roadmap de GitHub Projects | 8.2 |
+| Resumen y abstract (se escriben al final) | 2 |
+| Portada y agradecimientos | 1 y 3 |
+| Revisión: que no quede texto rojo de la plantilla | — |
+
+### Viernes 04/12 – domingo 06/12 — Margen
+
+Retrasos, retoques de la memoria y preparación de la defensa.
+
+## Cómo montarlo en GitHub Projects
+
+1. En la vista **Backlog**, crea el campo **Fase** (*Single select*) con las seis fases.
+2. Añade una tarea por fila con **+ Add item** y rellena *Fase*, *Start date* y *Target date*.
+3. En **Monthly roadmap**: **View → Group by → Fase**.
+4. Haz una captura ahora (planificación) y otra al terminar con todo en *Done* (cumplimiento).
