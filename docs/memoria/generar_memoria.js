@@ -208,8 +208,11 @@ const contenido = [
     ["Hito", "Fecha"],
     [
       ["Inicio del proyecto (creación del repositorio y del entorno)", "20/11/2026"],
-      ["Objetivo de entrega", "Finales de diciembre de 2026"],
-      ["Fecha límite de entrega", "14/01/2027"],
+      ["Especificación cerrada (Spec-Driven Development)", "21/11/2026"],
+      ["Punto de control: el bot guarda fichajes con sus pruebas", "24/11/2026"],
+      ["Aplicación terminada y probada", "27/11/2026"],
+      ["Entrega de la memoria (límite propio)", "03/12/2026"],
+      ["Fecha límite oficial de entrega", "14/01/2027"],
     ],
     [CONTENT_W - 2800, 2800]
   ),

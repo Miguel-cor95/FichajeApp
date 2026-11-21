@@ -20,10 +20,10 @@ especificación, no contra lo que se recuerde de una conversación.
 
 | Fase de `planificacion.md` | Pasos SDD |
 |---|---|
-| 1. Análisis (21/11 – 27/11) | 0, 1 y 2 |
-| 2. Diseño (28/11 – 04/12) | 3 y 4 |
-| 3. Implementación (05/12 – 21/12) | 5 |
-| 4. Pruebas (22/12 – 26/12) | Verificar cada criterio de aceptación de la especificación |
+| 1. Análisis (21/11) | 0, 1 y 2 |
+| 2. Diseño (22/11) | 3 y 4 |
+| 3. Implementación (23/11 – 26/11) | 5 |
+| 4. Pruebas (23/11 – 27/11) | Verificar cada criterio de aceptación de la especificación |
 
 ## Relación con la memoria
 

@@ -1,98 +1,104 @@
 # Planificación de FichajeApp
 
 Lista de tareas para montar en **GitHub Projects** (apartado 8.2 de la memoria).
-Las fases son las de la plantilla (apartado 8.1). Las fechas son orientativas:
-la plantilla de ejemplo indica que en la práctica algunas fases se solapan.
+Las fases son las de la plantilla (apartado 8.1) y siguen los pasos de
+Spec-Driven Development de `specs/README.md`.
 
 - **Inicio:** 21/11/2026
-- **Objetivo de entrega:** 31/12/2026
-- **Fecha límite oficial:** 14/01/2027 (del 1 al 14 de enero queda como margen de seguridad)
-- **Punto de control:** 12/12/2026. Si para ese día el bot no guarda fichajes en la base de datos con sus tests, se recorta el panel a solo consulta y exportación, y las correcciones pasan a «Trabajos futuros».
+- **Objetivo:** viernes **27/11/2026**, con la aplicación terminada y probada.
+- **Límite propio:** jueves **03/12/2026**, con la memoria cerrada y entregada. Del 28/11 al 02/12 se cierra la memoria y se absorbe cualquier retraso.
+- **Fecha límite oficial:** 14/01/2027. No cambia, pero ya no se cuenta con ella.
+- **Punto de control:** martes **24/11/2026** por la noche. Si para entonces el bot no guarda fichajes en MySQL con los tests del núcleo en verde, las historias P2 de la especificación (correcciones, avisos y `/historial`) pasan a «Trabajos futuros», y el jueves 26/11 se dedica a terminar P1.
+
+> Plan anterior: del 21/11 al 31/12 (seis semanas), con el punto de control el
+> 12/12. Se acortó el 21/11/2026 a petición del alumno.
 
 ## Resumen por fases (para el cronograma de la memoria)
 
 | Fase | Inicio | Fin | Duración |
 |---|---|---|---|
-| 1. Análisis de necesidades y requisitos | 21/11 | 27/11 | 7 días |
-| 2. Diseño de la solución | 28/11 | 04/12 | 7 días |
-| 3. Implementación y configuración | 05/12 | 21/12 | 17 días |
-| 4. Pruebas y verificación | 22/12 | 26/12 | 5 días |
-| 5. Documentación (en paralelo; redacción final) | 21/11 | 31/12 | todo el proyecto |
-| 6. Despliegue y evaluación | 28/12 | 31/12 | 4 días |
+| 1. Análisis de necesidades y requisitos | 21/11 | 21/11 | 1 día |
+| 2. Diseño de la solución | 22/11 | 22/11 | 1 día |
+| 3. Implementación y configuración | 23/11 | 26/11 | 4 días |
+| 4. Pruebas y verificación (las pruebas de cada regla, junto al código) | 23/11 | 27/11 | 5 días |
+| 5. Documentación (en paralelo; redacción final) | 21/11 | 02/12 | todo el proyecto |
+| 6. Despliegue y evaluación | 27/11 | 03/12 | 5 días |
 
 ## Tareas
 
-### Fase 1. Análisis (21/11 – 27/11)
+### Fase 1. Análisis · sábado 21/11 (SDD: pasos 0 a 2)
 
 | Tarea | Inicio | Fin |
 |---|---|---|
-| Describir el problema y el contexto (introducción, contextualización, justificación) | 21/11 | 23/11 |
-| Estudiar el registro de jornada (art. 34.9 del Estatuto de los Trabajadores) | 22/11 | 24/11 |
-| Definir los requisitos funcionales (bot y panel) | 24/11 | 26/11 |
-| Definir los roles (empleado y administrador) y los casos de uso | 25/11 | 27/11 |
-| Hacer un tutorial básico de Spring Boot | 21/11 | 27/11 |
+| Constitución, historias de usuario, requisitos y reglas de negocio (`specs/`) | 21/11 | 21/11 |
+| **Cerrar las 13 preguntas abiertas de la especificación** | 21/11 | 21/11 |
+| Revisar la introducción, la justificación y los objetivos de la memoria | 21/11 | 21/11 |
 
-### Fase 2. Diseño (28/11 – 04/12)
+### Fase 2. Diseño · domingo 22/11 (SDD: pasos 3 y 4)
 
 | Tarea | Inicio | Fin |
 |---|---|---|
-| Diseñar el diagrama entidad-relación (empresas, empleados, vínculos, fichajes, correcciones, administradores) | 28/11 | 30/11 |
-| Definir la arquitectura (paquetes `dominio`, `aplicacion`, `infraestructura`) | 30/11 | 01/12 |
-| Diseñar el flujo de conversación del bot (vincular, fichar, consultar) | 01/12 | 02/12 |
-| Bocetar las pantallas del panel y el flujo de navegación | 02/12 | 04/12 |
+| `plan.md`: arquitectura (`dominio`, `aplicacion`, `infraestructura`) y diagrama entidad-relación | 22/11 | 22/11 |
+| `plan.md`: flujo de conversación del bot y bocetos de las pantallas del panel | 22/11 | 22/11 |
+| Decidir la librería de Telegram (TelegramBots sin Spring o API HTTP directa) | 22/11 | 22/11 |
+| `tareas.md` y volcado a GitHub Projects | 22/11 | 22/11 |
+| Crear el bot con BotFather y guardar el token en un `.env` que no se sube | 22/11 | 22/11 |
+| Repaso de Spring Boot: lo justo para empezar el esqueleto el lunes | 22/11 | 22/11 |
 
-### Fase 3. Implementación y configuración (05/12 – 21/12)
+### Fase 3. Implementación · lunes 23/11 a jueves 26/11 (SDD: paso 5)
+
+| Día | Tarea | Referencia en la especificación |
+|---|---|---|
+| Lun 23/11 | Esqueleto Spring Boot 4.1.3, conexión a MySQL y migraciones Flyway con el esquema | RNF-09 |
+| Lun 23/11 | Núcleo: fichajes, tramos y jornadas, con sus tests JUnit | RN-01, RN-02, RN-04 a RN-07 |
+| Lun 23/11 | Datos iniciales: dos empresas ficticias con su administrador y sus empleados | RF-15 |
+| Mar 24/11 | Bot: vinculación con código y enlace directo | HU-01, RN-12, RN-13 |
+| Mar 24/11 | Bot: fichar entrada y salida, confirmaciones y mensajes duplicados | HU-02, RN-03, RN-08 |
+| Mar 24/11 | Bot: `/hoy` y `/semana` | HU-03 |
+| **Mar 24/11** | **Punto de control: el bot guarda fichajes en MySQL y los tests del núcleo pasan** | — |
+| Mié 25/11 | Panel: inicio de sesión y gestión de empleados (alta, baja, código, desvincular) | HU-04 |
+| Mié 25/11 | Panel: listado y filtro de fichajes, con los pendientes de salida destacados | HU-05 |
+| Mié 25/11 | Panel: exportación a CSV | HU-06 |
+| Mié 25/11 | Aislamiento por empresa y su prueba de integración con dos empresas | RN-11, RNF-01 |
+| Jue 26/11 | *(P2)* Correcciones con motivo e historial | HU-07, RN-09, RN-10 |
+| Jue 26/11 | *(P2)* Aviso al empleado, `/historial` y aviso de tramo pendiente de salida | HU-08, HU-09 |
+
+### Fase 4. Pruebas y verificación · lunes 23/11 a viernes 27/11
 
 | Tarea | Inicio | Fin |
 |---|---|---|
-| Crear el esqueleto Spring Boot 4.1.3 y las migraciones Flyway con el esquema | 05/12 | 08/12 |
-| Programar el núcleo: fichajes como eventos y cálculo de jornadas | 09/12 | 12/12 |
-| Reglas de negocio: doble entrada, jornada abierta («pendiente de salida») | 09/12 | 12/12 |
-| Tests JUnit del núcleo | 09/12 | 12/12 |
-| **Punto de control (12/12): fichajes guardándose en la base de datos con tests** | 12/12 | 12/12 |
-| Bot de Telegram: vincular cuenta con código (caduca, un solo uso, solo chat privado) | 13/12 | 14/12 |
-| Bot de Telegram: fichar entrada y salida con botones, consultar horas de hoy y de la semana | 14/12 | 15/12 |
-| Bot de Telegram: protección frente a actualizaciones duplicadas (`update_id`) | 15/12 | 16/12 |
-| Panel: login de administrador con Spring Security | 17/12 | 17/12 |
-| Panel: gestión de empleados y generación del código de vinculación | 17/12 | 18/12 |
-| Panel: listado y filtro de fichajes | 18/12 | 19/12 |
-| Panel: correcciones con motivo y historial, y aviso al empleado por el bot | 19/12 | 20/12 |
-| Panel: exportación a CSV por fechas | 20/12 | 21/12 |
-| Aislamiento por empresa en todas las consultas | 17/12 | 21/12 |
+| Prueba automática de cada regla, escrita junto a su código | 23/11 | 26/11 |
+| Anotar los errores encontrados y las soluciones aplicadas | 23/11 | 27/11 |
+| Casos de prueba de la memoria a partir de los escenarios de aceptación | 27/11 | 27/11 |
+| Pruebas de medianoche, cambio de hora y aislamiento | 27/11 | 27/11 |
+| Capturas de evidencias | 27/11 | 27/11 |
+| **Objetivo: aplicación terminada (27/11)** | 27/11 | 27/11 |
 
-### Fase 4. Pruebas y verificación (22/12 – 26/12)
+### Fase 5. Documentación · en paralelo, con cierre del 28/11 al 02/12
 
 | Tarea | Inicio | Fin |
 |---|---|---|
-| Redactar los casos de prueba (como la tabla de la memoria de ejemplo) | 22/12 | 22/12 |
-| Pruebas funcionales del bot y del panel | 22/12 | 24/12 |
-| Prueba de aislamiento con dos empresas ficticias | 23/12 | 23/12 |
-| Pruebas de jornada que cruza la medianoche y de cambio de hora | 24/12 | 24/12 |
-| Documentar errores encontrados y soluciones aplicadas | 22/12 | 26/12 |
-| Capturas de evidencias | 24/12 | 26/12 |
+| Requisitos y reglas de negocio (apartado 4) a partir de la especificación | 21/11 | 22/11 |
+| Diseño (apartado 5) y metodología y planificación (apartado 8) a partir del plan | 22/11 | 23/11 |
+| Capturas del código más relevante con su explicación (apartado 10) | 24/11 | 28/11 |
+| Pruebas y resultados (apartados 7 y 11) | 28/11 | 28/11 |
+| Conclusiones, trabajos futuros y bibliografía | 29/11 | 29/11 |
+| Resumen, abstract, agradecimientos y anexo con el código | 30/11 | 30/11 |
+| Revisión final y maquetación | 01/12 | 02/12 |
 
-### Fase 5. Documentación (todo el proyecto; redacción final 27/12 – 31/12)
-
-| Tarea | Inicio | Fin |
-|---|---|---|
-| Ir redactando la memoria en paralelo a cada fase | 21/11 | 26/12 |
-| Capturas del código más relevante con su explicación (apartado 10) | 15/12 | 26/12 |
-| Preparar el anexo con el código fuente (o archivo aparte) | 27/12 | 28/12 |
-| Conclusiones, trabajos futuros y bibliografía | 27/12 | 29/12 |
-| Resumen, abstract y agradecimientos | 29/12 | 30/12 |
-| Revisión final y maquetación | 30/12 | 31/12 |
-
-### Fase 6. Despliegue y evaluación (28/12 – 31/12)
+### Fase 6. Despliegue y evaluación · viernes 27/11 a jueves 03/12
 
 | Tarea | Inicio | Fin |
 |---|---|---|
-| Ensayar la demo completa (bot en el móvil y panel en el PC) | 28/12 | 29/12 |
-| Evaluar el grado de cumplimiento de los objetivos | 29/12 | 30/12 |
-| Entrega | 31/12 | 31/12 |
+| Ensayar la demo completa (bot en el móvil y panel en el PC) | 27/11 | 27/11 |
+| Evaluar el cumplimiento de los objetivos con los criterios de éxito de la especificación | 28/11 | 28/11 |
+| **Entrega** (antes si la memoria está lista) | 03/12 | 03/12 |
 
-### Margen (01/01 – 14/01)
+## Riesgos del plan corto
 
-Retoques, corrección de la memoria y preparación de la defensa. Navidad (24/12–26/12) y Nochevieja caen dentro del calendario, así que se ha dejado la fase de pruebas y la documentación como trabajo flexible en esos días.
+- **Un día de retraso no tiene dónde ir** antes del viernes: se absorbe con el margen del 28/11 al 02/12 o recortando P2 en el punto de control.
+- **El plan depende de cerrar la especificación hoy.** Sin las respuestas a las preguntas abiertas no se puede escribir el plan técnico el domingo.
+- **Poco tiempo para aprender Spring Boot.** Cada pieza se explica mientras se programa: esas explicaciones son las del apartado 10 y las que harán falta en la defensa.
 
 ## Cómo montarlo en GitHub Projects
 
