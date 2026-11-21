@@ -4,7 +4,7 @@ Principios que no cambian de una especificación a otra. Si una especificación 
 plan los contradice, manda la constitución; para cambiarla hay que hacerlo de forma
 explícita, subiendo la versión y anotando el motivo al final.
 
-**Versión 1.0** · 21/11/2026 · Borrador
+**Versión 1.0** · 21/11/2026 · ✅ Aprobada
 
 ---
 
@@ -105,4 +105,4 @@ alimenta de estos documentos.
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 1.0 | 21/11/2026 | Primera versión, a partir de las decisiones del 20/11/2026. |
+| 1.0 | 21/11/2026 | Primera versión, a partir de las decisiones del 20/11/2026. Aprobada el mismo día. |

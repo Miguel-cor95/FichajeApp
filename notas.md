@@ -24,6 +24,7 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 
 - 📌 **Spec-Driven Development (SDD)**, elegida por el alumno el 21/11/2026: primero se especifica qué hace la aplicación, después cómo, y solo entonces se programa.
 - Los documentos están en `specs/`: constitución (principios), especificación (historias, requisitos y reglas), plan técnico y tareas. El estado de cada uno, en `specs/README.md`.
+- ✅ 21/11/2026: constitución y especificación 001 aprobadas. Las 13 decisiones tomadas al pulirla están en el apartado 11 de `specs/001-fichaje-mvp/especificacion.md`.
 - ❓ Fuente para la bibliografía: pendiente.
 
 ---

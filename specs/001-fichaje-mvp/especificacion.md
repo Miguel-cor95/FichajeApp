@@ -1,12 +1,12 @@
 # Especificación 001 · FichajeApp, versión mínima (MVP)
 
-- **Estado:** borrador para pulir. No se escribe el plan hasta cerrar el apartado 11.
+- **Estado:** ✅ aprobada el 21/11/2026. Siguiente paso: `plan.md` (22/11/2026).
 - **Fecha:** 21/11/2026
 - **Fuentes:** `notas.md`, `planificacion.md`, borrador de la memoria y decisiones del 20/11/2026.
 
 > Este documento dice **qué** hace la aplicación y **por qué**. El **cómo** (clases,
-> tablas, librerías) irá en `plan.md`. Las marcas **[P-xx]** remiten a una pregunta
-> abierta del apartado 11: lo escrito ahí es la propuesta, pendiente de confirmar.
+> tablas, librerías) irá en `plan.md`. Las decisiones que se tomaron al pulirla están
+> en el apartado 11.
 
 ---
 
@@ -42,14 +42,14 @@ datos de las demás.
 | Término | Significado |
 |---|---|
 | Fichaje | Evento de **entrada** o de **salida** de un empleado en un instante concreto. |
-| Tramo | Periodo entre una entrada y su salida. Un día puede tener varios (jornada partida, pausas). [P-03] |
+| Tramo | Periodo entre una entrada y su salida. Un día puede tener varios (jornada partida, pausas). |
 | Tramo abierto | Entrada que todavía no tiene salida. |
 | Tramo pendiente de salida | Tramo abierto que supera el umbral de RN-04: se da por olvidado. |
-| Jornada | Conjunto de tramos de un empleado cuya entrada cae en una misma fecha, en hora local. [P-04] |
-| Hora local | Hora en la zona horaria de la empresa (Europe/Madrid por defecto). [P-05] |
+| Jornada | Conjunto de tramos de un empleado cuya entrada cae en una misma fecha, en hora local. |
+| Hora local | Hora en la zona horaria de la empresa (Europe/Madrid por defecto). |
 | Vinculación | Asociación entre una cuenta de Telegram y un empleado. |
 | Código de vinculación | Código de un solo uso que genera el administrador para que el empleado se vincule. |
-| Corrección | Cambio que hace un administrador (añadir un fichaje, cambiar su hora o anularlo) con un motivo. Nunca borra el original. [P-06] |
+| Corrección | Cambio que hace un administrador (añadir un fichaje, cambiar su hora o anularlo) con un motivo. Nunca borra el original. |
 
 ---
 
@@ -69,7 +69,7 @@ administrador, para poder fichar desde el móvil sin instalar nada.
 vinculación se completa desde un chat privado y el bot saluda al empleado por su nombre.
 
 1. **Dado** un código válido, **cuando** el empleado lo envía al bot por chat privado
-   (escribiéndolo o desde el enlace directo [P-08]), **entonces** queda vinculado, el
+   (escribiéndolo o desde el enlace directo), **entonces** queda vinculado, el
    código deja de valer, y el bot muestra los botones de fichar y un aviso breve de
    privacidad.
 2. **Dado** un código caducado, ya usado o inexistente, **cuando** lo envía, **entonces**
@@ -111,7 +111,7 @@ aparece con su duración.
    no se registra nada y el bot me lo indica (RN-14).
 
 Además de los botones, se aceptan los comandos `/entrada` y `/salida` y las palabras
-«entrada» y «salida» escritas tal cual. [P-13]
+«entrada» y «salida» escritas tal cual.
 
 ### HU-03 · Consultar mis horas — Empleado · P1
 
@@ -139,10 +139,10 @@ su código y el empleado se vincula con él (HU-01).
 
 1. **Dados** un usuario y una contraseña correctos, **entonces** entro al panel y solo veo
    mi empresa. Si son incorrectos, el mensaje de error no dice cuál de los dos falla.
-2. **Cuando** doy de alta un empleado con nombre y apellidos [P-11], **entonces** aparece en
+2. **Cuando** doy de alta un empleado con nombre y apellidos, **entonces** aparece en
    la lista como «sin vincular».
 3. **Cuando** genero un código, **entonces** veo el código, su caducidad y el enlace
-   directo al bot [P-08]. Si genero otro, el anterior deja de valer.
+   directo al bot. Si genero otro, el anterior deja de valer.
 4. **Cuando** desvinculo a un empleado (por ejemplo, porque cambia de móvil), **entonces**
    su cuenta de Telegram ya no puede fichar, puedo generarle un código nuevo y sus
    fichajes anteriores se conservan.
@@ -175,7 +175,7 @@ debe poder consultarlos.
 las tildes y las columnas correctas, y sus totales coinciden con el listado.
 
 1. **Cuando** elijo un rango de fechas (obligatorio) y, si quiero, un empleado,
-   **entonces** descargo un CSV con una fila por tramo [P-10].
+   **entonces** descargo un CSV con una fila por tramo.
 2. **Dado** un tramo corregido, **entonces** la fila lo indica. **Dado** un tramo pendiente
    de salida, **entonces** aparece con la salida vacía y ese estado.
 
@@ -209,19 +209,19 @@ MVP, el bot es su única vía.
 1. **Cuando** un administrador guarda una corrección sobre uno de mis fichajes,
    **entonces** el bot me avisa con el valor anterior, el nuevo y el motivo.
 2. **Cuando** envío `/historial`, **entonces** veo mis jornadas de los últimos 30 días
-   [P-09], con los tramos corregidos marcados.
+  , con los tramos corregidos marcados.
 
 ### HU-09 · Tramos olvidados — Sistema · P1 (estado) y P2 (aviso)
 
 Quiero que un olvido de la salida no bloquee al empleado ni invente horas, para que el
 registro siga siendo fiable.
 
-1. *(P1)* **Dado** un tramo abierto desde hace más de 16 horas [P-01], **entonces** pasa a
+1. *(P1)* **Dado** un tramo abierto desde hace más de 16 horas, **entonces** pasa a
    «pendiente de salida»: deja de bloquear una entrada nueva y no se cierra solo.
 2. *(P1)* **Dado** un tramo pendiente de salida, **cuando** el empleado pulsa «Salida»,
    **entonces** se rechaza y el bot explica que su responsable debe corregir ese tramo.
 3. *(P2)* **Cuando** un tramo pasa a pendiente de salida, **entonces** el bot avisa al
-   empleado [P-12].
+   empleado.
 
 ---
 
@@ -243,7 +243,7 @@ registro siga siendo fiable.
 | RF-12 | Listar los tramos por empleado y por rango de fechas, con totales. | HU-05 | P1 |
 | RF-13 | Destacar los tramos pendientes de salida en el panel. | HU-05, HU-09 | P1 |
 | RF-14 | Exportar a CSV por rango de fechas y, opcionalmente, por empleado. | HU-06 | P1 |
-| RF-15 | Cargar unos datos iniciales de demostración: dos empresas ficticias, con un administrador y varios empleados cada una. No hay alta de empresas desde la aplicación. [P-07] | — | P1 |
+| RF-15 | Cargar unos datos iniciales de demostración: dos empresas ficticias, con un administrador y varios empleados cada una. No hay alta de empresas desde la aplicación. | — | P1 |
 | RF-16 | Corregir fichajes: añadir uno omitido, cambiar su hora o anularlo, siempre con motivo. | HU-07 | P2 |
 | RF-17 | Mostrar el historial de correcciones de cada tramo. | HU-07 | P2 |
 | RF-18 | Avisar al empleado por el bot cuando se corrige uno de sus fichajes. | HU-08 | P2 |
@@ -261,15 +261,15 @@ han salido al especificar.
 | RN-01 | **Doble entrada** | Con un tramo abierto (no pendiente), una entrada nueva se rechaza y no se registra nada. |
 | RN-02 | **Salida sin entrada** | Sin un tramo abierto, una salida se rechaza y no se registra nada. |
 | RN-03 | **Mensaje duplicado** | Cada mensaje de Telegram se procesa como mucho una vez. Si llega repetido, no genera otro fichaje ni otra respuesta. |
-| RN-04 | **Tramo olvidado** | Un tramo abierto desde hace más de 16 horas [P-01] se considera pendiente de salida. No bloquea una entrada nueva, no admite la salida por el bot y nunca se cierra automáticamente: solo una corrección lo cierra. |
-| RN-05 | **Medianoche** | Un tramo pertenece a la jornada de la fecha local de su entrada y cuenta entero en ese día [P-04]. Ej.: lunes 22:00 → martes 06:00 son 8 h del lunes. |
+| RN-04 | **Tramo olvidado** | Un tramo abierto desde hace más de 16 horas se considera pendiente de salida. No bloquea una entrada nueva, no admite la salida por el bot y nunca se cierra automáticamente: solo una corrección lo cierra. |
+| RN-05 | **Medianoche** | Un tramo pertenece a la jornada de la fecha local de su entrada y cuenta entero en ese día. Ej.: lunes 22:00 → martes 06:00 son 8 h del lunes. |
 | RN-06 | **Cambio de hora** | La duración es el tiempo real transcurrido. Ej.: 28/03/2026 22:00 → 29/03/2026 06:00 = **7 h**; 24/10/2026 22:00 → 25/10/2026 06:00 = **9 h**. Al corregir, una hora que no existe (29/03/2026 de 02:00 a 02:59) se rechaza, y una que existe dos veces (25/10/2026 de 02:00 a 02:59) se toma como la primera, en horario de verano, y se indica. |
-| RN-07 | **Hora del fichaje** | Se registra la hora en que Telegram recibió el mensaje, no la hora en que la aplicación lo procesa [P-02]. Así, si la aplicación estaba parada, los fichajes se registran con su hora real al ponerse al día, y el empleado no puede alterar la hora. |
+| RN-07 | **Hora del fichaje** | Se registra la hora en que Telegram recibió el mensaje, no la hora en que la aplicación lo procesa. Así, si la aplicación estaba parada, los fichajes se registran con su hora real al ponerse al día, y el empleado no puede alterar la hora. |
 | RN-08 | **Solo cuenta lo confirmado** | Un fichaje solo está hecho cuando el bot lo confirma. Telegram guarda los mensajes pendientes 24 horas: si la aplicación está parada más tiempo, esos mensajes se pierden y el empleado no recibe confirmación. |
 | RN-09 | **Inmutabilidad** | Los fichajes no se modifican ni se borran. Las correcciones se guardan aparte con autor, fecha, motivo, valor anterior y valor nuevo. El listado muestra el estado vigente y el historial, todo. |
 | RN-10 | **Coherencia de las correcciones** | Después de una corrección: cada salida es posterior a su entrada, no hay tramos solapados del mismo empleado, no hay nada en el futuro y hay como mucho un tramo abierto. El motivo es obligatorio. |
 | RN-11 | **Aislamiento entre empresas** | Un administrador solo ve y modifica datos de su empresa. Pedir un recurso de otra empresa (por ejemplo, cambiando el identificador en la URL) responde igual que si no existiera. |
-| RN-12 | **Código de vinculación** | 8 caracteres, un solo uso, caduca a las 24 horas [P-08]. Generar uno nuevo anula el anterior. Máximo 5 intentos fallidos por cuenta de Telegram cada 15 minutos. |
+| RN-12 | **Código de vinculación** | 8 caracteres, un solo uso, caduca a las 24 horas. Generar uno nuevo anula el anterior. Máximo 5 intentos fallidos por cuenta de Telegram cada 15 minutos. |
 | RN-13 | **Una cuenta, un empleado** | Una cuenta de Telegram se vincula a un solo empleado en toda la instalación. |
 | RN-14 | **Baja y desvinculación** | Un empleado dado de baja o desvinculado no puede fichar. Sus registros se conservan. |
 | RN-15 | **Conservación** | En esta versión no se borra ningún registro. La purga pasados los cuatro años queda como trabajo futuro. |
@@ -283,7 +283,7 @@ han salido al especificar.
 | RNF-03 | **Trazabilidad:** a partir del historial se puede reconstruir cada fichaje y todas sus correcciones. |
 | RNF-04 | **Seguridad del panel:** contraseñas guardadas con un hash, nunca en claro; formularios protegidos frente a CSRF; cierre de sesión. |
 | RNF-05 | **Secretos:** el token del bot y las credenciales de la base de datos no están en el repositorio. |
-| RNF-06 | **Privacidad (RGPD):** del empleado solo se guardan los datos necesarios: nombre, apellidos y el identificador de su cuenta de Telegram. Ni teléfono ni ubicación. Al vincularse recibe un aviso breve de privacidad. |
+| RNF-06 | **Privacidad (RGPD):** del empleado solo se guardan los datos necesarios: nombre, apellidos, el identificador de su cuenta de Telegram y, si la empresa lo usa, un identificador interno. Ni teléfono ni ubicación. Al vincularse recibe un aviso breve de privacidad. |
 | RNF-07 | **Usabilidad del bot:** fichar es un toque desde los botones; la respuesta llega en menos de 3 segundos en condiciones normales; textos en español y horas en formato 24 h. |
 | RNF-08 | **Demostración local:** el bot funciona sin publicar ninguna URL en Internet y el panel se sirve desde el propio PC. |
 | RNF-09 | **Calidad:** cada RN tiene al menos una prueba automática y el esquema de la base de datos está versionado. |
@@ -294,9 +294,9 @@ han salido al especificar.
 
 Sin detalle técnico; las tablas y columnas van en el plan.
 
-- **Empresa:** nombre y zona horaria [P-05].
+- **Empresa:** nombre y zona horaria.
 - **Administrador:** pertenece a una empresa; usuario y contraseña.
-- **Empleado:** pertenece a una empresa; nombre, apellidos y estado (activo o de baja).
+- **Empleado:** pertenece a una empresa; nombre, apellidos, identificador interno opcional y estado (activo o de baja).
 - **Vinculación:** une un empleado con una cuenta de Telegram; fechas de alta y de fin.
 - **Código de vinculación:** para un empleado; caducidad y si ya se usó.
 - **Fichaje:** de un empleado; tipo (entrada o salida), instante y origen (bot o corrección).
@@ -316,7 +316,7 @@ Sin detalle técnico; las tablas y columnas van en el plan.
 ## 10. Fuera de alcance en esta versión
 
 - Otros canales: Slack, Microsoft Teams y WhatsApp (línea futura, apartado 12.2 de la memoria).
-- Entender lenguaje natural («buenos días, empiezo»): solo botones, comandos y las palabras exactas. [P-13]
+- Entender lenguaje natural («buenos días, empiezo»): solo botones, comandos y las palabras exactas.
 - Acceso del empleado al panel web.
 - Que el empleado deshaga o corrija sus propios fichajes, o que solicite una corrección desde el bot.
 - Alta de empresas y administradores desde la aplicación, y recuperación de contraseña.
@@ -329,23 +329,24 @@ Sin detalle técnico; las tablas y columnas van en el plan.
 
 ---
 
-## 11. Preguntas abiertas
+## 11. Decisiones tomadas al pulir la especificación
 
-Cada pregunta trae una propuesta. Al cerrarla se cambia su estado a ✅, se anota la
-decisión y se quita la marca **[P-xx]** del texto.
+Preguntas que quedaron abiertas en el primer borrador. Todas se cerraron el
+21/11/2026 aceptando la propuesta. Si alguna se reabre, vuelve a ❓ y se marca en el
+texto afectado.
 
-| ID | Pregunta | Propuesta | Afecta a | Estado |
+| ID | Pregunta | Decisión | Afecta a | Estado |
 |---|---|---|---|---|
-| P-01 | ¿Qué pasa si el empleado olvida fichar la salida? | Un tramo abierto más de **16 h** pasa a «pendiente de salida»: no bloquea la siguiente entrada, no se cierra solo y no se inventa la hora. 16 h deja margen para turnos de 12 h y atrapa cualquier olvido de un día para otro. | RN-04, HU-09 | ❓ |
-| P-02 | ¿La hora del fichaje es la de envío o la de procesamiento? | La de **envío** (la que pone Telegram). Consecuencia técnica: hay que usar los botones fijos bajo el teclado, porque al pulsar los botones dentro de un mensaje Telegram no informa de la hora. | RN-07, HU-02, plan | ❓ |
-| P-03 | ¿Se admiten varios tramos en un día (jornada partida, pausas)? | **Sí**, sin un concepto de «pausa» aparte: cada par entrada-salida es un tramo y la jornada suma todos. | Glosario, HU-02 | ❓ |
-| P-04 | Un tramo que cruza la medianoche, ¿a qué día cuenta? | **Entero al día de la entrada**, que es lo que se espera en un turno de noche. | RN-05, HU-03 | ❓ |
-| P-05 | ¿Zona horaria fija o por empresa? | **Por empresa**, con Europe/Madrid por defecto. Cuesta poco y cubre a las empresas de Canarias (una hora menos). | RN-06, entidad Empresa | ❓ |
-| P-06 | ¿Qué correcciones puede hacer el administrador? | Tres: **añadir** un fichaje omitido, **cambiar la hora** de uno y **anularlo**. | HU-07, RN-09, RN-10 | ❓ |
-| P-07 | ¿Quién crea las empresas y los administradores? | Nadie desde la aplicación: se cargan como **datos iniciales** (dos empresas ficticias, que además sirven para la prueba de aislamiento). El modelo admite varios administradores por empresa. | RF-15 | ❓ |
-| P-08 | ¿Cómo es el código de vinculación? | **8 caracteres** sin los que se confunden entre sí (0 y O, 1 e I), válido **24 h**. El panel muestra también un **enlace directo** al bot que lleva el código incluido, para que el empleado solo tenga que pulsar «Iniciar». | RN-12, HU-01, HU-04 | ❓ |
-| P-09 | ¿Cuánto alcanza `/historial`? | Los **últimos 30 días**. Para periodos más largos, el empleado pide la exportación al administrador. | HU-08 | ❓ |
-| P-10 | ¿Qué columnas lleva el CSV? | Una fila por tramo: empleado, fecha, entrada, salida, duración, estado (cerrado, pendiente de salida) y corregido (sí/no). | HU-06 | ❓ |
-| P-11 | ¿Qué datos se piden del empleado? | Nombre y apellidos. Opcionalmente, un identificador interno de la empresa. Sin DNI ni teléfono (minimización de datos). | HU-04, RNF-06 | ❓ |
-| P-12 | ¿Se recuerda al empleado que fiche la salida? | Solo el aviso cuando el tramo pasa a pendiente de salida (P2). Los recordatorios a hora fija quedan fuera. | HU-09, RF-20 | ❓ |
-| P-13 | ¿Se puede fichar escribiendo? | Sí, con `/entrada` y `/salida` y con las palabras «entrada» y «salida» escritas tal cual, sin distinguir mayúsculas. Nada de lenguaje natural. | HU-02 | ❓ |
+| P-01 | ¿Qué pasa si el empleado olvida fichar la salida? | Un tramo abierto más de **16 h** pasa a «pendiente de salida»: no bloquea la siguiente entrada, no se cierra solo y no se inventa la hora. 16 h deja margen para turnos de 12 h y atrapa cualquier olvido de un día para otro. | RN-04, HU-09 | ✅ |
+| P-02 | ¿La hora del fichaje es la de envío o la de procesamiento? | La de **envío** (la que pone Telegram). Consecuencia para el plan: hay que usar los botones fijos bajo el teclado, porque al pulsar los botones dentro de un mensaje Telegram no informa de la hora. | RN-07, HU-02, plan | ✅ |
+| P-03 | ¿Se admiten varios tramos en un día (jornada partida, pausas)? | **Sí**, sin un concepto de «pausa» aparte: cada par entrada-salida es un tramo y la jornada suma todos. | Glosario, HU-02 | ✅ |
+| P-04 | Un tramo que cruza la medianoche, ¿a qué día cuenta? | **Entero al día de la entrada**, que es lo que se espera en un turno de noche. | RN-05, HU-03 | ✅ |
+| P-05 | ¿Zona horaria fija o por empresa? | **Por empresa**, con Europe/Madrid por defecto. Cuesta poco y cubre a las empresas de Canarias (una hora menos). | RN-06, entidad Empresa | ✅ |
+| P-06 | ¿Qué correcciones puede hacer el administrador? | Tres: **añadir** un fichaje omitido, **cambiar la hora** de uno y **anularlo**. | HU-07, RN-09, RN-10 | ✅ |
+| P-07 | ¿Quién crea las empresas y los administradores? | Nadie desde la aplicación: se cargan como **datos iniciales** (dos empresas ficticias, que además sirven para la prueba de aislamiento). El modelo admite varios administradores por empresa. | RF-15 | ✅ |
+| P-08 | ¿Cómo es el código de vinculación? | **8 caracteres** sin los que se confunden entre sí (0 y O, 1 e I), válido **24 h**. El panel muestra también un **enlace directo** al bot que lleva el código incluido, para que el empleado solo tenga que pulsar «Iniciar». | RN-12, HU-01, HU-04 | ✅ |
+| P-09 | ¿Cuánto alcanza `/historial`? | Los **últimos 30 días**. Para periodos más largos, el empleado pide la exportación al administrador. | HU-08 | ✅ |
+| P-10 | ¿Qué columnas lleva el CSV? | Una fila por tramo: empleado, fecha, entrada, salida, duración, estado (cerrado, pendiente de salida) y corregido (sí/no). | HU-06 | ✅ |
+| P-11 | ¿Qué datos se piden del empleado? | Nombre y apellidos. Opcionalmente, un identificador interno de la empresa. Sin DNI ni teléfono (minimización de datos). | HU-04, RNF-06 | ✅ |
+| P-12 | ¿Se recuerda al empleado que fiche la salida? | Solo el aviso cuando el tramo pasa a pendiente de salida (P2). Los recordatorios a hora fija quedan fuera. | HU-09, RF-20 | ✅ |
+| P-13 | ¿Se puede fichar escribiendo? | Sí, con `/entrada` y `/salida` y con las palabras «entrada» y «salida» escritas tal cual, sin distinguir mayúsculas. Nada de lenguaje natural. | HU-02 | ✅ |
