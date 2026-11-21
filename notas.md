@@ -20,6 +20,14 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 
 ---
 
+## Metodología (apartado 8.1 de la memoria)
+
+- 📌 **Spec-Driven Development (SDD)**, elegida por el alumno el 21/11/2026: primero se especifica qué hace la aplicación, después cómo, y solo entonces se programa.
+- Los documentos están en `specs/`: constitución (principios), especificación (historias, requisitos y reglas), plan técnico y tareas. El estado de cada uno, en `specs/README.md`.
+- ❓ Fuente para la bibliografía: pendiente.
+
+---
+
 ## Herramientas y tecnologías
 
 ### Control de versiones y gestión
