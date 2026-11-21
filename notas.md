@@ -8,6 +8,18 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 
 ---
 
+## Origen de la idea (apartado 1.1 de la memoria)
+
+- Inspirada en el **teletrabajo**: la jornada suele empezar con un mensaje por **Teams** o **WhatsApp** ("buenos días, empiezo"), que no queda como registro horario. La idea es fichar con ese mismo gesto.
+- Según el alumno, Teams y WhatsApp son las más usadas en España; Telegram y Slack, en menor medida.
+- Datos que lo apoyan:
+  - WhatsApp: 94 % de penetración mensual entre internautas (IAB Spain, Estudio de Redes Sociales 2026).
+  - Teletrabajo: 1 de cada 4 ocupados teletrabaja, 19 % híbrido y 6 % remoto (VI Radiografía del Teletrabajo de InfoJobs, 2026, vía MuyPymes).
+  - Ley 10/2021 de trabajo a distancia, art. 14: el registro horario también es obligatorio en teletrabajo (inicio y fin de jornada).
+- ❓ Sin dato fiable todavía sobre el uso de Teams y Slack en empresas españolas.
+
+---
+
 ## Herramientas y tecnologías
 
 ### Control de versiones y gestión
@@ -45,6 +57,16 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 | Telegram Bot API (long polling) | 📌 | Canal por el que el empleado ficha entrada y salida. Long polling permite hacer la demo desde el PC sin publicar una URL. |
 | TelegramBots (módulos sin Spring) **o** API HTTP directa | ❓ | Comunicación con Telegram desde un adaptador aislado. El starter para Spring de TelegramBots declara Spring Boot 3.5.5, por eso no se usa. |
 
+### Canales futuros (línea futura, apartado 12.2 de la memoria)
+
+Comprobado el 20/11/2026:
+
+| Canal | ¿De pago? | Detalle |
+|---|---|---|
+| Slack | No | Espacio gratuito: hasta 10 apps. Socket Mode evita publicar una URL (como el long polling). |
+| Microsoft Teams | La API no | Canal estándar gratuito en Azure AI Bot Service. Barrera: hace falta una organización de Microsoft 365 con subida de apps propias activada; el sandbox gratuito (M365 Developer Program) solo para suscriptores de Visual Studio Pro/Enterprise o socios. Necesita URL pública HTTPS. |
+| WhatsApp | Sí (por mensaje) | Acceso a la Cloud API gratuito. Desde el 01/10/2026 Meta cobra los mensajes de servicio a partir de 1.000 gratis/mes por número; las plantillas (mensajes que inicia la empresa) se cobran siempre. |
+
 ### Base de datos
 
 | Herramienta | Estado | Función en el proyecto |
@@ -69,6 +91,12 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 | `pom.xml` del starter de TelegramBots — https://github.com/rubenlagus/TelegramBots | Compatibilidad del starter con Spring Boot (declara 3.5.5). | 20/11/2026 |
 | Telegram Bot API — https://core.telegram.org/bots/api | Funcionamiento del bot, long polling y actualizaciones. | 20/11/2026 |
 | Estatuto de los Trabajadores, art. 34.9 — https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 | Requisitos del registro de jornada (inicio y fin diarios, conservación 4 años, acceso de trabajadores, representantes e Inspección). | 20/11/2026 |
+| Meta — Pricing on the WhatsApp Business Platform — https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing | Coste de la API de WhatsApp (cambio del 01/10/2026). | 20/11/2026 |
+| Microsoft — Azure AI Bot Service, Upload your custom app y M365 Developer Program (Microsoft Learn) | Coste y requisitos de acceso para un bot de Teams. | 20/11/2026 |
+| Slack — Usage limits for free workspaces — https://slack.com/help/articles/115002422943 | Límites del plan gratuito de Slack. | 20/11/2026 |
+| Ley 10/2021, de trabajo a distancia, art. 14 — https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472 | Registro horario en teletrabajo. | 20/11/2026 |
+| IAB Spain — Estudio de Redes Sociales 2026 — https://iabspain.es/iab-spain-presenta-estudio-rrss-2026/ | Uso de WhatsApp en España (94 %). | 20/11/2026 |
+| MuyPymes (datos de InfoJobs) — https://www.muypymes.com/2026/09/24/importante-teletrabajo-espana | Porcentaje de teletrabajo en España (25 %). | 20/11/2026 |
 | Plantilla de memoria y memoria de ejemplo (Campus Digitech) | Estructura y nivel esperado de la memoria. | 20/11/2026 |
 
 ---
