@@ -57,7 +57,7 @@ datos de las demás.
 ## 4. Historias de usuario
 
 **Prioridades.** **P1** es el MVP mínimo, lo que se defiende pase lo que pase. **P2**
-completa el MVP; si el 24/11/2026 no se ha alcanzado el punto de control de
+completa el MVP; si el 26/11/2026 no se ha alcanzado el punto de control de
 `planificacion.md`, las historias P2 pasan a «Trabajos futuros». Cada historia se
 puede probar por separado.
 

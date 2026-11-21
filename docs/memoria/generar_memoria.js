@@ -7,7 +7,7 @@ const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
   Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
-  LevelFormat, TableOfContents, PageBreak, Footer, Header, PageNumber,
+  LevelFormat, TableOfContents, PageBreak, Footer, Header, PageNumber, ImageRun,
 } = require("docx");
 
 const FONT = "Calibri";
@@ -46,7 +46,7 @@ const bullet = (text) =>
 const border = { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6" };
 const borders = { top: border, bottom: border, left: border, right: border };
 
-function cell(text, width, { header = false, shade } = {}) {
+function cell(text, width, { header = false, shade, keep = false } = {}) {
   return new TableCell({
     width: { size: width, type: WidthType.DXA },
     borders,
@@ -54,29 +54,42 @@ function cell(text, width, { header = false, shade } = {}) {
       ? { fill: ACCENT, type: ShadingType.CLEAR, color: "auto" }
       : shade ? { fill: shade, type: ShadingType.CLEAR, color: "auto" } : undefined,
     margins: { top: 60, bottom: 60, left: 100, right: 100 },
-    children: [new Paragraph({ children: runs(text, header ? { bold: true, color: "FFFFFF" } : {}) })],
+    children: [new Paragraph({ keepNext: keep, children: runs(text, header ? { bold: true, color: "FFFFFF" } : {}) })],
   });
 }
 
-function table(headers, rows, widths) {
+// keep: mantiene la tabla entera en la misma página que su pie.
+function table(headers, rows, widths, { keep = false } = {}) {
   return new Table({
     width: { size: CONTENT_W, type: WidthType.DXA },
     columnWidths: widths,
     rows: [
-      new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, widths[i], { header: true })) }),
+      new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, widths[i], { header: true, keep })) }),
       ...rows.map((r, ri) =>
-        new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined })) })
+        new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined, keep })) })
       ),
     ],
   });
 }
 
-// Pie de tabla con numeración automática («Tabla 1.», «Tabla 2.»…) en orden de aparición.
-let numTabla = 0;
-const caption = (text) => {
-  numTabla += 1;
-  return new Paragraph({ children: [new TextRun({ text: `Tabla ${numTabla}. ${text}`, italics: true, size: 18, color: "595959" })], spacing: { before: 60, after: 240 }, alignment: AlignmentType.CENTER });
-};
+let nTabla = 0, nFigura = 0;
+const caption = (text) =>
+  new Paragraph({ children: [new TextRun({ text, italics: true, size: 18, color: "595959" })], spacing: { before: 60, after: 240 }, alignment: AlignmentType.CENTER });
+
+const tcap = (text) => caption(`Tabla ${++nTabla}. ${text}`);
+const fcap = (text) => caption(`Figura ${++nFigura}. ${text}`);
+
+// Imagen centrada, ajustada a un ancho en píxeles.
+function img(file, widthPx) {
+  const data = fs.readFileSync(path.join(__dirname, "img", file));
+  const w = data.readUInt32BE(16), h = data.readUInt32BE(20); // cabecera PNG
+  return new Paragraph({
+    alignment: AlignmentType.CENTER,
+    keepNext: true,
+    spacing: { before: 120 },
+    children: [new ImageRun({ type: "png", data, transformation: { width: widthPx, height: Math.round(h * widthPx / w) } })],
+  });
+}
 
 // ---------- Portada ----------
 
@@ -165,7 +178,7 @@ const contenido = [
   p("Los requisitos se han obtenido con la metodología **Spec-Driven Development** (apartado 8.1): antes de diseñar nada se redactó una especificación con los actores, las historias de usuario, los requisitos y las reglas de negocio; se resolvieron las trece dudas que dejaba abiertas y se aprobó el 21/11/2026. Este apartado resume esa especificación, que se conserva completa en la carpeta **specs/** del repositorio."),
   p("Cada historia y cada requisito tienen una **prioridad**:"),
   bullet("**P1:** imprescindible; forma la versión mínima que se presenta en cualquier caso."),
-  bullet("**P2:** completa la versión mínima. Si el 24/11/2026 no se alcanza el punto de control de la planificación (apartado 8.2), estas funciones pasan a líneas futuras."),
+  bullet("**P2:** completa la versión mínima. Si el 26/11/2026 no se alcanza el punto de control de la planificación (apartado 8.1), estas funciones pasan a líneas futuras."),
   p("Para entender los requisitos conviene distinguir cuatro términos:"),
   bullet("**Fichaje:** cada evento de entrada o de salida de un empleado en un instante concreto."),
   bullet("**Tramo:** el periodo entre una entrada y su salida. Un mismo día puede tener varios, por ejemplo en una jornada partida."),
@@ -179,7 +192,7 @@ const contenido = [
     ["Sistema", "Tareas automáticas, como avisar de una salida olvidada.", "—"],
     ["Representantes e Inspección de Trabajo", "No usan la aplicación: reciben la exportación CSV que les entrega el administrador.", "Lo que se les exporte."],
   ], [2300, 4070, 2700]),
-  caption("Actores de la aplicación."),
+  tcap("Actores de la aplicación."),
 
   h2("4.2. Historias de usuario"),
   p("Cada funcionalidad se describe como una historia de usuario: quién la necesita, qué quiere hacer y con qué prioridad."),
@@ -194,7 +207,7 @@ const contenido = [
     ["HU-08", "Empleado", "Enterarme de las correcciones de mis fichajes y consultar mi historial.", "P2"],
     ["HU-09", "Sistema", "Detectar las salidas olvidadas sin bloquear al empleado ni inventar horas (el aviso al empleado es P2).", "P1"],
   ], [900, 1700, 5370, 1100]),
-  caption("Historias de usuario."),
+  tcap("Historias de usuario."),
   p("En la especificación, cada historia incluye sus **escenarios de aceptación**, escritos con el esquema «dado… cuando… entonces…». Estos escenarios son después los casos de prueba del apartado 7. Por ejemplo, para HU-02 (fichar entrada y salida):"),
   bullet("**Dado** que no tengo un tramo abierto, **cuando** pulso «Entrada», **entonces** se registra con la hora de envío y el bot confirma: «Entrada registrada a las 08:02»."),
   bullet("**Dado** un tramo abierto, **cuando** pulso otra vez «Entrada», **entonces** se rechaza y el bot me recuerda a qué hora fiché la entrada."),
@@ -225,7 +238,7 @@ const contenido = [
     ["RF-21", "Mostrar en la ficha del empleado la cuenta de Telegram vinculada (su nombre visible) y la fecha y hora de la vinculación.", "HU-04", "P1"],
     ["RF-22", "Registrar las acciones del administrador (altas, ediciones, bajas, códigos generados, desvinculaciones y exportaciones) con su autor y su fecha.", "HU-04", "P2"],
   ], [900, 5470, 1600, 1100]),
-  caption("Requisitos funcionales."),
+  tcap("Requisitos funcionales."),
 
   h2("4.4. Requisitos no funcionales"),
   table(["ID", "Tipo", "Requisito"], [
@@ -241,7 +254,7 @@ const contenido = [
     ["RNF-10", "Extensibilidad", "Añadir otro canal de mensajería no obliga a cambiar las reglas de negocio."],
     ["RNF-11", "Compatibilidad del CSV", "El CSV se abre correctamente en Excel y en LibreOffice con configuración española (tildes y separador)."],
   ], [1000, 2000, 6070]),
-  caption("Requisitos no funcionales."),
+  tcap("Requisitos no funcionales."),
 
   h2("4.5. Reglas de negocio"),
   p("Las reglas de negocio son los casos que la aplicación debe tratar correctamente para que el registro sea fiable. Cinco se identificaron al plantear el proyecto (doble entrada, mensaje duplicado, salida olvidada, medianoche y cambio de hora); el resto surgieron al redactar la especificación. Cada regla tendrá al menos una prueba automática (apartado 7)."),
@@ -264,7 +277,7 @@ const contenido = [
     ["RN-16", "Bloqueo del inicio de sesión", "5 intentos fallidos seguidos sobre una misma cuenta de administrador la bloquean 15 minutos. El mensaje de error sigue siendo genérico."],
     ["RN-17", "Fórmulas en el CSV (P2)", "Un valor que empiece por =, +, - o @ se exporta precedido de un apóstrofo, para que la hoja de cálculo no lo ejecute como fórmula."],
   ], [1000, 2200, 5870]),
-  caption("Reglas de negocio."),
+  tcap("Reglas de negocio."),
 
   h1("5. Diseño de la aplicación"),
   h2("5.1. Arquitectura"),
@@ -303,23 +316,49 @@ const contenido = [
   // 8
   h1("8. Gestión del proyecto"),
   h2("8.1. Metodología"),
-  pending("Describir la metodología de trabajo seguida."),
+  p("El proyecto se organiza en **seis fases**: análisis, diseño, implementación, pruebas, documentación, y despliegue y evaluación. Las fases no son estrictamente secuenciales: las pruebas empiezan mientras todavía se está implementando, y la documentación se redacta en paralelo durante todo el proyecto, a medida que se completa cada fase."),
+  p("Dentro de esas fases se sigue la metodología **Spec-Driven Development (SDD)**: antes de programar se escribe y se revisa una especificación con lo que debe hacer la aplicación y por qué (historias de usuario, requisitos y reglas de negocio); después, un plan técnico con cómo se construye; y solo entonces se implementa. El código y las pruebas se comprueban contra la especificación. Los documentos se guardan en la carpeta **specs/** del repositorio: una constitución con los principios fijos del proyecto, la especificación, el plan y la lista de tareas. La especificación se aprobó el 21/11/2026 y su contenido se resume en el apartado 4."),
+  p("Cada fase se registra como una incidencia (issue) del repositorio de GitHub (de la #3 a la #8) y se sigue desde **GitHub Projects**, donde un campo **Fase** agrupa las tareas y les asigna un color."),
+  p("Para controlar el riesgo de retraso se fijan dos puntos de control:"),
+  bullet("**Punto de control (26/11/2026):** si para ese día los fichajes no se guardan en la base de datos con sus pruebas, se recorta el alcance: las funciones de prioridad P2 (apartado 4), como las correcciones, pasan a líneas futuras, y el panel queda en consulta y exportación."),
+  bullet("**Congelación del código (01/12/2026):** a partir de ese día no se añaden funcionalidades nuevas; solo se corrigen errores."),
+  pending("Ampliar la descripción de la metodología si la plantilla lo pide."),
   h2("8.2. Planificación"),
-  p("La planificación y el seguimiento de las tareas se realizan con **GitHub Projects**, el tablero integrado en el propio repositorio del proyecto. Permite organizar las tareas por estado (pendiente, en curso, terminada) y visualizarlas en forma de cronograma."),
+  p("La planificación y el seguimiento de las tareas se realizan con **GitHub Projects**, el tablero integrado en el propio repositorio del proyecto. Permite organizar las tareas por estado (pendiente, en curso, terminada) y visualizarlas en forma de cronograma. La tabla siguiente resume las fechas de cada fase."),
+  table(
+    ["Fase", "Inicio", "Fin"],
+    [
+      ["1. Análisis", "21/11/2026", "21/11/2026"],
+      ["2. Diseño", "22/11/2026", "23/11/2026"],
+      ["3. Implementación", "24/11/2026", "01/12/2026"],
+      ["4. Pruebas", "26/11/2026", "02/12/2026"],
+      ["5. Documentación", "21/11/2026", "03/12/2026"],
+      ["6. Despliegue y evaluación", "02/12/2026", "03/12/2026"],
+    ],
+    [CONTENT_W - 4000, 2000, 2000]
+  ),
+  tcap("Fases del proyecto y sus fechas."),
   table(
     ["Hito", "Fecha"],
     [
-      ["Inicio del proyecto (creación del repositorio y del entorno)", "20/11/2026"],
-      ["Especificación cerrada (Spec-Driven Development)", "21/11/2026"],
-      ["Punto de control: el bot guarda fichajes con sus pruebas", "24/11/2026"],
-      ["Aplicación terminada y probada", "27/11/2026"],
-      ["Entrega de la memoria (límite propio)", "03/12/2026"],
-      ["Fecha límite oficial de entrega", "14/01/2027"],
+      ["Creación del repositorio y del entorno de desarrollo", "20/11/2026"],
+      ["Inicio de las fases del proyecto", "21/11/2026"],
+      ["Especificación aprobada (Spec-Driven Development)", "21/11/2026"],
+      ["Punto de control: fichajes guardados con sus pruebas", "26/11/2026"],
+      ["Congelación del código", "01/12/2026"],
+      ["Fin previsto de las fases", "03/12/2026"],
+      ["Fecha límite de entrega", "14/01/2027"],
     ],
-    [CONTENT_W - 2800, 2800]
+    [CONTENT_W - 2800, 2800],
+    { keep: true }
   ),
-  caption("Hitos del proyecto."),
-  pending("Insertar captura del cronograma de GitHub Projects."),
+  tcap("Hitos del proyecto."),
+  p("La Figura 1 muestra la vista de tabla del proyecto en GitHub Projects, con cada fase agrupada y sus fechas de inicio y fin."),
+  img("planificacion_tabla.png", 520),
+  fcap("Vista de tabla de las fases en GitHub Projects."),
+  p("La Figura 2 muestra el cronograma (vista Roadmap), donde se aprecia la duración de cada fase y cómo se solapan la implementación, las pruebas y la documentación."),
+  img("planificacion_cronograma.png", 600),
+  fcap("Cronograma del proyecto en GitHub Projects."),
 
   // 9
   h1("9. Herramientas y Tecnologías Utilizadas"),
@@ -328,16 +367,16 @@ const contenido = [
   table(["Herramienta", "Función en el proyecto"], [
     ["Git", "Control de versiones del código y de la documentación."],
     ["GitHub", "Alojamiento remoto del repositorio privado FichajeApp y copia de seguridad del código."],
-    ["GitHub Projects", "Tablero de tareas y cronograma del proyecto (apartado 8.2)."],
+    ["GitHub Projects", "Tablero de tareas y cronograma del proyecto: las seis fases se registran como incidencias, se agrupan con el campo Fase y se visualizan en las vistas de tabla y de cronograma (apartado 8.2)."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Herramientas de control de versiones y gestión."),
+  tcap("Herramientas de control de versiones y gestión."),
   h2("9.2. Asistencia y entorno de desarrollo"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Claude Code (Anthropic)", "Asistente de inteligencia artificial utilizado para debatir la arquitectura, comparar alternativas tecnológicas y configurar el entorno de desarrollo en la nube."],
     ["Entorno en la nube (contenedor Ubuntu 24.04)", "Entorno aislado donde se clona el repositorio y se prueban las instalaciones de Java, Maven y MySQL."],
     ["Visual Studio Code", "Editor, con las extensiones de Java y Spring Boot, para escribir, ejecutar y depurar el código."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Herramientas de asistencia y entorno de desarrollo."),
+  tcap("Herramientas de asistencia y entorno de desarrollo."),
   h2("9.3. Lenguajes y frameworks"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Java 21 (OpenJDK)", "Lenguaje principal de toda la aplicación: núcleo, bot y panel."],
@@ -348,24 +387,24 @@ const contenido = [
     ["Thymeleaf", "Plantillas HTML del panel de administración, renderizadas en el servidor."],
     ["Flyway", "Migraciones de la base de datos: el esquema queda versionado en archivos SQL."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Lenguajes y frameworks."),
+  tcap("Lenguajes y frameworks."),
   h2("9.4. Canal de mensajería"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Telegram Bot API (long polling)", "Canal por el que el empleado ficha la entrada y la salida. El modo long polling permite que la aplicación consulte los mensajes a Telegram, lo que hace posible la demostración desde un PC sin publicar una URL en Internet."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Canal de mensajería."),
+  tcap("Canal de mensajería."),
   pending("Decidir si la comunicación con Telegram se hace con la librería TelegramBots (módulos sin Spring) o llamando directamente a la API HTTP. El starter de TelegramBots para Spring no se usa porque declara Spring Boot 3.5.5, incompatible con la versión elegida."),
   h2("9.5. Base de datos"),
   table(["Herramienta", "Función en el proyecto"], [
     ["MySQL 8", "Base de datos relacional que almacena empresas, empleados, fichajes y correcciones. Su instalación (versión 8.0.46) se probó en el entorno en la nube."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Base de datos."),
+  tcap("Base de datos."),
   h2("9.6. Pruebas"),
   table(["Herramienta", "Función en el proyecto"], [
     ["JUnit 5", "Pruebas automáticas de las reglas de negocio: doble entrada, actualización duplicada de Telegram, jornada abierta, medianoche y cambio de hora."],
     ["Spring Boot Test + MySQL", "Pruebas de integración contra una base de datos real, incluida la prueba de aislamiento entre dos empresas ficticias."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Herramientas de pruebas."),
+  tcap("Herramientas de pruebas."),
 
   // 10
   h1("10. Desarrollo del Proyecto"),
@@ -387,7 +426,7 @@ const contenido = [
     ["Microsoft Teams", "La API en sí **no es de pago**: Teams es un canal estándar de Azure AI Bot Service, que no tiene coste. La barrera es el **acceso**: para probar el bot hace falta una organización de Microsoft 365 con Teams en la que un administrador permita subir aplicaciones propias, y el entorno de pruebas gratuito de Microsoft (Microsoft 365 Developer Program) solo está disponible para suscriptores de Visual Studio Professional o Enterprise y para socios de Microsoft. Además, Teams entrega los mensajes en una URL pública (HTTPS), por lo que la demostración no se podría hacer desde el PC como con Telegram."],
     ["WhatsApp", "El acceso a la API (WhatsApp Cloud API de Meta) es gratuito, pero **los mensajes se cobran por unidad**. Desde el 1 de octubre de 2026, Meta cobra también los mensajes de servicio (las respuestas a mensajes que envía el usuario) a partir de los 1.000 gratuitos al mes por número de teléfono, y las plantillas, que son los mensajes que inicia la empresa (por ejemplo, un recordatorio de fichar la salida), se cobran siempre. Las tarifas dependen del país."],
   ], [2000, CONTENT_W - 2000]),
-  caption("Condiciones de los canales de mensajería previstos."),
+  tcap("Condiciones de los canales de mensajería previstos."),
   p("Por estos motivos, en esta versión se mantiene Telegram como único canal, al ser gratuito, no requerir licencias y permitir la demostración sin publicar la aplicación en Internet."),
   pending("Otras posibles mejoras."),
 

@@ -115,5 +115,4 @@ Comprobado el 20/11/2026:
 
 - **El código fuente se puede entregar como anexo o como archivo aparte** (no hace falta pegarlo entero en la memoria). Indicado por el alumno el 20/11/2026.
 - En el apartado **10. Desarrollo del Proyecto** la plantilla pide capturas de las partes **más relevantes** del código con la explicación de su lógica; el resto del código va en el anexo o en el archivo aparte.
-- ❓ Por confirmar con el tutor: formato de la entrega del código (ZIP, enlace al repositorio de GitHub, o anexo dentro del PDF) y fecha límite (14/01/2027).
-- **Plazo propio** (decidido por el alumno el 21/11/2026): aplicación terminada el **27/11/2026** y entrega, como muy tarde, el **03/12/2026**. Detalle en `planificacion.md`.
+- ❓ Por confirmar con el tutor: formato de la entrega del código (ZIP, enlace al repositorio de GitHub, o anexo dentro del PDF) y fecha límite (14/01/2027; objetivo: proyecto terminado el 03/12/2026, ver `planificacion.md`).
