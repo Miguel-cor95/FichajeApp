@@ -253,8 +253,8 @@ registro siga siendo fiable.
 ## 6. Reglas de negocio
 
 Cada regla tendrá al menos una prueba automática (constitución, art. VI). RN-01,
-RN-03, RN-04, RN-05 y RN-06 son los cinco casos de la Tabla 1 de la memoria; el resto
-han salido al especificar.
+RN-03, RN-04, RN-05 y RN-06 son los cinco casos identificados al plantear el proyecto;
+el resto han salido al especificar. En la memoria están en el apartado 4.5.
 
 | ID | Regla | Comportamiento esperado |
 |---|---|---|

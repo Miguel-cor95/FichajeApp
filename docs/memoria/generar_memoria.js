@@ -65,14 +65,18 @@ function table(headers, rows, widths) {
     rows: [
       new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, widths[i], { header: true })) }),
       ...rows.map((r, ri) =>
-        new TableRow({ children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined })) })
+        new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined })) })
       ),
     ],
   });
 }
 
-const caption = (text) =>
-  new Paragraph({ children: [new TextRun({ text, italics: true, size: 18, color: "595959" })], spacing: { before: 60, after: 240 }, alignment: AlignmentType.CENTER });
+// Pie de tabla con numeración automática («Tabla 1.», «Tabla 2.»…) en orden de aparición.
+let numTabla = 0;
+const caption = (text) => {
+  numTabla += 1;
+  return new Paragraph({ children: [new TextRun({ text: `Tabla ${numTabla}. ${text}`, italics: true, size: 18, color: "595959" })], spacing: { before: 60, after: 240 }, alignment: AlignmentType.CENTER });
+};
 
 // ---------- Portada ----------
 
@@ -158,25 +162,105 @@ const contenido = [
 
   // 4-7
   h1("4. Análisis de requisitos"),
-  h2("4.1. Requisitos funcionales"),
-  pending("Listar los requisitos funcionales (RF-01, RF-02…) del empleado y del administrador."),
-  h2("4.2. Requisitos no funcionales"),
-  pending("Seguridad, aislamiento entre empresas, conservación de datos 4 años, rendimiento, usabilidad…"),
-  h2("4.3. Reglas de negocio"),
-  p("Desde el inicio se han identificado los siguientes casos que la aplicación debe tratar correctamente:"),
-  table(
-    ["Caso", "Descripción"],
-    [
-      ["Doble entrada", "El empleado intenta fichar la entrada cuando ya tiene una jornada abierta."],
-      ["Actualización duplicada de Telegram", "Telegram puede entregar el mismo mensaje más de una vez; no debe generar dos fichajes."],
-      ["Jornada abierta", "El empleado olvida fichar la salida y la jornada queda sin cerrar."],
-      ["Medianoche", "Jornadas que empiezan un día y terminan al siguiente."],
-      ["Cambio de hora", "Jornadas que coinciden con el cambio de horario de verano o de invierno."],
-    ],
-    [2800, CONTENT_W - 2800]
-  ),
-  caption("Tabla 1. Reglas de negocio identificadas."),
-  pending("Explicar cómo se resuelve cada caso cuando esté implementado."),
+  p("Los requisitos se han obtenido con la metodología **Spec-Driven Development** (apartado 8.1): antes de diseñar nada se redactó una especificación con los actores, las historias de usuario, los requisitos y las reglas de negocio; se resolvieron las trece dudas que dejaba abiertas y se aprobó el 21/11/2026. Este apartado resume esa especificación, que se conserva completa en la carpeta **specs/** del repositorio."),
+  p("Cada historia y cada requisito tienen una **prioridad**:"),
+  bullet("**P1:** imprescindible; forma la versión mínima que se presenta en cualquier caso."),
+  bullet("**P2:** completa la versión mínima. Si el 24/11/2026 no se alcanza el punto de control de la planificación (apartado 8.2), estas funciones pasan a líneas futuras."),
+  p("Para entender los requisitos conviene distinguir cuatro términos:"),
+  bullet("**Fichaje:** cada evento de entrada o de salida de un empleado en un instante concreto."),
+  bullet("**Tramo:** el periodo entre una entrada y su salida. Un mismo día puede tener varios, por ejemplo en una jornada partida."),
+  bullet("**Jornada:** el conjunto de tramos de un empleado cuya entrada cae en una misma fecha."),
+  bullet("**Pendiente de salida:** un tramo que lleva más de 16 horas abierto y que se da por olvidado."),
+
+  h2("4.1. Actores"),
+  table(["Actor", "Cómo usa la aplicación", "A qué datos accede"], [
+    ["Empleado", "Bot de Telegram, solo en chat privado. No tiene acceso al panel.", "Sus propios fichajes."],
+    ["Administrador de empresa", "Panel web, con usuario y contraseña.", "Todos los datos de su empresa y ninguno de las demás."],
+    ["Sistema", "Tareas automáticas, como avisar de una salida olvidada.", "—"],
+    ["Representantes e Inspección de Trabajo", "No usan la aplicación: reciben la exportación CSV que les entrega el administrador.", "Lo que se les exporte."],
+  ], [2300, 4070, 2700]),
+  caption("Actores de la aplicación."),
+
+  h2("4.2. Historias de usuario"),
+  p("Cada funcionalidad se describe como una historia de usuario: quién la necesita, qué quiere hacer y con qué prioridad."),
+  table(["ID", "Actor", "Historia", "Prioridad"], [
+    ["HU-01", "Empleado", "Vincular mi cuenta de Telegram con un código que me da la empresa.", "P1"],
+    ["HU-02", "Empleado", "Fichar la entrada y la salida con un solo toque.", "P1"],
+    ["HU-03", "Empleado", "Consultar mis horas de hoy y de la semana.", "P1"],
+    ["HU-04", "Administrador", "Gestionar los empleados de mi empresa y entregarles su código de vinculación.", "P1"],
+    ["HU-05", "Administrador", "Consultar los fichajes de mi empresa filtrando por empleado y por fechas.", "P1"],
+    ["HU-06", "Administrador", "Exportar los registros de un periodo a CSV.", "P1"],
+    ["HU-07", "Administrador", "Corregir un fichaje erróneo u olvidado dejando constancia del motivo.", "P2"],
+    ["HU-08", "Empleado", "Enterarme de las correcciones de mis fichajes y consultar mi historial.", "P2"],
+    ["HU-09", "Sistema", "Detectar las salidas olvidadas sin bloquear al empleado ni inventar horas (el aviso al empleado es P2).", "P1"],
+  ], [900, 1700, 5370, 1100]),
+  caption("Historias de usuario."),
+  p("En la especificación, cada historia incluye sus **escenarios de aceptación**, escritos con el esquema «dado… cuando… entonces…». Estos escenarios son después los casos de prueba del apartado 7. Por ejemplo, para HU-02 (fichar entrada y salida):"),
+  bullet("**Dado** que no tengo un tramo abierto, **cuando** pulso «Entrada», **entonces** se registra con la hora de envío y el bot confirma: «Entrada registrada a las 08:02»."),
+  bullet("**Dado** un tramo abierto, **cuando** pulso otra vez «Entrada», **entonces** se rechaza y el bot me recuerda a qué hora fiché la entrada."),
+  bullet("**Dado** que la aplicación estaba parada, **cuando** pulso «Entrada» a las 08:00 y, sin respuesta, otra vez a las 08:05, **entonces** al arrancar se registra la entrada de las 08:00 y la segunda se rechaza como doble entrada."),
+
+  h2("4.3. Requisitos funcionales"),
+  table(["ID", "Requisito", "Historia", "Prioridad"], [
+    ["RF-01", "Vincular una cuenta de Telegram a un empleado con un código de un solo uso y con caducidad.", "HU-01", "P1"],
+    ["RF-02", "Atender solo chats privados; en grupos, no vincular ni fichar.", "HU-01", "P1"],
+    ["RF-03", "Explicar cómo vincularse a quien escribe sin estar vinculado, y ofrecer una ayuda (/ayuda).", "HU-01", "P1"],
+    ["RF-04", "Fichar la entrada.", "HU-02", "P1"],
+    ["RF-05", "Fichar la salida.", "HU-02", "P1"],
+    ["RF-06", "Responder a cada intento de fichaje con una confirmación, que incluye la hora registrada, o con el motivo del rechazo.", "HU-02", "P1"],
+    ["RF-07", "Consultar las horas de hoy (/hoy).", "HU-03", "P1"],
+    ["RF-08", "Consultar las horas de la semana (/semana).", "HU-03", "P1"],
+    ["RF-09", "Inicio y cierre de sesión del administrador.", "HU-04", "P1"],
+    ["RF-10", "Alta, edición y baja de empleados, sin borrado.", "HU-04", "P1"],
+    ["RF-11", "Generar el código de vinculación (anulando el anterior) y desvincular una cuenta.", "HU-04", "P1"],
+    ["RF-12", "Listar los tramos por empleado y por rango de fechas, con totales.", "HU-05", "P1"],
+    ["RF-13", "Destacar en el panel los tramos pendientes de salida.", "HU-05, HU-09", "P1"],
+    ["RF-14", "Exportar a CSV por rango de fechas y, opcionalmente, por empleado.", "HU-06", "P1"],
+    ["RF-15", "Cargar datos iniciales de demostración: dos empresas ficticias, cada una con un administrador y varios empleados. Las empresas no se dan de alta desde la aplicación.", "—", "P1"],
+    ["RF-16", "Corregir fichajes: añadir uno omitido, cambiar su hora o anularlo, siempre con motivo.", "HU-07", "P2"],
+    ["RF-17", "Mostrar el historial de correcciones de cada tramo.", "HU-07", "P2"],
+    ["RF-18", "Avisar al empleado por el bot cuando se corrige uno de sus fichajes.", "HU-08", "P2"],
+    ["RF-19", "Consultar el historial de los últimos 30 días (/historial).", "HU-08", "P2"],
+    ["RF-20", "Avisar al empleado cuando uno de sus tramos pasa a pendiente de salida.", "HU-09", "P2"],
+  ], [900, 5470, 1600, 1100]),
+  caption("Requisitos funcionales."),
+
+  h2("4.4. Requisitos no funcionales"),
+  table(["ID", "Tipo", "Requisito"], [
+    ["RNF-01", "Aislamiento", "Una prueba de integración con dos empresas ficticias comprueba todas las pantallas del panel, incluido el acceso con identificadores de la otra empresa."],
+    ["RNF-02", "Horas correctas", "Las horas se muestran siempre en la hora local de la empresa y las duraciones son correctas a medianoche y en los cambios de hora."],
+    ["RNF-03", "Trazabilidad", "A partir del historial se puede reconstruir cada fichaje y todas sus correcciones."],
+    ["RNF-04", "Seguridad del panel", "Contraseñas guardadas con un hash, nunca en claro; formularios protegidos frente a CSRF; cierre de sesión."],
+    ["RNF-05", "Secretos", "El token del bot y las credenciales de la base de datos no se guardan en el repositorio."],
+    ["RNF-06", "Privacidad (RGPD)", "Del empleado solo se guardan los datos necesarios: nombre, apellidos, el identificador de su cuenta de Telegram y, si la empresa lo usa, un identificador interno. Ni teléfono ni ubicación. Al vincularse recibe un aviso breve de privacidad."],
+    ["RNF-07", "Usabilidad del bot", "Fichar es un toque; la respuesta llega en menos de 3 segundos en condiciones normales; textos en español y horas en formato de 24 horas."],
+    ["RNF-08", "Demostración local", "El bot funciona sin publicar ninguna URL en Internet y el panel se sirve desde el propio PC."],
+    ["RNF-09", "Calidad", "Cada regla de negocio tiene al menos una prueba automática y el esquema de la base de datos está versionado."],
+    ["RNF-10", "Extensibilidad", "Añadir otro canal de mensajería no obliga a cambiar las reglas de negocio."],
+    ["RNF-11", "Compatibilidad del CSV", "El CSV se abre correctamente en Excel y en LibreOffice con configuración española (tildes y separador)."],
+  ], [1000, 2000, 6070]),
+  caption("Requisitos no funcionales."),
+
+  h2("4.5. Reglas de negocio"),
+  p("Las reglas de negocio son los casos que la aplicación debe tratar correctamente para que el registro sea fiable. Cinco se identificaron al plantear el proyecto (doble entrada, mensaje duplicado, salida olvidada, medianoche y cambio de hora); el resto surgieron al redactar la especificación. Cada regla tendrá al menos una prueba automática (apartado 7)."),
+  table(["ID", "Regla", "Comportamiento esperado"], [
+    ["RN-01", "Doble entrada", "Con un tramo abierto (que no esté pendiente de salida), una entrada nueva se rechaza y no se registra nada."],
+    ["RN-02", "Salida sin entrada", "Sin un tramo abierto, una salida se rechaza y no se registra nada."],
+    ["RN-03", "Mensaje duplicado", "Telegram puede entregar el mismo mensaje más de una vez. Cada mensaje se procesa como mucho una vez: el duplicado no genera otro fichaje ni otra respuesta."],
+    ["RN-04", "Salida olvidada", "Un tramo abierto desde hace más de 16 horas pasa a «pendiente de salida». No bloquea una entrada nueva, no admite la salida por el bot y nunca se cierra solo: solo lo cierra una corrección del administrador. El margen de 16 horas permite turnos de 12 horas y detecta cualquier olvido de un día para otro."],
+    ["RN-05", "Medianoche", "Un tramo pertenece a la jornada del día de su entrada y cuenta entero en ese día. Por ejemplo, de lunes a las 22:00 a martes a las 06:00 son 8 horas del lunes."],
+    ["RN-06", "Cambio de hora", "La duración es el tiempo real transcurrido: de 22:00 a 06:00 son **7 horas** la noche del 28 al 29/03/2026 y **9 horas** la del 24 al 25/10/2026. Al corregir, una hora que no existe ese día se rechaza y una que existe dos veces se toma como la primera."],
+    ["RN-07", "Hora del fichaje", "Se registra la hora en que Telegram recibió el mensaje, no la hora en que la aplicación lo procesa. Así, si la aplicación estaba parada, los fichajes se registran con su hora real, y el empleado no puede alterarla."],
+    ["RN-08", "Solo cuenta lo confirmado", "Un fichaje solo está hecho cuando el bot lo confirma. Telegram guarda los mensajes pendientes 24 horas; si la aplicación está parada más tiempo, se pierden y el empleado no recibe confirmación."],
+    ["RN-09", "Inmutabilidad", "Los fichajes no se modifican ni se borran. Las correcciones se guardan aparte con su autor, su fecha, su motivo y el valor anterior y el nuevo."],
+    ["RN-10", "Coherencia de las correcciones", "Tras una corrección, cada salida es posterior a su entrada, no hay tramos solapados, no hay nada en el futuro y hay como mucho un tramo abierto. El motivo es obligatorio."],
+    ["RN-11", "Aislamiento entre empresas", "Un administrador solo ve y modifica datos de su empresa. Pedir un recurso de otra empresa responde igual que si no existiera."],
+    ["RN-12", "Código de vinculación", "8 caracteres, de un solo uso y válido 24 horas. Generar uno nuevo anula el anterior. Máximo 5 intentos fallidos por cuenta cada 15 minutos."],
+    ["RN-13", "Una cuenta, un empleado", "Una cuenta de Telegram se vincula a un solo empleado en toda la instalación."],
+    ["RN-14", "Baja y desvinculación", "Un empleado dado de baja o desvinculado no puede fichar, pero sus registros se conservan."],
+    ["RN-15", "Conservación", "En esta versión no se borra ningún registro, para respetar el plazo de cuatro años. La eliminación de los registros antiguos queda como línea futura."],
+  ], [1000, 2200, 5870]),
+  caption("Reglas de negocio."),
 
   h1("5. Diseño de la aplicación"),
   h2("5.1. Arquitectura"),
@@ -197,7 +281,7 @@ const contenido = [
 
   h1("7. Pruebas"),
   p("Se prevén dos niveles de pruebas:"),
-  bullet("**Pruebas unitarias (JUnit 5)** de las reglas de negocio de la Tabla 1."),
+  bullet("**Pruebas unitarias (JUnit 5)** de las reglas de negocio del apartado 4.5."),
   bullet("**Pruebas de integración (Spring Boot Test con MySQL real)**, incluida la prueba de aislamiento entre dos empresas ficticias."),
   pending("Añadir los casos de prueba y sus resultados cuando se ejecuten."),
 
@@ -219,7 +303,7 @@ const contenido = [
     ],
     [CONTENT_W - 2800, 2800]
   ),
-  caption("Tabla 2. Hitos del proyecto."),
+  caption("Hitos del proyecto."),
   pending("Insertar captura del cronograma de GitHub Projects."),
 
   // 9
@@ -231,14 +315,14 @@ const contenido = [
     ["GitHub", "Alojamiento remoto del repositorio privado FichajeApp y copia de seguridad del código."],
     ["GitHub Projects", "Tablero de tareas y cronograma del proyecto (apartado 8.2)."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 3. Herramientas de control de versiones y gestión."),
+  caption("Herramientas de control de versiones y gestión."),
   h2("9.2. Asistencia y entorno de desarrollo"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Claude Code (Anthropic)", "Asistente de inteligencia artificial utilizado para debatir la arquitectura, comparar alternativas tecnológicas y configurar el entorno de desarrollo en la nube."],
     ["Entorno en la nube (contenedor Ubuntu 24.04)", "Entorno aislado donde se clona el repositorio y se prueban las instalaciones de Java, Maven y MySQL."],
     ["Visual Studio Code", "Editor, con las extensiones de Java y Spring Boot, para escribir, ejecutar y depurar el código."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 4. Herramientas de asistencia y entorno de desarrollo."),
+  caption("Herramientas de asistencia y entorno de desarrollo."),
   h2("9.3. Lenguajes y frameworks"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Java 21 (OpenJDK)", "Lenguaje principal de toda la aplicación: núcleo, bot y panel."],
@@ -249,24 +333,24 @@ const contenido = [
     ["Thymeleaf", "Plantillas HTML del panel de administración, renderizadas en el servidor."],
     ["Flyway", "Migraciones de la base de datos: el esquema queda versionado en archivos SQL."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 5. Lenguajes y frameworks."),
+  caption("Lenguajes y frameworks."),
   h2("9.4. Canal de mensajería"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Telegram Bot API (long polling)", "Canal por el que el empleado ficha la entrada y la salida. El modo long polling permite que la aplicación consulte los mensajes a Telegram, lo que hace posible la demostración desde un PC sin publicar una URL en Internet."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 6. Canal de mensajería."),
+  caption("Canal de mensajería."),
   pending("Decidir si la comunicación con Telegram se hace con la librería TelegramBots (módulos sin Spring) o llamando directamente a la API HTTP. El starter de TelegramBots para Spring no se usa porque declara Spring Boot 3.5.5, incompatible con la versión elegida."),
   h2("9.5. Base de datos"),
   table(["Herramienta", "Función en el proyecto"], [
     ["MySQL 8", "Base de datos relacional que almacena empresas, empleados, fichajes y correcciones. Su instalación (versión 8.0.46) se probó en el entorno en la nube."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 7. Base de datos."),
+  caption("Base de datos."),
   h2("9.6. Pruebas"),
   table(["Herramienta", "Función en el proyecto"], [
     ["JUnit 5", "Pruebas automáticas de las reglas de negocio: doble entrada, actualización duplicada de Telegram, jornada abierta, medianoche y cambio de hora."],
     ["Spring Boot Test + MySQL", "Pruebas de integración contra una base de datos real, incluida la prueba de aislamiento entre dos empresas ficticias."],
   ], [2800, CONTENT_W - 2800]),
-  caption("Tabla 8. Herramientas de pruebas."),
+  caption("Herramientas de pruebas."),
 
   // 10
   h1("10. Desarrollo del Proyecto"),
@@ -288,7 +372,7 @@ const contenido = [
     ["Microsoft Teams", "La API en sí **no es de pago**: Teams es un canal estándar de Azure AI Bot Service, que no tiene coste. La barrera es el **acceso**: para probar el bot hace falta una organización de Microsoft 365 con Teams en la que un administrador permita subir aplicaciones propias, y el entorno de pruebas gratuito de Microsoft (Microsoft 365 Developer Program) solo está disponible para suscriptores de Visual Studio Professional o Enterprise y para socios de Microsoft. Además, Teams entrega los mensajes en una URL pública (HTTPS), por lo que la demostración no se podría hacer desde el PC como con Telegram."],
     ["WhatsApp", "El acceso a la API (WhatsApp Cloud API de Meta) es gratuito, pero **los mensajes se cobran por unidad**. Desde el 1 de octubre de 2026, Meta cobra también los mensajes de servicio (las respuestas a mensajes que envía el usuario) a partir de los 1.000 gratuitos al mes por número de teléfono, y las plantillas, que son los mensajes que inicia la empresa (por ejemplo, un recordatorio de fichar la salida), se cobran siempre. Las tarifas dependen del país."],
   ], [2000, CONTENT_W - 2000]),
-  caption("Tabla 9. Condiciones de los canales de mensajería previstos."),
+  caption("Condiciones de los canales de mensajería previstos."),
   p("Por estos motivos, en esta versión se mantiene Telegram como único canal, al ser gratuito, no requerir licencias y permitir la demostración sin publicar la aplicación en Internet."),
   pending("Otras posibles mejoras."),
 

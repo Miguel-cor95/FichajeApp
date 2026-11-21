@@ -79,7 +79,7 @@ Spec-Driven Development de `specs/README.md`.
 | Tarea | Inicio | Fin |
 |---|---|---|
 | Requisitos y reglas de negocio (apartado 4) a partir de la especificación | 21/11 | 22/11 |
-| Diseño (apartado 5) y metodología y planificación (apartado 8) a partir del plan | 22/11 | 23/11 |
+| Diseño (apartado 5), seguridad y protección de datos (apartado 6) y metodología y planificación (apartado 8) a partir del plan | 22/11 | 23/11 |
 | Capturas del código más relevante con su explicación (apartado 10) | 24/11 | 28/11 |
 | Pruebas y resultados (apartados 7 y 11) | 28/11 | 28/11 |
 | Conclusiones, trabajos futuros y bibliografía | 29/11 | 29/11 |

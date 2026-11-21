@@ -28,9 +28,11 @@ especificación, no contra lo que se recuerde de una conversación.
 ## Relación con la memoria
 
 - **8.1 Metodología:** este flujo.
-- **4.1 Requisitos funcionales:** apartado 5 de la especificación (RF-xx).
-- **4.2 Requisitos no funcionales:** apartado 7 (RNF-xx).
-- **4.3 Reglas de negocio:** apartado 6 (RN-xx).
+- **4.1 Actores:** apartado 2 de la especificación.
+- **4.2 Historias de usuario:** apartado 4 (HU-xx).
+- **4.3 Requisitos funcionales:** apartado 5 (RF-xx).
+- **4.4 Requisitos no funcionales:** apartado 7 (RNF-xx).
+- **4.5 Reglas de negocio:** apartado 6 (RN-xx).
 - **7. Pruebas:** los escenarios de aceptación de cada historia y las pruebas de cada RN.
 
 ## Trazabilidad
