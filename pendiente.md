@@ -23,11 +23,12 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## GitHub Projects
 
-- [ ] Comprobar el nombre del proyecto (la ruta mostraba «@Miguel-cor95's untitled project»); si sigue así, renombrarlo en `···` → **Settings**.
-- [ ] Crear el campo **Fase** (*Single select*) con las seis fases.
-- [ ] Meter las tareas de `planificacion.md` con *Start date* y *Target date*.
+- [x] Proyecto «FichajeApp» creado (se borraron o cerraron los «untitled project» sobrantes).
+- [x] Campo **Fase** creado (reutilizando el campo *Team* de la plantilla) con las seis fases y colores. El roadmap ya agrupa por Fase.
+- [ ] Meter las tareas de `planificacion.md` con *Start date* y *Target date* (se van metiendo día a día; hechas: Análisis).
 - [ ] Revisar y ajustar las fechas a tu disponibilidad real.
-- [ ] Agrupar el **Monthly roadmap** por Fase y hacer la primera captura para el apartado 8.2.
+- [ ] Hacer la captura del roadmap para el apartado 8.2.
+- [ ] Limpiar lo que sobra: vistas *Quarterly roadmap* y *View 4*, campos *Iteration* y *Quarter*.
 
 ## Herramientas
 
