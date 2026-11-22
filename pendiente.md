@@ -6,10 +6,7 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 - [x] **Especificación (SDD):** constitución y especificación aprobadas el 21/11, con revisión de seguridad (`specs/`). Siguiente: `plan.md` (borrador de los apartados 1–6 el 22/11; faltan bot y panel el 23/11) y `tareas.md` (23/11).
 
-- [ ] **Conexión con Telegram:** librería TelegramBots (módulos sin Spring) o API HTTP directa.
-  - Propuesta en `plan.md` (D-01): **TelegramBots 10.3.0, módulos sin Spring** (`telegrambots-longpolling` + `telegrambots-client`). Falta aprobarla junto con el plan.
-  - Comprobado el 22/11: depende de OkHttp, Jackson 2 y Kotlin, y Spring Boot 4.1.3 ya gestiona Jackson 2 (2.21.8) y Kotlin (2.3.21), así que no choca.
-  - Motivo de la duda: el starter de TelegramBots para Spring declara Spring Boot 3.5.5, y se va a usar Spring Boot 4.1.3.
+- [x] **Conexión con Telegram:** decidido el 22/11: **llamadas directas a la API HTTP** con el `RestClient` de Spring (D-01 del plan, constitución v1.2). Motivo principal: la aplicación confirma cada mensaje a Telegram solo después de guardarlo. Si el 28/11 da problemas, se cambia a TelegramBots sin salir de `infraestructura.telegram`.
 
 ## Memoria
 

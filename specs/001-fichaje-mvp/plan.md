@@ -1,6 +1,6 @@
 # Plan técnico 001 · FichajeApp, versión mínima (MVP)
 
-- **Estado:** 📝 borrador (apartados 1 a 6, 22/11/2026). Pendiente de aprobación.
+- **Estado:** 📝 borrador (apartados 1 a 6, 22/11/2026). D-01 aprobada el 22/11; el resto, pendiente de aprobación.
 - **Especificación:** [`especificacion.md`](especificacion.md) (aprobada el 21/11/2026).
 - **Siguiente:** apartados 7 y 8 (flujo del bot y pantallas del panel) el 23/11, y después `tareas.md`.
 
@@ -14,7 +14,7 @@
 
 | ID | Decisión | Motivo | Cumple |
 |---|---|---|---|
-| D-01 | **TelegramBots 10.3.0, módulos sin Spring** (`telegrambots-longpolling` y `telegrambots-client`). | Menos código y menos riesgo que llamar a la API HTTP a mano. Comprobado el 22/11 en Maven Central: depende de OkHttp, Jackson 2 y Kotlin; Spring Boot 4.1.3 ya gestiona Jackson 2 (2.21.8) y Kotlin (2.3.21), así que no hay conflicto. El *starter* para Spring no se usa (declara Spring Boot 3.5.5). | Const. VIII, RNF-08 |
+| D-01 | **Llamadas directas a la API HTTP de Telegram** con el `RestClient` de Spring y el Jackson que ya trae Spring Boot. Se usan tres métodos: `getUpdates` (long polling), `sendMessage` y `setMyCommands`. Decidido el 22/11 (ver 2.5). | **La aplicación decide cuándo confirma cada mensaje a Telegram: solo después de guardarlo.** Así un mensaje no se pierde si la aplicación se cae (HU-02.6, RN-07). Además, no añade dependencias, controla qué se escribe en los logs y se explica mejor en la defensa. Se descartó la librería TelegramBots 10.3.0 porque confirma los mensajes antes de procesarlos y añade OkHttp, Kotlin y una segunda versión de Jackson. | Const. VII, VIII, XIII · RN-03, RN-07, RNF-08 |
 | D-02 | **Botones fijos bajo el teclado** (*reply keyboard*), no botones dentro del mensaje. | Al pulsarlos se envía un mensaje normal, que trae la hora de envío (`message.date`). Los botones dentro del mensaje no la traen. | RN-07, P-02 |
 | D-03 | **El bot se arranca solo si `fichajeapp.telegram.habilitado=true`.** | En el entorno en la nube y en las pruebas el bot está apagado y no hace falta el token. | Const. IX |
 | D-04 | **Instantes en columnas `DATETIME(6)` en UTC**, mapeados a `java.time.Instant` con `hibernate.jdbc.time_zone=UTC`. | `TIMESTAMP` convierte según la zona de la sesión y acaba en 2038. Con 6 decimales MySQL no redondea un instante «hacia el futuro». | Const. IV, RN-06 |
@@ -91,8 +91,10 @@ es.fichajeapp
 │   └── puertos/CanalMensajeria
 └── infraestructura
     ├── persistencia   entidades JPA (EmpresaEntidad…) y repositorios Spring Data
-    ├── telegram       TelegramConfig, BotTelegram, InterpreteMensajes, TecladoFichaje,
-    │                  CanalTelegram (implementa CanalMensajeria)
+    ├── telegram       TelegramConfig, ClienteTelegram (llamadas HTTP), BucleSondeo
+    │                  (long polling y confirmación), BotTelegram (atiende cada mensaje),
+    │                  InterpreteMensajes, TecladoFichaje, CanalTelegram (implementa
+    │                  CanalMensajeria) y api/ (Update, Message, Chat, User…)
     ├── web            controladores del panel, formularios y CsvRespuesta
     └── seguridad      SeguridadConfig, AdministradorDetalles, BloqueoInicioSesion
 ```
@@ -132,13 +134,16 @@ defensa (constitución, art. VII).
 sequenceDiagram
     actor E as Empleado
     participant T as Telegram
+    participant S as BucleSondeo
     participant B as BotTelegram
     participant F as FicharServicio
     participant R as ReglasFichaje (dominio)
     participant DB as MySQL
 
     E->>T: pulsa «Entrada» (08:02)
-    T->>B: update 123, message.date = 08:02
+    S->>T: getUpdates(offset = 123)
+    T-->>S: update 123, message.date = 08:02
+    S->>B: atender(update 123)
     B->>F: fichar(canal, idExterno, ENTRADA, 08:02, update 123)
     F->>DB: ¿mensaje 123 ya procesado? (RN-03)
     F->>DB: vinculación activa + empleado (bloqueado con FOR UPDATE)
@@ -147,8 +152,47 @@ sequenceDiagram
     R-->>F: Aceptado (o Rechazado con motivo)
     F->>DB: INSERT fichaje + INSERT mensaje_procesado (misma transacción)
     F-->>B: resultado
-    B->>T: «Entrada registrada a las 08:02»
+    B->>T: sendMessage «Entrada registrada a las 08:02»
+    S->>T: getUpdates(offset = 124): confirma el 123
 ```
+
+### 2.5. Cómo se habla con Telegram
+
+`BucleSondeo` es un hilo propio que arranca y se para con la aplicación (`SmartLifecycle`),
+solo si `fichajeapp.telegram.habilitado=true`:
+
+1. Pide los mensajes con `getUpdates(offset, timeout = 50 s, allowed_updates = ["message"])`.
+   Telegram mantiene la conexión abierta hasta que llega algo o pasan los 50 segundos.
+2. Atiende los mensajes **de uno en uno y en orden**. Cada uno se guarda en su propia
+   transacción.
+3. **Solo cuando un mensaje se ha guardado**, el `offset` pasa a `update_id + 1`. La
+   siguiente llamada a `getUpdates` con ese `offset` es la que le dice a Telegram que
+   ya puede olvidarlo.
+4. Si al guardar falla algo (por ejemplo, MySQL está parado), no se avanza el `offset`:
+   se espera (1, 2, 4… hasta 30 s) y se reintenta. El mensaje no se pierde.
+5. Si el mismo mensaje falla 3 veces seguidas por un error que no es de conexión, se
+   anota en el log (sin su texto) y se salta, para que un mensaje raro no bloquee el bot.
+
+El `offset` se guarda en memoria y empieza en 0 al arrancar. Telegram reenvía entonces
+todo lo que no se le confirmó, y `mensaje_procesado` descarta lo que ya estaba guardado
+(RN-03).
+
+Errores de Telegram que se tratan:
+
+| Respuesta | Qué hace la aplicación |
+|---|---|
+| 429 *Too Many Requests* | Espera los segundos que indica `retry_after`. |
+| 409 *Conflict* (otra copia del bot está pidiendo mensajes) | Lo anota y reintenta a los 30 s. |
+| 401 *Unauthorized* (token incorrecto) | Para el bot con un mensaje claro en el log, sin el token. |
+| Error de red o tiempo agotado | Espera y reintenta, como en el paso 4. |
+
+**El token va dentro de la URL** (`https://api.telegram.org/bot<token>/método`) y las
+excepciones de red de Spring incluyen la URL en su mensaje. Por eso `ClienteTelegram`
+captura todas las excepciones y las vuelve a lanzar con el token sustituido por `***`.
+Una prueba comprueba que el token no aparece en ningún mensaje de error (const. XIII).
+
+El tiempo de espera de lectura del cliente HTTP es de 60 s, mayor que los 50 s del long
+polling, para que una espera normal no se confunda con un fallo.
 
 ## 3. Modelo de datos
 
@@ -294,11 +338,12 @@ consultas por fechas cargan un día de margen por cada lado y filtran después.
 |---|---|---|
 | RN-01 Doble entrada | `ReglasFichaje` | `ReglasFichajeTest` (unitaria) |
 | RN-02 Salida sin entrada | `ReglasFichaje` | `ReglasFichajeTest` |
-| RN-03 Mensaje duplicado | `MensajesDuplicados` + clave primaria de `mensaje_procesado` | `FicharServicioIT` (integración: el mismo `update_id` dos veces) |
+| RN-03 Mensaje duplicado | `MensajesDuplicados` + clave primaria de `mensaje_procesado`; `BucleSondeo` confirma solo lo guardado | `FicharServicioIT` (el mismo `update_id` dos veces) y `BucleSondeoTest` (no avanza el `offset` si falla el guardado) |
 | RN-04 Tramo olvidado | `CalculadoraJornadas`, `ReglasFichaje` | `CalculadoraJornadasTest`, `ReglasFichajeTest` |
 | RN-05 Medianoche | `CalculadoraJornadas` | `CalculadoraJornadasTest` (lunes 22:00 → martes 06:00 = 8 h del lunes) |
 | RN-06 Cambio de hora | `CalculadoraJornadas`, `HoraLocalAdmin` | `CalculadoraJornadasTest` (7 h y 9 h), `HoraLocalAdminTest` (hora inexistente y repetida) |
 | RN-07 Hora del fichaje | `BotTelegram` (usa `message.date`) | `InterpreteMensajesTest`, `FicharServicioIT` |
+| Const. XIII Token fuera de los logs | `ClienteTelegram` | `ClienteTelegramTest` (con `MockRestServiceServer`) |
 | RN-08 Solo cuenta lo confirmado | Comportamiento de Telegram; se documenta | Prueba funcional manual (apartado 11 de la memoria) |
 | RN-09 Inmutabilidad | D-06 y D-07 | `CorreccionServicioIT` (el original sigue igual) y prueba de que el usuario `fichajeapp` no puede hacer `UPDATE fichaje` |
 | RN-10 Coherencia de correcciones | `ValidadorCorreccion` | `ValidadorCorreccionTest` |
@@ -312,12 +357,14 @@ consultas por fechas cargan un día de margen por cada lado y filtran después.
 
 ## 5. Concurrencia y fallos
 
-- **Dos toques seguidos:** el bot procesa los mensajes de uno en uno
-  (`LongPollingSingleThreadUpdateConsumer`), así que el segundo ya ve el tramo abierto.
+- **Dos toques seguidos:** `BucleSondeo` atiende los mensajes de uno en uno y en orden
+  (2.5), así que el segundo ya ve el tramo abierto.
   Además, `FicharServicio` bloquea la fila del empleado (`SELECT … FOR UPDATE`) para
   que un fichaje y una corrección del panel no se crucen.
 - **La aplicación se para:** al arrancar, Telegram entrega los mensajes pendientes con
-  su hora real (RN-07, HU-02.6). Los que lleven más de 24 horas se pierden (RN-08).
+  su hora real (RN-07, HU-02.6), incluidos los que se recibieron y no llegaron a
+  guardarse, porque no se habían confirmado (2.5). Los que lleven más de 24 horas se
+  pierden (RN-08).
 - **Se cae justo después de guardar y antes de responder:** el fichaje está guardado y
   el mensaje marcado como procesado, así que al reintentar no se duplica, pero el
   empleado no recibe la confirmación. Lo verá con `/hoy`. Se anota como limitación
@@ -350,37 +397,36 @@ fichajeapp:
     habilitado: false
     token: ${TELEGRAM_BOT_TOKEN:}
     usuario-bot: ${TELEGRAM_BOT_USUARIO:}
+    sondeo: 50s
+    tiempo-lectura: 60s
   tramo-olvidado: 16h
   codigo-vinculacion:
     validez: 24h
     intentos-max: 5
     ventana-intentos: 15m
-logging.level:
-  okhttp3: WARN
-  org.telegram: WARN
 ```
 
 - `ddl-auto: validate`: el esquema lo crea Flyway; Hibernate solo comprueba que las
   entidades coinciden.
 - `open-in-view: false`: las consultas se hacen en los servicios, no al pintar la página.
-- Los niveles de log de OkHttp y TelegramBots se dejan en `WARN` para no escribir nunca
-  una URL con el token (constitución, art. XIII).
+- No se activa el log de las peticiones HTTP: llevarían el token en la URL
+  (constitución, art. XIII, y apartado 2.5).
 - Perfiles: `demo` (carga `db/demo` y activa el bot) y `test` (esquema
   `fichajeapp_test`, bot apagado).
 
-Dependencias de `pom.xml` (todas con la versión que gestiona Spring Boot 4.1.3, salvo
-TelegramBots):
+Dependencias de `pom.xml` (todas con la versión que gestiona Spring Boot 4.1.3). Para
+Telegram no hace falta ninguna: el `RestClient` viene con `spring-boot-starter-webmvc` y
+se configura a mano con el cliente HTTP de Java (`JdkClientHttpRequestFactory`).
 
 | Dependencia | Para qué |
 |---|---|
-| `spring-boot-starter-webmvc` | Servidor web y controladores del panel. |
+| `spring-boot-starter-webmvc` | Servidor web y controladores del panel, y `RestClient` para la API de Telegram. |
 | `spring-boot-starter-thymeleaf` + `thymeleaf-extras-springsecurity6` | Plantillas del panel y datos del usuario en ellas. |
 | `spring-boot-starter-security` | Inicio de sesión, CSRF y sesiones. |
 | `spring-boot-starter-validation` | Validación de formularios (motivo obligatorio, longitudes). Comprobada en Maven Central el 22/11. |
 | `spring-boot-starter-data-jpa` | Entidades y repositorios. |
 | `spring-boot-starter-flyway` + `flyway-mysql` | Migraciones del esquema. |
 | `mysql-connector-j` (runtime) | Controlador JDBC de MySQL. |
-| `telegrambots-longpolling` y `telegrambots-client` 10.3.0 | Recibir y enviar mensajes de Telegram. |
 | `spring-boot-starter-test`, `spring-boot-starter-webmvc-test`, `spring-security-test` | JUnit 5, MockMvc y pruebas con usuario autenticado. |
 
 ## 7. Flujo de conversación del bot
@@ -398,3 +444,4 @@ TelegramBots):
 | Fecha | Cambio |
 |---|---|
 | 22/11/2026 | Borrador de los apartados 1 a 6: decisiones, arquitectura, modelo de datos, trazabilidad, concurrencia y configuración. |
+| 22/11/2026 | D-01 aprobada: API HTTP directa en lugar de TelegramBots. Se añade el apartado 2.5 y se quitan las dependencias de TelegramBots. |

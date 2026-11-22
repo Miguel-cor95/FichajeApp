@@ -4,7 +4,7 @@ Principios que no cambian de una especificación a otra. Si una especificación 
 plan los contradice, manda la constitución; para cambiarla hay que hacerlo de forma
 explícita, subiendo la versión y anotando el motivo al final.
 
-**Versión 1.1** · 21/11/2026 · ✅ Aprobada
+**Versión 1.2** · 22/11/2026 · ✅ Aprobada
 
 ---
 
@@ -72,9 +72,9 @@ válidas se elige la que se pueda explicar mejor en la memoria y en la defensa.
 | Canal | Telegram Bot API con long polling |
 | Pruebas | JUnit 5 + Spring Boot Test |
 
-Pendiente de decidir en el plan: TelegramBots (módulos sin Spring) o llamadas
-directas a la API HTTP. El starter para Spring no se usa porque declara Spring Boot
-3.5.5. Cualquier cambio del stack se anota en `notas.md` con su motivo.
+Con Telegram se habla mediante llamadas directas a su API HTTP, con el `RestClient`
+de Spring (decisión D-01 del plan 001, 22/11/2026). No se usa la librería TelegramBots.
+Cualquier cambio del stack se anota en `notas.md` con su motivo.
 
 ## IX. Secretos fuera del repositorio
 
@@ -120,3 +120,4 @@ Reglas que cumple todo el código, sea cual sea la especificación:
 |---|---|---|
 | 1.0 | 21/11/2026 | Primera versión, a partir de las decisiones del 20/11/2026. Aprobada el mismo día. |
 | 1.1 | 21/11/2026 | Se añade el art. XIII (programación segura) tras la revisión de seguridad. |
+| 1.2 | 22/11/2026 | Art. VIII: se cierra la decisión pendiente sobre Telegram (API HTTP directa). |

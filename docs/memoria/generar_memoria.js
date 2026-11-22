@@ -391,9 +391,10 @@ const contenido = [
   h2("9.4. Canal de mensajería"),
   table(["Herramienta", "Función en el proyecto"], [
     ["Telegram Bot API (long polling)", "Canal por el que el empleado ficha la entrada y la salida. El modo long polling permite que la aplicación consulte los mensajes a Telegram, lo que hace posible la demostración desde un PC sin publicar una URL en Internet."],
+    ["RestClient (Spring)", "Cliente HTTP con el que la aplicación pide los mensajes a Telegram y envía las respuestas del bot, sin librerías adicionales."],
   ], [2800, CONTENT_W - 2800]),
   tcap("Canal de mensajería."),
-  pending("Decidir si la comunicación con Telegram se hace con la librería TelegramBots (módulos sin Spring) o llamando directamente a la API HTTP. El starter de TelegramBots para Spring no se usa porque declara Spring Boot 3.5.5, incompatible con la versión elegida."),
+  p("La comunicación con Telegram se hace con llamadas directas a su API HTTP, usando el cliente RestClient que ya incluye Spring. Se valoró la librería TelegramBots, pero se descartó por dos motivos: confirma a Telegram que ha recibido cada mensaje antes de que la aplicación lo haya guardado, de modo que un fallo en ese momento haría perder el fichaje, y añade tres dependencias más (OkHttp, Kotlin y una segunda versión de Jackson). Con las llamadas directas, la aplicación solo confirma un mensaje después de guardarlo y controla que el token del bot no aparezca nunca en los registros."),
   h2("9.5. Base de datos"),
   table(["Herramienta", "Función en el proyecto"], [
     ["MySQL 8", "Base de datos relacional que almacena empresas, empleados, fichajes y correcciones. Su instalación (versión 8.0.46) se probó en el entorno en la nube."],

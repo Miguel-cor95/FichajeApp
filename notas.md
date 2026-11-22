@@ -65,7 +65,7 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 | Herramienta | Estado | Función en el proyecto |
 |---|---|---|
 | Telegram Bot API (long polling) | 📌 | Canal por el que el empleado ficha entrada y salida. Long polling permite hacer la demo desde el PC sin publicar una URL. |
-| TelegramBots (módulos sin Spring) **o** API HTTP directa | ❓ | Comunicación con Telegram desde un adaptador aislado. El starter para Spring de TelegramBots declara Spring Boot 3.5.5, por eso no se usa. |
+| `RestClient` de Spring (llamadas directas a la API HTTP) | 📌 | Comunicación con Telegram desde un adaptador aislado (`getUpdates`, `sendMessage`, `setMyCommands`). Decidido el 22/11/2026 frente a la librería TelegramBots: así la aplicación confirma cada mensaje a Telegram solo después de guardarlo (no se pierden fichajes si se cae), no añade dependencias y controla que el token no salga en los logs. TelegramBots 10.3.0 confirma los mensajes antes de procesarlos y añade OkHttp, Kotlin y una segunda versión de Jackson; su starter para Spring declara Spring Boot 3.5.5. |
 
 ### Canales futuros (línea futura, apartado 12.2 de la memoria)
 
@@ -100,6 +100,7 @@ Comprobado el 20/11/2026:
 | Maven Central — https://repo.maven.apache.org/maven2/ | Versiones de Spring Boot, TelegramBots y dependencias gestionadas. | 20/11/2026 |
 | `pom.xml` del starter de TelegramBots — https://github.com/rubenlagus/TelegramBots | Compatibilidad del starter con Spring Boot (declara 3.5.5). | 20/11/2026 |
 | Telegram Bot API — https://core.telegram.org/bots/api | Funcionamiento del bot, long polling y actualizaciones. | 20/11/2026 |
+| Código de TelegramBots 10.x (`BotSession.java`, `LongPollingSingleThreadUpdateConsumer.java`) — https://github.com/rubenlagus/TelegramBots | Cuándo confirma la librería los mensajes a Telegram (antes de procesarlos). Motivo de la decisión D-01. | 22/11/2026 |
 | Estatuto de los Trabajadores, art. 34.9 — https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 | Requisitos del registro de jornada (inicio y fin diarios, conservación 4 años, acceso de trabajadores, representantes e Inspección). | 20/11/2026 |
 | Meta — Pricing on the WhatsApp Business Platform — https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing | Coste de la API de WhatsApp (cambio del 01/10/2026). | 20/11/2026 |
 | Microsoft — Azure AI Bot Service, Upload your custom app y M365 Developer Program (Microsoft Learn) | Coste y requisitos de acceso para un bot de Teams. | 20/11/2026 |
