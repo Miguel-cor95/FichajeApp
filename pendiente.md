@@ -4,11 +4,11 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## Decisiones
 
-- [x] **Especificación (SDD):** constitución y especificación aprobadas el 21/11, con revisión de seguridad (`specs/`). Siguiente: `plan.md` y `tareas.md` (22–23/11).
+- [x] **Especificación (SDD):** constitución y especificación aprobadas el 21/11, con revisión de seguridad (`specs/`). Siguiente: `plan.md` (borrador de los apartados 1–6 el 22/11; faltan bot y panel el 23/11) y `tareas.md` (23/11).
 
 - [ ] **Conexión con Telegram:** librería TelegramBots (módulos sin Spring) o API HTTP directa.
-  - Recomendación: la librería, por el plazo (menos código y menos riesgo).
-  - Decidir **antes del viernes 27/11**, que es cuando empieza el bot.
+  - Propuesta en `plan.md` (D-01): **TelegramBots 10.3.0, módulos sin Spring** (`telegrambots-longpolling` + `telegrambots-client`). Falta aprobarla junto con el plan.
+  - Comprobado el 22/11: depende de OkHttp, Jackson 2 y Kotlin, y Spring Boot 4.1.3 ya gestiona Jackson 2 (2.21.8) y Kotlin (2.3.21), así que no choca.
   - Motivo de la duda: el starter de TelegramBots para Spring declara Spring Boot 3.5.5, y se va a usar Spring Boot 4.1.3.
 
 ## Memoria
@@ -45,4 +45,4 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## Al crear el proyecto Spring Boot
 
-- [ ] Volver a comprobar en Maven Central `spring-boot-starter-validation` 4.1.3 (la consulta dio un error 429 transitorio).
+- [x] `spring-boot-starter-validation` 4.1.3 comprobado en Maven Central el 22/11.
