@@ -3,7 +3,7 @@
 - **Estado:** ✅ aprobada el 21/11/2026. Siguiente paso: `plan.md` (22/11/2026).
 - **Fecha:** 21/11/2026
 - **Fuentes:** `notas.md`, `planificacion.md`, borrador de la memoria y decisiones del 20/11/2026.
-- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1.
+- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1. 22/11/2026, tras diseñar el plan: excepción en RN-08, HU-02.4 y P-14.
 
 > Este documento dice **qué** hace la aplicación y **por qué**. El **cómo** (clases,
 > tablas, librerías) irá en `plan.md`. Las decisiones que se tomaron al pulirla están
@@ -99,7 +99,8 @@ aparece con su duración.
 3. **Dado** un tramo abierto, **cuando** pulso «Entrada», **entonces** se rechaza (RN-01) y el
    bot recuerda a qué hora fiché la entrada.
 4. **Dado** que no tengo tramo abierto, **cuando** pulso «Salida», **entonces** se rechaza
-   (RN-02).
+   (RN-02) y el bot me indica la hora de mi última salida, si la hay. Así, si repito una
+   salida que ya quedó registrada sin confirmación (RN-08), sé que está hecha.
 5. **Dado** que Telegram entrega dos veces el mismo mensaje, **entonces** se registra un
    solo fichaje y se responde una sola vez (RN-03).
 6. **Dado** que la aplicación estaba parada, **cuando** pulso «Entrada» a las 08:00 y,
@@ -276,7 +277,7 @@ el resto han salido al especificar. En la memoria están en el apartado 4.5.
 | RN-05 | **Medianoche** | Un tramo pertenece a la jornada de la fecha local de su entrada y cuenta entero en ese día. Ej.: lunes 22:00 → martes 06:00 son 8 h del lunes. |
 | RN-06 | **Cambio de hora** | La duración es el tiempo real transcurrido. Ej.: 28/03/2026 22:00 → 29/03/2026 06:00 = **7 h**; 24/10/2026 22:00 → 25/10/2026 06:00 = **9 h**. Al corregir, una hora que no existe (29/03/2026 de 02:00 a 02:59) se rechaza, y una que existe dos veces (25/10/2026 de 02:00 a 02:59) se toma como la primera, en horario de verano, y se indica. |
 | RN-07 | **Hora del fichaje** | Se registra la hora en que Telegram recibió el mensaje, no la hora en que la aplicación lo procesa. Así, si la aplicación estaba parada, los fichajes se registran con su hora real al ponerse al día, y el empleado no puede alterar la hora. |
-| RN-08 | **Solo cuenta lo confirmado** | Un fichaje solo está hecho cuando el bot lo confirma. Telegram guarda los mensajes pendientes 24 horas: si la aplicación está parada más tiempo, esos mensajes se pierden y el empleado no recibe confirmación. |
+| RN-08 | **Solo cuenta lo confirmado** | Un fichaje solo está hecho cuando el bot lo confirma. Telegram guarda los mensajes pendientes 24 horas: si la aplicación está parada más tiempo, esos mensajes se pierden y el empleado no recibe confirmación. *Excepción:* si la aplicación se detiene justo después de guardar un fichaje y antes de responder, el fichaje queda registrado sin confirmación. Si el empleado vuelve a pulsar, el bot le indica que ya estaba hecho (HU-02.3 y HU-02.4), y también puede comprobarlo con `/hoy`. |
 | RN-09 | **Inmutabilidad** | Los fichajes no se modifican ni se borran. Las correcciones se guardan aparte con autor, fecha, motivo, valor anterior y valor nuevo. El listado muestra el estado vigente y el historial, todo. |
 | RN-10 | **Coherencia de las correcciones** | Después de una corrección: cada salida es posterior a su entrada, no hay tramos solapados del mismo empleado, no hay nada en el futuro y hay como mucho un tramo abierto. El motivo es obligatorio. |
 | RN-11 | **Aislamiento entre empresas** | Un administrador solo ve y modifica datos de su empresa. Pedir un recurso de otra empresa (por ejemplo, cambiando el identificador en la URL) responde igual que si no existiera. |
@@ -338,6 +339,7 @@ Sin detalle técnico; las tablas y columnas van en el plan.
 - Recordatorios a una hora fija (exigen conocer el horario de cada empleado).
 - Geolocalización y aplicación móvil propia.
 - Purga automática de registros a los cuatro años.
+- Reenviar la confirmación que no llegó a enviarse cuando la aplicación se detiene entre guardar un fichaje y responder (excepción de RN-08).
 - Publicación en Internet: la demostración es local.
 - Otros idiomas.
 
@@ -372,3 +374,4 @@ texto afectado.
 | P-11 | ¿Qué datos se piden del empleado? | Nombre y apellidos. Opcionalmente, un identificador interno de la empresa. Sin DNI ni teléfono (minimización de datos). | HU-04, RNF-06 | ✅ |
 | P-12 | ¿Se recuerda al empleado que fiche la salida? | Solo el aviso cuando el tramo pasa a pendiente de salida (P2). Los recordatorios a hora fija quedan fuera. | HU-09, RF-20 | ✅ |
 | P-13 | ¿Se puede fichar escribiendo? | Sí, con `/entrada` y `/salida` y con las palabras «entrada» y «salida» escritas tal cual, sin distinguir mayúsculas. Nada de lenguaje natural. | HU-02 | ✅ |
+| P-14 | Al diseñar el plan (22/11/2026): ¿qué pasa si la aplicación se detiene entre guardar un fichaje y responder? | Se **acepta como excepción** de RN-08: el fichaje queda registrado sin confirmación. Si el empleado repite el gesto, el rechazo le dice que ya estaba hecho (HU-02.3, HU-02.4). Se descartó guardar la respuesta para reenviarla: más código en los días del bot para un caso rarísimo. Queda como trabajo futuro. | RN-08, HU-02, plan 2.5 | ✅ |

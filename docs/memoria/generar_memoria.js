@@ -270,7 +270,7 @@ const contenido = [
     ["RN-05", "Medianoche", "Un tramo pertenece a la jornada del día de su entrada y cuenta entero en ese día. Por ejemplo, de lunes a las 22:00 a martes a las 06:00 son 8 horas del lunes."],
     ["RN-06", "Cambio de hora", "La duración es el tiempo real transcurrido: de 22:00 a 06:00 son **7 horas** la noche del 28 al 29/03/2026 y **9 horas** la del 24 al 25/10/2026. Al corregir, una hora que no existe ese día se rechaza y una que existe dos veces se toma como la primera."],
     ["RN-07", "Hora del fichaje", "Se registra la hora en que Telegram recibió el mensaje, no la hora en que la aplicación lo procesa. Así, si la aplicación estaba parada, los fichajes se registran con su hora real, y el empleado no puede alterarla."],
-    ["RN-08", "Solo cuenta lo confirmado", "Un fichaje solo está hecho cuando el bot lo confirma. Telegram guarda los mensajes pendientes 24 horas; si la aplicación está parada más tiempo, se pierden y el empleado no recibe confirmación."],
+    ["RN-08", "Solo cuenta lo confirmado", "Un fichaje solo está hecho cuando el bot lo confirma. Telegram guarda los mensajes pendientes 24 horas; si la aplicación está parada más tiempo, se pierden y el empleado no recibe confirmación. Excepción: si la aplicación se detiene justo después de guardar un fichaje y antes de responder, el fichaje queda registrado sin confirmación; si el empleado repite el gesto, el bot le indica que ya estaba hecho."],
     ["RN-09", "Inmutabilidad", "Los fichajes no se modifican ni se borran. Las correcciones se guardan aparte con su autor, su fecha, su motivo y el valor anterior y el nuevo."],
     ["RN-10", "Coherencia de las correcciones", "Tras una corrección, cada salida es posterior a su entrada, no hay tramos solapados, no hay nada en el futuro y hay como mucho un tramo abierto. El motivo es obligatorio."],
     ["RN-11", "Aislamiento entre empresas", "Un administrador solo ve y modifica datos de su empresa. Pedir un recurso de otra empresa responde igual que si no existiera."],
@@ -465,6 +465,8 @@ const contenido = [
   ], [2000, CONTENT_W - 2000]),
   tcap("Condiciones de los canales de mensajería previstos."),
   p("Por estos motivos, en esta versión se mantiene Telegram como único canal, al ser gratuito, no requerir licencias y permitir la demostración sin publicar la aplicación en Internet."),
+  p("Otras mejoras identificadas durante el desarrollo:"),
+  bullet("**Reenviar una confirmación perdida:** si la aplicación se detiene justo entre guardar un fichaje y responder al empleado, hoy el fichaje queda registrado sin confirmación. Guardando la respuesta junto al mensaje procesado, se podría enviar cuando Telegram vuelva a entregar el mensaje."),
   pending("Otras posibles mejoras."),
 
   // 13

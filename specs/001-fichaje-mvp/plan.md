@@ -152,10 +152,14 @@ solo si `fichajeapp.telegram.habilitado=true`:
 3. **Solo cuando un mensaje se ha guardado**, el `offset` pasa a `update_id + 1`. La
    siguiente llamada a `getUpdates` con ese `offset` es la que le dice a Telegram que
    ya puede olvidarlo.
-4. Si al guardar falla algo (por ejemplo, MySQL está parado), no se avanza el `offset`:
-   se espera (1, 2, 4… hasta 30 s) y se reintenta. El mensaje no se pierde.
-5. Si el mismo mensaje falla 3 veces seguidas por un error que no es de conexión, se
-   anota en el log (sin su texto) y se salta, para que un mensaje raro no bloquee el bot.
+4. Si algo falla, depende del tipo de error (tabla siguiente). Nunca se deja un intento
+   de fichaje sin respuesta, salvo que la respuesta misma no se pueda enviar (RF-06).
+
+| Tipo de error | Ejemplo | Qué hace la aplicación |
+|---|---|---|
+| **Pasajero** al procesar | MySQL parado, se pierde la conexión, bloqueo entre transacciones (`TransientDataAccessException` y similares) | No avanza el `offset`. Espera (1, 2, 4… hasta 30 s) y reintenta sin límite. El mensaje espera en Telegram y no se pierde. |
+| **Permanente** al procesar | Un fallo del código ante un mensaje inesperado | Reintentar no serviría: fallaría igual. La transacción se deshace, se responde «No se ha podido registrar. Vuelve a intentarlo y, si se repite, avisa a tu responsable», se anota en el log con el `update_id` (sin el texto del mensaje) y se pasa al siguiente. La respuesta es veraz: no se ha guardado nada. |
+| **Al responder** | Corte de red, o el empleado ha bloqueado el bot (403) | El fichaje ya está guardado. Se reintenta el envío 3 veces en unos segundos; si sigue fallando, se anota en el log y se continúa (excepción de RN-08). |
 
 El `offset` se guarda en memoria y empieza en 0 al arrancar. Telegram reenvía entonces
 todo lo que no se le confirmó, y `mensaje_procesado` descarta lo que ya estaba guardado
@@ -328,7 +332,7 @@ consultas por fechas cargan un día de margen por cada lado y filtran después.
 | RN-06 Cambio de hora | `CalculadoraJornadas`, `HoraLocalAdmin` | `CalculadoraJornadasTest` (7 h y 9 h), `HoraLocalAdminTest` (hora inexistente y repetida) |
 | RN-07 Hora del fichaje | `BotTelegram` (usa `message.date`) | `InterpreteMensajesTest`, `FicharServicioIT` |
 | Const. XIII Token fuera de los logs | `ClienteTelegram` | `ClienteTelegramTest` (con `MockRestServiceServer`) |
-| RN-08 Solo cuenta lo confirmado | Comportamiento de Telegram; se documenta | Prueba funcional manual (apartado 11 de la memoria) |
+| RN-08 Solo cuenta lo confirmado | `BucleSondeo` (tipos de error de 2.5); mensajes de rechazo de `FicharServicio` (HU-02.3, HU-02.4) | `BucleSondeoTest` (error permanente: se responde y se avanza; fallo al enviar: 3 reintentos) y prueba funcional manual |
 | RN-09 Inmutabilidad | D-06 y D-07 | `CorreccionServicioIT` (el original sigue igual) y prueba de que el usuario `fichajeapp` no puede hacer `UPDATE fichaje` |
 | RN-10 Coherencia de correcciones | `ValidadorCorreccion` | `ValidadorCorreccionTest` |
 | RN-11 Aislamiento | Todas las consultas del panel reciben la empresa de la sesión (`...AndEmpresaId`) | `AislamientoIT` con dos empresas (RNF-01) |
@@ -351,8 +355,10 @@ consultas por fechas cargan un día de margen por cada lado y filtran después.
   pierden (RN-08).
 - **Se cae justo después de guardar y antes de responder:** el fichaje está guardado y
   el mensaje marcado como procesado, así que al reintentar no se duplica, pero el
-  empleado no recibe la confirmación. Lo verá con `/hoy`. Se anota como limitación
-  conocida.
+  empleado no recibe la confirmación. Es la excepción de RN-08 (decisión P-14 de la
+  especificación): si el empleado repite el gesto, el rechazo le indica que ya estaba
+  hecho (HU-02.3, HU-02.4). Si lo que falla es el envío con la aplicación en marcha, los
+  3 reintentos de 2.5 cubren los cortes breves.
 - **Hora del servidor:** las reglas usan el `Clock` y Telegram da su propia hora, así que
   un reloj del PC desajustado no cambia la hora de los fichajes del bot, pero sí la
   regla de las 16 horas. Se documenta.
@@ -430,3 +436,4 @@ se configura a mano con el cliente HTTP de Java (`JdkClientHttpRequestFactory`).
 | 22/11/2026 | Borrador de los apartados 1 a 6: decisiones, arquitectura, modelo de datos, trazabilidad, concurrencia y configuración. |
 | 22/11/2026 | D-01 aprobada: API HTTP directa en lugar de TelegramBots. Se añade el apartado 2.5 y se quitan las dependencias de TelegramBots. |
 | 22/11/2026 | Apartados 1 a 6 aprobados (incluidas D-09 y D-12). El diagrama de capas pasa a un SVG compartido con la memoria. |
+| 22/11/2026 | Revisión SDD: errores pasajeros, permanentes y al responder en 2.5 (cumple RF-06); excepción de RN-08 según la decisión P-14 de la especificación. |
