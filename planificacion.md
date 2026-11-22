@@ -29,16 +29,16 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Montar GitHub Projects (campos Fase, Start date, Target date) y meter estas tareas | 8.2 |
-| Requisitos funcionales y casos de uso (empleado y administrador) | 8.1 Fase 1 |
-| Introducción, objetivos, contextualización y justificación | 4, 5, 6 y 7 |
+| ✅ Montar GitHub Projects (campos Fase, Start date, Target date) y meter estas tareas | 8.2 |
+| ✅ Requisitos funcionales y casos de uso (empleado y administrador) — `specs/001-fichaje-mvp/especificacion.md` | 8.1 Fase 1 |
+| Introducción, objetivos, contextualización y justificación (falta la 6. Contextualización, ver `pendiente.md`) | 4, 5, 6 y 7 |
 
 ### Domingo 22/11 — Fase 2: Diseño (1/2)
 
 | Tarea | Memoria |
 |---|---|
-| Diagrama entidad-relación (empresas, empleados, vínculos, fichajes, correcciones, administradores) | 10. Base de datos |
-| Arquitectura: paquetes `dominio` / `aplicacion` / `infraestructura` | 10. Arquitectura |
+| ✅ Diagrama entidad-relación (empresas, empleados, vínculos, fichajes, correcciones, administradores) — `plan.md` 3.1 y memoria 5.2 | 10. Base de datos |
+| ✅ Arquitectura: paquetes `dominio` / `aplicacion` / `infraestructura` — `plan.md` 2 y memoria 5.1 | 10. Arquitectura |
 
 ### Lunes 23/11 — Fase 2: Diseño (2/2)
 

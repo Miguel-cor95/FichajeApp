@@ -114,6 +114,50 @@ Comprobado el 20/11/2026:
 
 ---
 
+## Líneas futuras (apartado 12.2 de la memoria)
+
+Ideas que no entran en el alcance del proyecto, pero que se pueden explicar
+en la memoria como continuación. Los canales futuros (Slack, Teams, WhatsApp)
+están más arriba, en «Canal de mensajería».
+
+### Escalabilidad: base de datos y aplicación en la nube
+
+Anotado el 20/11/2026 y revisado el 22/11/2026 con el plan técnico
+(`specs/001-fichaje-mvp/plan.md`). En el proyecto la demo se hace en local. Para
+pasar a producción con varias empresas:
+
+- **Conexión configurable.** Las contraseñas de la base de datos ya se leen de
+  variables de entorno (`FICHAJEAPP_DB_PASSWORD`, `FICHAJEAPP_DB_MIGRA_PASSWORD`,
+  apartado 6 del plan). Para una base de datos online bastaría con leer también la
+  URL y el usuario de variables de entorno (`spring.datasource.url` y `username`).
+  No hay que tocar JPA, Flyway ni las entidades.
+- **Dónde alojar MySQL** (opciones anotadas el 20/11/2026; precios y planes sin
+  comprobar):
+  - *Base de datos gestionada* (AWS RDS, Google Cloud SQL, Azure Database for
+    MySQL, DigitalOcean, Aiven). El proveedor se encarga de las copias de
+    seguridad, las actualizaciones y las réplicas. Es la opción preferida para escalar.
+  - *VPS con Docker Compose* (aplicación + MySQL). Es más barato, pero las copias de
+    seguridad, las actualizaciones y la seguridad corren por cuenta propia.
+  - *Intermedio*: aplicación en un VPS o PaaS y base de datos gestionada aparte.
+- **Telegram: pasar de long polling a webhook.** Con long polling solo puede
+  haber una instancia de la aplicación leyendo actualizaciones. Para tener varias
+  instancias detrás de un balanceador hace falta webhook (URL pública con HTTPS).
+  El cambio queda limitado al adaptador `infraestructura.telegram`.
+- **Multiempresa.** El diseño de tablas compartidas con `empresa_id` aguanta muchas
+  empresas. Los fichajes ya tienen índice por (`empleado_id`, `instante`) y no guardan
+  `empresa_id`, porque un empleado no cambia de empresa (apartado 3.2 del plan).
+  Con muchos datos habría que medir los listados del panel por empresa y fechas.
+- **RGPD.** Los fichajes son datos personales:
+  - región de la UE;
+  - contrato de encargado del tratamiento con el proveedor (art. 28 RGPD);
+  - conexiones cifradas (TLS) y datos guardados cifrados.
+- **Conservación de 4 años** (art. 34.9 ET). Copias de seguridad automáticas con
+  esa retención y pruebas de restauración periódicas.
+- **Secretos.** La contraseña de la base de datos y el token del bot van en variables
+  de entorno o en un gestor de secretos, nunca en el repositorio.
+
+---
+
 ## Entrega
 
 - **El código fuente se puede entregar como anexo o como archivo aparte** (no hace falta pegarlo entero en la memoria). Indicado por el alumno el 20/11/2026.
