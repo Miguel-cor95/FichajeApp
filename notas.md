@@ -47,6 +47,8 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 | Claude Code (entorno en la nube de Anthropic) | ✅ | Asistente de IA usado para debatir la arquitectura, comparar alternativas tecnológicas y configurar el entorno de desarrollo en la nube. |
 | Entorno en la nube "FichajeApp" (contenedor Ubuntu 24.04) | ✅ | Entorno aislado donde se clona el repositorio y se prueban las instalaciones (Java, Maven, MySQL). Creado el 20/11/2026. |
 | Visual Studio Code (con extensiones de Java y Spring Boot) | 📌 | Editor para escribir, ejecutar y depurar el código en el PC. |
+| Mermaid | ✅ | Diagramas como texto dentro de los documentos de `specs/` (secuencia y modelo de datos completo); GitHub los muestra directamente. |
+| SVG + Playwright (Chromium) | ✅ | Los diagramas de la memoria (capas y entidad-relación) se dibujan en SVG y se convierten a PNG con `docs/memoria/generar_diagramas.js`, para que se lean bien en una página A4. |
 
 ### Lenguajes y frameworks
 

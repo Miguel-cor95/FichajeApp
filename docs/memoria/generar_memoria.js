@@ -43,6 +43,10 @@ const h3 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: 
 const bullet = (text) =>
   new Paragraph({ children: runs(text), numbering: { reference: "bullets", level: 0 }, spacing: { after: 60, line: 300 } });
 
+// Lista numerada: cada lista nueva pasa su propia referencia para empezar en 1.
+const numbered = (text, ref = "pasos") =>
+  new Paragraph({ children: runs(text), numbering: { reference: ref, level: 0 }, spacing: { after: 60, line: 300 } });
+
 const border = { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6" };
 const borders = { top: border, bottom: border, left: border, right: border };
 
@@ -281,14 +285,45 @@ const contenido = [
 
   h1("5. Diseño de la aplicación"),
   h2("5.1. Arquitectura"),
-  p("La aplicación se organiza en tres partes que comparten el mismo lenguaje (Java) y la misma base de datos:"),
-  bullet("**Núcleo:** contiene las entidades y las reglas de negocio del registro de jornada."),
-  bullet("**Bot de Telegram:** canal por el que el empleado ficha. La comunicación con Telegram se encapsula en un **adaptador aislado**, de forma que el resto de la aplicación no depende de la librería concreta que se use. Este mismo diseño permitirá añadir otros canales de mensajería en el futuro (apartado 12.2) sin modificar el núcleo."),
-  bullet("**Panel de administración:** aplicación web, renderizada en el servidor, desde la que el administrador gestiona su empresa."),
-  pending("Insertar diagrama de arquitectura."),
+  p("FichajeApp es una única aplicación Spring Boot (un monolito) que contiene el bot de Telegram y el panel web. Se eligió así por simplicidad: un solo proyecto que se construye, se prueba y se ejecuta en un PC. Dentro de ella, el código se organiza en tres capas, cada una en su propio paquete:"),
+  bullet("**dominio:** las reglas de negocio del registro de jornada (doble entrada, tramo olvidado, medianoche, cambio de hora, coherencia de las correcciones…). Es Java puro: no depende de Spring, de la base de datos ni de Telegram, y por eso sus pruebas son rápidas y no necesitan nada más."),
+  bullet("**aplicacion:** los casos de uso (fichar, consultar las horas, vincular una cuenta, gestionar empleados, corregir, exportar). Coordinan el dominio y la base de datos dentro de una transacción."),
+  bullet("**infraestructura:** todo lo que habla con el exterior. Los adaptadores de entrada (el bot de Telegram y el panel web con su seguridad) y la persistencia (entidades JPA y repositorios sobre MySQL)."),
+  img("arquitectura_capas.png", 600),
+  fcap("Capas de la aplicación y sus dependencias."),
+  p("Las dependencias solo van en un sentido: los adaptadores llaman a los casos de uso, y los casos de uso usan el dominio y la persistencia. Los casos de uso nunca conocen Telegram ni el panel. Cuando un caso de uso tiene que avisar al empleado, por ejemplo al corregir uno de sus fichajes, lo hace a través de una interfaz propia, **CanalMensajeria**, que el adaptador de Telegram implementa. Así, añadir Slack o Teams consistiría en escribir otro adaptador, sin tocar las reglas de negocio (apartado 12.2)."),
+  p("No se ha seguido una arquitectura hexagonal completa, en la que cada tabla tendría una clase de dominio, una entidad JPA y un traductor entre ambas. Con nueve tablas y el plazo del proyecto, eso duplicaría código sin aportar nada: lo que puede cambiar en el futuro es el canal de mensajería, no la base de datos. Por eso el aislamiento se pone en las reglas y en el canal, que es donde la especificación lo pide."),
+  h3("Recorrido de un fichaje"),
+  p("Cuando el empleado pulsa «Entrada» en Telegram ocurre lo siguiente:"),
+  numbered("La aplicación pide los mensajes nuevos a Telegram (long polling) y recibe el del empleado con la hora a la que lo envió."),
+  numbered("Comprueba que ese mensaje no se haya procesado ya, por si Telegram lo entrega dos veces."),
+  numbered("Busca al empleado a partir de su cuenta de Telegram y bloquea su fila en la base de datos, para que un fichaje y una corrección del panel no se crucen."),
+  numbered("Las reglas del dominio deciden si la entrada se acepta o se rechaza, y por qué."),
+  numbered("Si se acepta, guarda el fichaje y marca el mensaje como procesado en la misma transacción."),
+  numbered("Responde al empleado («Entrada registrada a las 08:02») y solo entonces confirma a Telegram que el mensaje está atendido. Si la aplicación se cayera antes, Telegram lo volvería a entregar y no se perdería."),
   h2("5.2. Modelo de datos"),
-  p("La base de datos relacional guarda, entre otros, las **empresas**, los **empleados**, los **fichajes** y las **correcciones**."),
-  pending("Insertar diagrama entidad-relación y describir cada tabla."),
+  p("La base de datos es MySQL 8. El esquema se crea y se versiona con migraciones de Flyway, y todas las horas se guardan en UTC: solo se convierten a la zona horaria de la empresa para mostrarlas. La aplicación tiene nueve tablas:"),
+  table(["Tabla", "Qué guarda"], [
+    ["empresa", "Nombre y zona horaria (Europe/Madrid por defecto). Las empresas se cargan como datos iniciales."],
+    ["administrador", "Usuario del panel: nombre de usuario, contraseña cifrada con BCrypt, intentos fallidos y hora hasta la que está bloqueado."],
+    ["empleado", "Nombre, apellidos, identificador interno opcional y estado (activo o de baja). Nunca se borra."],
+    ["vinculacion", "Une un empleado con su cuenta de mensajería: canal (Telegram), identificador numérico de la cuenta, nombre visible y fechas de vinculación y de desvinculación."],
+    ["codigo_vinculacion", "Código de un solo uso para vincularse, guardado como hash SHA-256, con su caducidad y las fechas de uso o anulación."],
+    ["fichaje", "Cada entrada o salida: empleado, tipo, instante, origen (bot o corrección) y hora a la que la aplicación lo guardó."],
+    ["correccion", "Cada cambio sobre un fichaje: tipo (añadir, cambiar la hora o anular), valor anterior y nuevo, motivo, administrador y fecha."],
+    ["accion_admin", "Registro de las acciones del administrador: altas, bajas, códigos generados, desvinculaciones y exportaciones."],
+    ["aviso_tramo", "Fichajes de entrada cuyo tramo pasó a «pendiente de salida» y de los que ya se avisó al empleado, para no avisar dos veces."],
+  ], [2400, CONTENT_W - 2400]),
+  tcap("Tablas de la base de datos."),
+  p("Además hay dos tablas técnicas sin relaciones: **mensaje_procesado**, que guarda el identificador de cada mensaje de Telegram ya atendido para no procesarlo dos veces, y **intento_vinculacion_fallido**, que permite limitar a cinco los intentos fallidos de vinculación cada quince minutos."),
+  p("La figura 2 muestra las tablas con sus claves y las relaciones entre ellas."),
+  img("modelo_datos.png", 600),
+  fcap("Diagrama entidad-relación."),
+  p("Algunas decisiones del modelo merecen explicación:"),
+  bullet("**Los fichajes nunca se modifican.** Una corrección es una fila nueva en **correccion**, y la hora vigente de un fichaje se calcula a partir de sus correcciones. Para garantizarlo también desde la base de datos, el usuario de MySQL con el que trabaja la aplicación solo tiene permiso de lectura e inserción sobre **fichaje** y **correccion**, y no puede borrar en ninguna tabla."),
+  bullet("**Una cuenta de Telegram, un empleado.** MySQL no permite índices únicos condicionales, así que la tabla **vinculacion** tiene una columna calculada que solo vale mientras la vinculación está activa, con un índice único sobre ella. Así una cuenta solo puede estar vinculada a un empleado a la vez, pero puede volver a vincularse si se desvincula."),
+  bullet("**La vinculación no es exclusiva de Telegram:** guarda el canal y el identificador de la cuenta en ese canal, de modo que otros canales no obligarían a cambiar el esquema."),
+  bullet("**El fichaje no guarda la empresa:** se obtiene a través del empleado, que no cambia de empresa. Así no hay dos datos que puedan contradecirse."),
   h2("5.3. Diseño de la interfaz"),
   pending("Conversación del bot y bocetos/capturas de las pantallas del panel."),
 
@@ -305,7 +340,8 @@ const contenido = [
   bullet("**Sin HTTPS en la demostración:** el panel se sirve en local. Publicarlo en Internet exigiría HTTPS."),
   bullet("**Telegram es un tercero:** los chats con bots no tienen cifrado de extremo a extremo, por lo que Telegram puede ver los mensajes. Por eso el bot solo intercambia horas y totales."),
   bullet("**Fichar por otra persona:** un compañero podría fichar desde el móvil de otro. Evitarlo exigiría geolocalización o biometría, que quedan fuera del alcance de esta versión."),
-  pending("Completar: tratamiento de datos personales (RGPD), algoritmo de hash de las contraseñas y conservación durante 4 años, cuando esté el plan técnico."),
+  p("En el diseño (apartado 5.2) estas medidas se concretan así: las contraseñas se guardan con **BCrypt**; los códigos de vinculación, con **SHA-256**, de modo que quien lea la base de datos no puede usarlos; y la conservación de los registros la garantiza también la base de datos, porque el usuario de MySQL de la aplicación no tiene permiso para borrar ni para modificar fichajes y correcciones."),
+  pending("Completar: tratamiento de datos personales (RGPD)."),
 
   h1("7. Pruebas"),
   p("Se prevén dos niveles de pruebas:"),
@@ -481,6 +517,10 @@ const doc = new Document({
     config: [{
       reference: "bullets",
       levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
+        style: { paragraph: { indent: { left: 720, hanging: 360 } } } }],
+    }, {
+      reference: "pasos",
+      levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT,
         style: { paragraph: { indent: { left: 720, hanging: 360 } } } }],
     }],
   },

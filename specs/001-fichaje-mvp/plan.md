@@ -1,6 +1,6 @@
 # Plan técnico 001 · FichajeApp, versión mínima (MVP)
 
-- **Estado:** 📝 borrador (apartados 1 a 6, 22/11/2026). D-01 aprobada el 22/11; el resto, pendiente de aprobación.
+- **Estado:** ✅ apartados 1 a 6 aprobados el 22/11/2026. 📝 Faltan los apartados 7 y 8.
 - **Especificación:** [`especificacion.md`](especificacion.md) (aprobada el 21/11/2026).
 - **Siguiente:** apartados 7 y 8 (flujo del bot y pantallas del panel) el 23/11, y después `tareas.md`.
 
@@ -32,32 +32,16 @@
 
 ### 2.1. Capas y dependencias
 
-```mermaid
-flowchart LR
-    subgraph infraestructura
-        TG["telegram<br/>(adaptador del bot)"]
-        WEB["web<br/>(panel Thymeleaf)"]
-        SEG["seguridad<br/>(Spring Security)"]
-        PER["persistencia<br/>(JPA + repositorios)"]
-    end
-    subgraph aplicacion
-        CU["casos de uso<br/>(servicios)"]
-        PU["puertos<br/>(CanalMensajeria)"]
-    end
-    DOM["dominio<br/>(reglas, Java puro)"]
+![Capas de FichajeApp y sus dependencias](../../docs/memoria/img/arquitectura_capas.svg)
 
-    TG --> CU
-    WEB --> CU
-    SEG --> PER
-    CU --> DOM
-    CU --> PER
-    TG -. implementa .-> PU
-    CU --> PU
-```
+El diagrama se mantiene a mano en `docs/memoria/img/arquitectura_capas.svg`, que es
+la misma figura que usa la memoria.
 
 Reglas de dependencia (las flechas solo van en ese sentido):
 
 - `dominio` no importa nada de Spring, JPA ni Telegram. Solo Java 21.
+- `infraestructura.seguridad` también lee los administradores de `persistencia` para el
+  inicio de sesión (no se dibuja para no cargar el diagrama).
 - `aplicacion` usa `dominio` y los repositorios de `infraestructura.persistencia`, pero
   **nunca** importa `infraestructura.telegram` ni `infraestructura.web`.
 - Para avisar al empleado (RF-18, RF-20), `aplicacion` define el puerto
@@ -445,3 +429,4 @@ se configura a mano con el cliente HTTP de Java (`JdkClientHttpRequestFactory`).
 |---|---|
 | 22/11/2026 | Borrador de los apartados 1 a 6: decisiones, arquitectura, modelo de datos, trazabilidad, concurrencia y configuración. |
 | 22/11/2026 | D-01 aprobada: API HTTP directa en lugar de TelegramBots. Se añade el apartado 2.5 y se quitan las dependencias de TelegramBots. |
+| 22/11/2026 | Apartados 1 a 6 aprobados (incluidas D-09 y D-12). El diagrama de capas pasa a un SVG compartido con la memoria. |

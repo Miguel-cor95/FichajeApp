@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" font-family="Arial, Helvetica, sans-serif">
+<!-- Modelo de datos de FichajeApp: tablas, claves y relaciones. Columnas completas en specs/001-fichaje-mvp/plan.md, apartado 3. -->
+<rect width="960" height="720" fill="#ffffff"/>
+<line x1="380" y1="55" x2="200" y2="150" stroke="#555" stroke-width="1.5"/>
+<line x1="580" y1="55" x2="760" y2="150" stroke="#555" stroke-width="1.5"/>
+<line x1="110" y1="239" x2="110" y2="340" stroke="#555" stroke-width="1.5"/>
+<line x1="280" y1="200" x2="420" y2="270" stroke="#555" stroke-width="1.5"/>
+<line x1="680" y1="200" x2="540" y2="270" stroke="#555" stroke-width="1.5"/>
+<line x1="220" y1="239" x2="300" y2="480" stroke="#555" stroke-width="1.5"/>
+<line x1="850" y1="239" x2="850" y2="340" stroke="#555" stroke-width="1.5"/>
+<line x1="740" y1="239" x2="700" y2="480" stroke="#555" stroke-width="1.5"/>
+<line x1="430" y1="515" x2="580" y2="515" stroke="#555" stroke-width="1.5"/>
+<line x1="330" y1="569" x2="330" y2="640" stroke="#555" stroke-width="1.5"/>
+<rect x="380" y="20" width="200" height="64" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="380.7" y="20.7" width="198.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M380,53 h200" stroke="#7a8ca5"/>
+<text x="480.0" y="42" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">EMPRESA</text>
+<text x="390" y="72" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="424" y="72" font-size="16" fill="#222">id</text>
+<rect x="60" y="150" width="220" height="89" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="60.7" y="150.7" width="218.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M60,183 h220" stroke="#7a8ca5"/>
+<text x="170.0" y="172" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">EMPLEADO</text>
+<text x="70" y="202" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="104" y="202" font-size="16" fill="#222">id</text>
+<text x="70" y="227" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="104" y="227" font-size="16" fill="#222">empresa_id</text>
+<rect x="680" y="150" width="220" height="89" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="680.7" y="150.7" width="218.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M680,183 h220" stroke="#7a8ca5"/>
+<text x="790.0" y="172" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">ADMINISTRADOR</text>
+<text x="690" y="202" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="724" y="202" font-size="16" fill="#222">id</text>
+<text x="690" y="227" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="724" y="227" font-size="16" fill="#222">empresa_id</text>
+<rect x="370" y="270" width="220" height="114" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="370.7" y="270.7" width="218.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M370,303 h220" stroke="#7a8ca5"/>
+<text x="480.0" y="292" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">CODIGO_VINCULACION</text>
+<text x="380" y="322" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="414" y="322" font-size="16" fill="#222">id</text>
+<text x="380" y="347" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="414" y="347" font-size="16" fill="#222">empleado_id</text>
+<text x="380" y="372" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="414" y="372" font-size="16" fill="#222">generado_por</text>
+<rect x="20" y="340" width="190" height="89" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="20.7" y="340.7" width="188.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M20,373 h190" stroke="#7a8ca5"/>
+<text x="115.0" y="362" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">VINCULACION</text>
+<text x="30" y="392" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="64" y="392" font-size="16" fill="#222">id</text>
+<text x="30" y="417" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="64" y="417" font-size="16" fill="#222">empleado_id</text>
+<rect x="750" y="340" width="190" height="89" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="750.7" y="340.7" width="188.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M750,373 h190" stroke="#7a8ca5"/>
+<text x="845.0" y="362" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">ACCION_ADMIN</text>
+<text x="760" y="392" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="794" y="392" font-size="16" fill="#222">id</text>
+<text x="760" y="417" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="794" y="417" font-size="16" fill="#222">administrador_id</text>
+<rect x="230" y="480" width="200" height="89" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="230.7" y="480.7" width="198.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M230,513 h200" stroke="#7a8ca5"/>
+<text x="330.0" y="502" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">FICHAJE</text>
+<text x="240" y="532" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="274" y="532" font-size="16" fill="#222">id</text>
+<text x="240" y="557" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="274" y="557" font-size="16" fill="#222">empleado_id</text>
+<rect x="580" y="480" width="220" height="114" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="580.7" y="480.7" width="218.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M580,513 h220" stroke="#7a8ca5"/>
+<text x="690.0" y="502" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">CORRECCION</text>
+<text x="590" y="532" font-size="14" font-weight="bold" fill="#8a3b12">PK</text><text x="624" y="532" font-size="16" fill="#222">id</text>
+<text x="590" y="557" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="624" y="557" font-size="16" fill="#222">fichaje_id</text>
+<text x="590" y="582" font-size="14" font-weight="bold" fill="#8a3b12">FK</text><text x="624" y="582" font-size="16" fill="#222">administrador_id</text>
+<rect x="230" y="640" width="200" height="64" rx="4" fill="#ffffff" stroke="#7a8ca5" stroke-width="1.3"/>
+<rect x="230.7" y="640.7" width="198.6" height="31.6" rx="4" fill="#e8eef6"/><path d="M230,673 h200" stroke="#7a8ca5"/>
+<text x="330.0" y="662" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2d40">AVISO_TRAMO</text>
+<text x="240" y="692" font-size="14" font-weight="bold" fill="#8a3b12">PK, FK</text><text x="308" y="692" font-size="16" fill="#222">fichaje_id</text>
+<text x="359.3" y="55.1" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="207.6" y="135.2" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="292" y="92" font-size="15" font-style="italic" text-anchor="end" fill="#444">tiene</text>
+<text x="600.7" y="55.1" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="752.4" y="135.2" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="668" y="92" font-size="15" font-style="italic" text-anchor="start" fill="#444">tiene</text>
+<text x="124.0" y="260.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="124.0" y="329.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="122" y="290" font-size="15" font-style="italic" text-anchor="start" fill="#444">se vincula con</text>
+<text x="300.6" y="199.6" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="412.0" y="255.3" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="352" y="222" font-size="15" font-style="italic" text-anchor="start" fill="#444">recibe</text>
+<text x="659.4" y="199.6" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="548.0" y="255.3" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="608" y="222" font-size="15" font-style="italic" text-anchor="end" fill="#444">genera</text>
+<text x="211.8" y="263.6" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="281.7" y="474.2" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="288" y="400" font-size="15" font-style="italic" text-anchor="start" fill="#444">registra</text>
+<text x="836.0" y="260.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="836.0" y="329.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="862" y="290" font-size="15" font-style="italic" text-anchor="start" fill="#444">realiza</text>
+<text x="751.2" y="262.1" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="716.4" y="471.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="698" y="400" font-size="15" font-style="italic" text-anchor="end" fill="#444">hace</text>
+<text x="446.0" y="506.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="564.0" y="506.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">N</text>
+<text x="505" y="505" font-size="15" font-style="italic" text-anchor="middle" fill="#444">se corrige con</text>
+<text x="344.0" y="590.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="344.0" y="629.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#8a3b12">0..1</text>
+<text x="344" y="610" font-size="15" font-style="italic" text-anchor="start" fill="#444">avisa de</text>
+<text x="948" y="708" font-size="14" text-anchor="end" fill="#666">1 / N / 0..1: cardinalidad · PK: clave primaria · FK: clave ajena</text></svg>

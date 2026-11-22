@@ -4,7 +4,7 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## Decisiones
 
-- [x] **Especificación (SDD):** constitución y especificación aprobadas el 21/11, con revisión de seguridad (`specs/`). Siguiente: `plan.md` (borrador de los apartados 1–6 el 22/11; faltan bot y panel el 23/11) y `tareas.md` (23/11).
+- [x] **Especificación (SDD):** constitución y especificación aprobadas el 21/11, con revisión de seguridad (`specs/`). Plan: apartados 1–6 aprobados el 22/11 (arquitectura y modelo de datos, ya en los apartados 5.1 y 5.2 de la memoria). Siguiente (23/11): apartados 7 y 8 del plan (bot y panel) y `tareas.md`.
 
 - [x] **Conexión con Telegram:** decidido el 22/11: **llamadas directas a la API HTTP** con el `RestClient` de Spring (D-01 del plan, constitución v1.2). Motivo principal: la aplicación confirma cada mensaje a Telegram solo después de guardarlo. Si el 28/11 da problemas, se cambia a TelegramBots sin salir de `infraestructura.telegram`.
 
