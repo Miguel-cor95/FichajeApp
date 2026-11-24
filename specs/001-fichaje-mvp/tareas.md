@@ -27,8 +27,8 @@ del 26/11 no se mueve.
 |---|---|---|---|---|
 | ✅ T-01 | Crear el proyecto Maven: `pom.xml` con Spring Boot 4.1.3, Java 21 y las dependencias de plan 6; `FichajeAppApplication`; `.gitignore` con `.env` y `target/`. | Const. VIII, IX | `mvn verify` compila y arranca el contexto contra MySQL (`FichajeAppApplicationIT`). Hecho el 24/11. | P1 |
 | ✅ T-02 | `application.yml` de plan 6, perfiles `demo` y `test`, y `.env.ejemplo` sin valores reales. | D-03, D-10 | La aplicación arranca con el perfil `test` sin token de Telegram. Hecho el 24/11. | P1 |
-| 🔶 T-03 | Script `db/crear-usuarios.sql`: base `fichajeapp` y `fichajeapp_test`, usuarios `fichajeapp_migra` y `fichajeapp` con los permisos de D-07. Se ejecuta una vez como root, a mano. En Linux, `db/preparar-mysql-pruebas.sh` lo hace todo. Los permisos de escritura de cada tabla los concede la migración de T-04 (MySQL no deja darlos sobre tablas que aún no existen). | D-07, const. XIII | `PermisosBaseDatosIT`: el usuario `fichajeapp` no puede hacer `UPDATE` ni `DELETE` en `fichaje`. Script hecho el 24/11; la prueba se hace con T-04. | P1 |
-| T-04 | Migración `V1__esquema.sql`: todas las tablas de plan 3 (las nueve del diagrama y las dos técnicas) con índices, columnas generadas y claves ajenas. | Plan 3, RN-13 | Flyway la aplica sobre `fichajeapp_test` y Hibernate la valida (`ddl-auto: validate`). | P1 |
+| ✅ T-03 | Script `db/crear-usuarios.sql`: base `fichajeapp` y `fichajeapp_test`, usuarios `fichajeapp_migra` y `fichajeapp` con los permisos de D-07. Se ejecuta una vez como root, a mano. En Linux, `db/preparar-mysql-pruebas.sh` lo hace todo. Los permisos de escritura de cada tabla los concede la migración de T-04 (MySQL no deja darlos sobre tablas que aún no existen). | D-07, const. XIII | `PermisosBaseDatosIT`: el usuario `fichajeapp` no puede hacer `UPDATE` ni `DELETE` en `fichaje`. Hecho el 24/11 (16 casos). | P1 |
+| ✅ T-04 | Migración `V1__esquema.sql`: todas las tablas de plan 3 (las nueve del diagrama y las dos técnicas) con índices, columnas generadas y claves ajenas, y `V2__permisos_aplicacion.sql` con los permisos de escritura tabla a tabla. | Plan 3, RN-13, D-07 | Flyway las aplica sobre `fichajeapp_test` y `PermisosBaseDatosIT` pasa. Hecho el 24/11. | P1 |
 | T-05 | Entidades JPA y repositorios Spring Data de `infraestructura.persistencia`. Consultas del panel con `...AndEmpresaId`. | D-04, RN-11 | `RepositoriosIT`: guardar y leer un fichaje; el instante vuelve igual (UTC, 6 decimales). | P1 |
 | T-06 | Datos de demostración `db/demo/V1000__datos_demo.sql`: dos empresas, un administrador y tres empleados cada una (contraseñas con BCrypt). | RF-15, D-11 | Arranca con el perfil `demo` y se puede iniciar sesión (se comprueba en T-30). | P1 |
 | T-07 | Configuración de `Clock` (D-05). | D-05 | Se usa en todas las pruebas de reglas. | P1 |
@@ -96,4 +96,4 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | Fecha | Cambio |
 |---|---|
 | 24/11/2026 | Primer borrador, a partir del plan aprobado. Aprobado el mismo día. |
-| 24/11/2026 | T-01 y T-02 hechas; T-03 con el script hecho y la prueba pendiente de T-04. |
+| 24/11/2026 | T-01 a T-04 hechas. Los permisos de escritura se conceden en una migración aparte (V2) porque MySQL no los admite sobre tablas que aún no existen. |

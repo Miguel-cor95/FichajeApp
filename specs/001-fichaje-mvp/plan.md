@@ -20,7 +20,7 @@
 | D-04 | **Instantes en columnas `DATETIME(6)` en UTC**, mapeados a `java.time.Instant` con `hibernate.jdbc.time_zone=UTC`. | `TIMESTAMP` convierte según la zona de la sesión y acaba en 2038. Con 6 decimales MySQL no redondea un instante «hacia el futuro». | Const. IV, RN-06 |
 | D-05 | **Hora actual a través de un `java.time.Clock`** inyectado. | Las pruebas fijan el reloj (medianoche, cambio de hora, 16 h) sin esperar. | Const. VI |
 | D-06 | **El estado vigente se calcula, no se guarda.** Un fichaje nunca se actualiza; su hora vigente y si está anulado salen de sus correcciones. | El registro no se reescribe. | Const. II, RN-09 |
-| D-07 | **Dos usuarios de MySQL:** `fichajeapp_migra` (crea tablas, solo lo usa Flyway) y `fichajeapp` (la aplicación). El de la aplicación **no tiene `DELETE` en ninguna tabla** y en `fichaje` y `correccion` solo tiene `SELECT` e `INSERT`. | Permisos justos, y la inmutabilidad la garantiza también la base de datos, no solo el código. | Const. XIII, RN-09, RN-15 |
+| D-07 | **Dos usuarios de MySQL:** `fichajeapp_migra` (crea tablas, solo lo usa Flyway) y `fichajeapp` (la aplicación). El de la aplicación **no tiene `DELETE` en ninguna tabla** y en `fichaje` y `correccion` solo tiene `SELECT` e `INSERT`. `db/crear-usuarios.sql` le da `SELECT` sobre la base y la migración `V2` el resto, tabla a tabla (MySQL no deja conceder permisos sobre tablas que aún no existen). | Permisos justos, y la inmutabilidad la garantiza también la base de datos, no solo el código. | Const. XIII, RN-09, RN-15 |
 | D-08 | **La vinculación es genérica por canal** (`canal` + `id_externo`), no columnas de Telegram. | Añadir Slack o Teams no cambia el esquema. | RNF-10 |
 | D-09 | **Los códigos de vinculación se guardan con su hash (SHA-256)**, no en claro. El panel muestra el código solo al generarlo. | Como una contraseña de un solo uso: quien lea la base de datos no puede vincularse. | RN-12, RNF-06 |
 | D-10 | **El token y las contraseñas, en `.env`**, cargado con `spring.config.import=optional:file:.env[.properties]`. | Spring Boot lo lee sin librerías extra y el archivo está en `.gitignore`. | Const. IX, RNF-05 |
@@ -88,7 +88,7 @@ Recursos:
 ```text
 src/main/resources
 ├── application.yml
-├── db/migration   V1__esquema.sql
+├── db/migration   V1__esquema.sql, V2__permisos_aplicacion.sql (permisos de D-07)
 ├── db/demo        V1000__datos_demo.sql   (solo con el perfil demo)
 ├── templates      plantillas Thymeleaf
 └── static/css     estilos del panel
@@ -692,3 +692,4 @@ primera 02:30 del 25/10») salen junto al campo.
 | 22/11/2026 | Apartados 1 a 6 aprobados (incluidas D-09 y D-12). El diagrama de capas pasa a un SVG compartido con la memoria. |
 | 22/11/2026 | Revisión SDD: errores pasajeros, permanentes y al responder en 2.5 (cumple RF-06); excepción de RN-08 según la decisión P-14 de la especificación. |
 | 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |
+| 24/11/2026 | Al implementar T-03 y T-04: los permisos de D-07 se reparten entre `db/crear-usuarios.sql` y la migración `V2__permisos_aplicacion.sql`. |
