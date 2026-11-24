@@ -36,7 +36,7 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## Entorno en la nube (no se guarda nada sin aprobación)
 
-- [ ] Script de configuración: instalar MySQL 8 y descargar las dependencias de Maven. El `pom.xml` ya existe y la instalación está probada (24/11); falta proponerlo. Mientras tanto, cada sesión hace `apt-get update && apt-get install -y mysql-server` y `bash db/preparar-mysql-pruebas.sh`.
+- [x] Script de configuración guardado en el entorno «FichajeApp» el 24/11 (aprobado por el alumno): instala MySQL 8, ejecuta `db/preparar-mysql-pruebas.sh` y descarga las dependencias de Maven. Se estrena en la próxima sesión nueva: comprobar que MySQL está listo.
 - [ ] Red: sin hosts extra. Secretos: ninguno.
 - [ ] El token del bot de Telegram va en un `.env` en el PC, incluido en `.gitignore` (no se puede proteger con los secretos del entorno porque va dentro de la URL).
 

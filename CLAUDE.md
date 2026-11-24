@@ -53,10 +53,12 @@ siguiente sesión pueda seguir sin depender de la conversación.
 ## Compilar y probar
 
 - `mvn verify` ejecuta todas las pruebas; las de integración (`*IT`) necesitan MySQL.
-- En la nube MySQL no se conserva entre sesiones. Si no está instalado:
+- En la nube, el script de configuración del entorno «FichajeApp» instala MySQL y lo
+  prepara al crear el contenedor. Si aun así no está (`mysql --version` falla):
   `apt-get update && apt-get install -y mysql-server`, y después
   `bash db/preparar-mysql-pruebas.sh` (arranca MySQL, crea un `.env` con contraseñas
-  aleatorias si no existe y crea las bases y los usuarios).
+  aleatorias si no existe y crea las bases y los usuarios). Al retomar una sesión,
+  basta con `bash db/preparar-mysql-pruebas.sh`.
 
 ## Reglas
 
