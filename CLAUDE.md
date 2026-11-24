@@ -15,7 +15,7 @@ Todo se escribe en español.
 | `specs/README.md` | Estado de cada paso de SDD (constitución, especificación, plan, tareas). |
 | `specs/constitucion.md` | Principios que manda sobre todo lo demás. |
 | `specs/001-fichaje-mvp/` | `especificacion.md` (qué), `plan.md` (cómo), `tareas.md` (pasos). |
-| `docs/memoria/` | Memoria en Word: se genera con `generar_memoria.js`; los diagramas con `generar_diagramas.js`. |
+| `docs/memoria/` | Memoria en Word: se genera con `node docs/memoria/generar_memoria.js`; los diagramas con `generar_diagramas.js`; el PDF con el índice relleno, con `python3 docs/memoria/generar_pdf.py` (LibreOffice). Regenerar el PDF siempre que cambie el Word. |
 
 ## Al empezar cada sesión
 

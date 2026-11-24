@@ -140,9 +140,6 @@ const indice = [
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ children: [new TextRun({ text: "Índice", bold: true, size: 32, color: ACCENT })], spacing: { after: 240 } }),
   new TableOfContents("Índice", { hyperlink: true, headingStyleRange: "1-3" }),
-  new Paragraph({
-    children: [new TextRun({ text: "(En Word: clic derecho sobre el índice → «Actualizar campos» para que aparezcan los números de página.)", italics: true, size: 18, color: "808080" })],
-  }),
 ];
 
 // ---------- Contenido ----------
