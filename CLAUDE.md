@@ -64,4 +64,8 @@ siguiente sesión pueda seguir sin depender de la conversación.
 
 - Nunca subir secretos: el token del bot y las contraseñas van en `.env` (en `.gitignore`).
 - Las fechas se escriben en formato dd/mm/aaaa, en hora de Madrid.
+- **Memoria (`docs/memoria/`):** se escribe en primera persona del alumno (Miguel), con un
+  estilo natural y sencillo: frases directas, pocas negritas, contando el porqué de cada
+  decisión como lo contaría él. Los recuadros «[Por completar]» son notas para que los
+  rellene el alumno: no se rellenan sin que lo pida. Tutora: Arantxa Herrera.
 - Si algo del plan contradice la especificación o la constitución, mandan ellas.
