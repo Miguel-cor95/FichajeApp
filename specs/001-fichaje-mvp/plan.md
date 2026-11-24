@@ -1,8 +1,8 @@
 # Plan técnico 001 · FichajeApp, versión mínima (MVP)
 
-- **Estado:** ✅ apartados 1 a 6 aprobados el 22/11/2026. 📝 Faltan los apartados 7 y 8.
+- **Estado:** ✅ apartados 1 a 6 aprobados el 22/11/2026. 📝 Apartados 7 y 8 en borrador (24/11/2026), pendientes de aprobar.
 - **Especificación:** [`especificacion.md`](especificacion.md) (aprobada el 21/11/2026).
-- **Siguiente:** apartados 7 y 8 (flujo del bot y pantallas del panel) el 23/11, y después `tareas.md`.
+- **Siguiente:** aprobar los apartados 7 y 8, y después `tareas.md`.
 
 > La especificación dice **qué** hace la aplicación. Este plan dice **cómo**: paquetes,
 > tablas, librerías y dónde se cumple cada regla. Si algo de aquí contradice la
@@ -421,11 +421,265 @@ se configura a mano con el cliente HTTP de Java (`JdkClientHttpRequestFactory`).
 
 ## 7. Flujo de conversación del bot
 
-*Se redacta el 23/11.*
+### 7.1. Principios
+
+| ID | Decisión | Motivo | Cumple |
+|---|---|---|---|
+| D-14 | **Mensajes en texto plano**, sin `parse_mode` (ni Markdown ni HTML). | El nombre del empleado o el motivo de una corrección podrían llevar caracteres que Telegram interpretaría como formato y el mensaje fallaría. En texto plano no hay nada que escapar. | Const. XIII, RF-06 |
+| D-15 | **Teclado fijo de cuatro botones:** `Entrada` `Salida` / `Hoy` `Semana`, con `is_persistent` y `resize_keyboard`. Además de las palabras «entrada» y «salida» (P-13), se aceptan «hoy» y «semana» escritas tal cual, porque es el texto que envían los botones. | Fichar y consultar son un toque (RNF-07, CE-02). Amplía P-13 solo para las consultas; no es lenguaje natural. | RNF-07, D-02 |
+| D-16 | **Todo mensaje atendido se anota en `mensaje_procesado`**, no solo los fichajes, en la misma transacción que lo que guarde. La respuesta se envía después. | RN-03 dice que un mensaje repetido no genera «otra respuesta»: también vale para `/hoy` o un código. | RN-03 |
+| D-17 | **Las horas se muestran en 24 h (`08:02`) en la zona de la empresa del empleado**, y las duraciones como `7 h 45 min`. Las fechas, `lun 23/11`. | RNF-02, RNF-07. | Const. IV |
+
+### 7.2. Comandos
+
+Se registran con `setMyCommands` al arrancar, para que salgan en el menú de Telegram:
+
+| Comando | Qué hace | Requisito |
+|---|---|---|
+| `/start` | Sin código: saludo y explicación de cómo vincularse (o los botones, si ya está vinculado). Con código (`/start ABCD2345`, lo que envía Telegram al abrir el enlace directo): intenta la vinculación. | RF-01, RF-03 |
+| `/entrada`, `/salida` | Fichar. Igual que los botones. | RF-04, RF-05 |
+| `/hoy`, `/semana` | Consultar las horas. Igual que los botones. | RF-07, RF-08 |
+| `/historial` *(P2)* | Jornadas de los últimos 30 días. | RF-19 |
+| `/ayuda` | Qué puede hacer el bot y a quién acudir. | RF-03 |
+
+Los comandos y las palabras no distinguen mayúsculas y admiten espacios alrededor
+(`Entrada`, `ENTRADA`, ` entrada `). También se acepta la forma `/entrada@UsuarioBot`, que
+Telegram usa al elegir un comando del menú.
+
+### 7.3. Cómo se decide la respuesta
+
+`InterpreteMensajes` convierte cada mensaje en una **orden** (vincular, fichar entrada,
+fichar salida, hoy, semana, historial, ayuda, desconocida) y `BotTelegram` la atiende.
+Las comprobaciones van en este orden:
+
+```mermaid
+flowchart TD
+    A[Llega un mensaje] --> B{¿Ya procesado?<br/>RN-03}
+    B -- Sí --> Z[Se ignora, sin respuesta]
+    B -- No --> C{¿Chat privado?}
+    C -- No --> G[«Solo funciono en chat privado»<br/>RF-02]
+    C -- Sí --> D{¿Cuenta con<br/>vinculación activa?}
+    D -- No --> E{¿Es un código?<br/>/start CODIGO o 8 caracteres}
+    E -- Sí --> V[Vinculación<br/>apartado 7.4]
+    E -- No --> H[Cómo vincularse<br/>o «ya no estás vinculado»]
+    D -- Sí --> O{Orden}
+    O -- Entrada/Salida --> P[FicharServicio<br/>apartado 7.5]
+    O -- Hoy/Semana/Historial --> Q[ConsultaHorasServicio<br/>apartado 7.6]
+    O -- Código --> R[«Esta cuenta ya está vinculada»<br/>HU-01.4]
+    O -- Desconocida --> S[«No te he entendido» + ayuda]
+```
+
+- Un empleado **de baja** con la cuenta aún vinculada no puede fichar («Estás de baja y no
+  puedes fichar», RN-14), pero sí consultar sus horas: el empleado tiene derecho a acceder
+  a sus registros (art. 34.9 ET) y el bot es su única vía.
+- Solo se atienden **mensajes de texto**. Una foto, un audio o una pegatina se tratan como
+  orden desconocida.
+- Un mensaje se considera **código** si, quitando espacios y guiones y pasándolo a
+  mayúsculas, tiene 8 caracteres del alfabeto de P-08. Así un texto cualquiera de alguien
+  sin vincular no gasta intentos (RN-12).
+- En los grupos el bot no hace nada más que responder que solo funciona en privado. Con
+  el modo privacidad de Telegram, en un grupo el bot solo recibe los comandos dirigidos
+  a él, así que no lee las conversaciones.
+
+### 7.4. Vinculación (HU-01)
+
+| Situación | Respuesta del bot | Regla |
+|---|---|---|
+| Código válido | «Hola, Ana. Tu cuenta ya está vinculada a Talleres Norte. Usa los botones para fichar la entrada y la salida.» + aviso de privacidad + teclado. | HU-01.1, RNF-06 |
+| Código caducado, usado o inexistente | «Ese código no es válido. Pide uno nuevo a tu responsable.» No dice cuál de los tres casos es. | HU-01.2 |
+| 5.º intento fallido en 15 min | «Demasiados intentos. Vuelve a probar dentro de 15 minutos.» Mientras dure, cualquier código recibe esa respuesta, sin comprobarlo. | HU-01.5, RN-12 |
+| Cuenta ya vinculada que envía un código | «Esta cuenta ya está vinculada a Ana López. Si no eres tú, pide a tu responsable que la desvincule.» No gasta el código. | HU-01.4, RN-13 |
+| Sin vincular, cualquier otro mensaje | «Para usar este bot necesitas un código de vinculación. Pídeselo a tu responsable y envíamelo aquí, o abre el enlace que te dé.» | HU-01.6, RF-03 |
+| Cuenta que estuvo vinculada y se desvinculó | «Esta cuenta ya no está vinculada. Pide un código nuevo a tu responsable.» + se quita el teclado (`remove_keyboard`). | HU-02.8, RN-14 |
+
+**Aviso de privacidad** (RNF-06), un solo mensaje al vincularse:
+
+> Para registrar tu jornada, FichajeApp guarda tu nombre, el identificador de esta
+> cuenta de Telegram y su nombre visible, y la hora de cada fichaje. No guarda tu
+> teléfono ni tu ubicación. Tu empresa es la responsable de estos datos.
+
+### 7.5. Fichar (HU-02 y HU-09)
+
+La hora es siempre `message.date` (RN-07). Respuestas de `FicharServicio`:
+
+| Situación | Respuesta | Regla |
+|---|---|---|
+| Entrada sin tramo abierto | «Entrada registrada a las 08:02.» | HU-02.1 |
+| Entrada con un tramo pendiente de salida de otro día | «Entrada registrada a las 08:02. Ojo: el tramo del lun 23/11 desde las 08:05 sigue sin salida. Pide a tu responsable que lo corrija.» | HU-02.7, RN-04 |
+| Entrada con un tramo abierto | «Ya tienes una entrada registrada a las 08:02. No se ha registrado otra.» | HU-02.3, RN-01 |
+| Salida con tramo abierto | «Salida registrada a las 14:00. Tramo: 5 h 58 min. Total de hoy: 5 h 58 min.» El total es el de la jornada de la entrada (RN-05). | HU-02.2 |
+| Salida sin tramo abierto | «No tienes ninguna entrada abierta. Tu última salida fue a las 14:00.» (o «Hoy no tienes fichajes.» si no hay ninguna). | HU-02.4, RN-02 |
+| Salida con solo un tramo pendiente de salida | «Tu entrada del lun 23/11 a las 08:05 lleva más de 16 horas abierta. Esa salida la tiene que corregir tu responsable.» | HU-09.2, RN-04 |
+| Empleado de baja | «Estás de baja y no puedes fichar. Si es un error, habla con tu responsable.» | HU-02.8, RN-14 |
+| Error permanente | «No se ha podido registrar. Vuelve a intentarlo y, si se repite, avisa a tu responsable.» | Apartado 2.5 |
+
+Una hora que no es de hoy lleva la fecha: «Tu última salida fue el lun 23/11 a las
+16:10», «Salida registrada a las 06:00 (mar 24/11)».
+
+### 7.6. Consultas (HU-03 y HU-08)
+
+`/hoy`, con un tramo en curso:
+
+```text
+Hoy, mar 24/11
+08:02 – 14:00   5 h 58 min
+en curso desde las 15:00   1 h 12 min
+Total: 7 h 10 min (provisional, hasta las 16:12)
+```
+
+`/semana`:
+
+```text
+Semana del lun 23/11 al dom 29/11
+lun 23/11   8 h 05 min
+mar 24/11   7 h 10 min (provisional)
+mié 25/11   —
+...
+Total: 15 h 15 min
+```
+
+Un tramo pendiente de salida sale como `08:05 – pendiente de salida` y no suma
+(HU-03.3). `/historial` *(P2)* usa el formato de `/semana` con los 30 últimos días y marca
+con `(corregido)` las jornadas que tienen alguna corrección.
+
+### 7.7. Avisos que inicia el bot *(P2)*
+
+Los envía `CanalTelegram` (puerto `CanalMensajeria`) al chat privado guardado en la
+vinculación activa. Si el empleado no tiene vinculación activa, no se envía nada.
+
+- **Corrección** (RF-18): «Tu responsable ha corregido un fichaje: salida del lun 23/11,
+  antes sin hora, ahora 17:30. Motivo: olvidó fichar la salida.»
+- **Tramo pendiente de salida** (RF-20): «Tu entrada del lun 23/11 a las 08:05 lleva más
+  de 16 horas sin salida. Pide a tu responsable que la corrija.» Se envía una sola vez
+  por tramo (tabla `aviso_tramo`).
+
+### 7.8. Ayuda
+
+```text
+Puedes usar los botones o escribir:
+/entrada – fichar la entrada
+/salida – fichar la salida
+/hoy – tus horas de hoy
+/semana – tus horas de esta semana
+Si te equivocas al fichar, pide a tu responsable que lo corrija.
+```
 
 ## 8. Pantallas del panel
 
-*Se redacta el 23/11.*
+### 8.1. Principios
+
+| ID | Decisión | Motivo | Cumple |
+|---|---|---|---|
+| D-18 | **Sin JavaScript.** Thymeleaf y una hoja de estilos. Las acciones que no se pueden deshacer (dar de baja, desvincular) piden confirmación en una página propia, con un formulario `POST`. | Const. VII. Funciona igual sin JavaScript y se prueba con MockMvc. | Const. VII |
+| D-19 | **Toda acción que cambia algo es un `POST` con token CSRF** y termina con una redirección (`POST`-redirección-`GET`) y un mensaje de confirmación. | Al recargar no se repite la acción (RNF-04). | RNF-04 |
+| D-20 | **El código de vinculación se muestra una sola vez**, en la página que sigue a generarlo (atributo *flash*). Después la ficha solo dice «código pendiente, caduca el …». | D-09: no se guarda en claro y no se puede volver a mostrar. | RN-12 |
+| D-21 | **Un identificador de otra empresa da 404**, igual que uno que no existe. Las páginas de error no muestran detalles técnicos. | RN-11, const. III. | RN-11 |
+
+### 8.2. Mapa de pantallas
+
+| Ruta | Pantalla | Requisito |
+|---|---|---|
+| `GET /login` | Inicio de sesión | RF-09, RN-16 |
+| `GET /` | Redirige a `/fichajes` | — |
+| `GET /fichajes` | Listado de fichajes con filtros | RF-12, RF-13 |
+| `GET /empleados` | Lista de empleados | RF-10 |
+| `GET /empleados/nuevo`, `POST /empleados` | Alta | RF-10 |
+| `GET /empleados/{id}` | Ficha del empleado | RF-10, RF-11, RF-21 |
+| `GET /empleados/{id}/editar`, `POST /empleados/{id}` | Edición | RF-10 |
+| `POST /empleados/{id}/codigo` | Generar código → página del código | RF-11 |
+| `GET` y `POST /empleados/{id}/desvincular` | Confirmar y desvincular | RF-11 |
+| `GET` y `POST /empleados/{id}/baja` | Confirmar y dar de baja | RF-10, RN-14 |
+| `GET /exportar`, `GET /exportar/csv` | Formulario y descarga | RF-14 |
+| `GET /tramos/{fichajeId}`, `POST /tramos/{fichajeId}/correcciones` *(P2)* | Historial y corrección de un tramo | RF-16, RF-17 |
+| `GET /fichajes/nuevo`, `POST /fichajes` *(P2)* | Añadir un fichaje omitido | RF-16 |
+| `GET /acciones` *(P2)* | Registro de acciones | RF-22 |
+| `POST /logout` | Cerrar sesión | RF-09 |
+
+Todo exige sesión salvo `/login` y `/css/**`. Cierre automático a los 30 minutos sin
+actividad (RNF-04).
+
+### 8.3. Bocetos
+
+**Estructura común.** Cabecera con el nombre de la empresa, el del administrador y
+«Cerrar sesión»; menú con Fichajes, Empleados, Exportar (y Registro, si entra P2); debajo,
+el mensaje de la última acción («Empleado dado de alta.») y el contenido.
+
+**Inicio de sesión.** Usuario, contraseña y «Entrar». Un único mensaje de error para
+todo, también para la cuenta bloqueada: «Usuario o contraseña incorrectos, o cuenta
+bloqueada temporalmente.» (HU-04.1, RN-16).
+
+**Fichajes** (pantalla de inicio):
+
+```text
+┌───────────────────────────────────────────────────────────────────────┐
+│ Talleres Norte                          Admin: Marta  [Cerrar sesión] │
+│ Fichajes · Empleados · Exportar                                       │
+├───────────────────────────────────────────────────────────────────────┤
+│ Empleado [Todos ▾]  Desde [23/11/2026]  Hasta [29/11/2026]  [Filtrar] │
+│                                                                       │
+│ Ana López                                       Total: 15 h 15 min    │
+│  lun 23/11   08:05 – 16:10   8 h 05 min                               │
+│  mar 24/11   08:02 – 14:00   5 h 58 min                               │
+│              15:00 – en curso                   (provisional)         │
+│                                                                       │
+│ Luis Pérez                                      Total:  6 h 00 min    │
+│  lun 23/11 ⚠ 08:05 – PENDIENTE DE SALIDA        [Corregir]            │
+│  mar 24/11   09:00 – 15:00   6 h 00 min   (corregido) [Historial]     │
+└───────────────────────────────────────────────────────────────────────┘
+```
+
+Por defecto, la semana actual de todos los empleados (HU-05.1). Los tramos pendientes
+de salida van destacados con color y un icono, no solo con color (HU-05.3). «Corregir» e
+«Historial» solo existen si entra P2.
+
+**Empleados:**
+
+```text
+│ [+ Nuevo empleado]                                                    │
+│ Nombre        Id. interno  Estado   Telegram                          │
+│ Ana López     E-014        Activo   Vinculado: «Ana L.» (23/11 09:12) │
+│ Luis Pérez    —            Activo   Código pendiente (caduca 25/11)   │
+│ Eva Ruiz      E-002        Baja     —                                 │
+```
+
+Cada nombre lleva a la ficha.
+
+**Ficha del empleado:**
+
+```text
+│ Ana López · E-014 · Activo                              [Editar]      │
+│ Telegram: vinculado a «Ana L.» el 23/11/2026 a las 09:12              │
+│           [Desvincular]                                               │
+│ [Generar código de vinculación]                       [Dar de baja]   │
+│ Últimos fichajes → enlace a Fichajes filtrado por este empleado       │
+```
+
+Si no está vinculado, en lugar de la cuenta sale «Sin vincular» o «Código pendiente,
+caduca el …». Un empleado de baja no tiene botones de código ni de baja (HU-04.5).
+
+**Código generado:**
+
+```text
+│ Código para Luis Pérez:   K7M2-QX9P                                   │
+│ Caduca el 25/11/2026 a las 10:30.                                     │
+│ Enlace directo: https://t.me/FichajeAppBot?start=K7M2QX9P             │
+│ Este código solo se muestra ahora. Si lo pierdes, genera otro.        │
+│ El código anterior, si lo había, ya no vale.                          │
+```
+
+El guion es solo para leerlo mejor; el bot lo acepta con o sin él (7.3).
+
+**Exportar.** Desde y hasta (obligatorios) y empleado (opcional, «Todos» por defecto),
+y el botón «Descargar CSV». El CSV va en UTF-8 con BOM y separador `;` para que Excel y
+LibreOffice en español lo abran bien (RNF-11), con las columnas de P-10.
+
+**Corrección de un tramo** *(P2)*. Arriba, el tramo y su historial (fecha, autor, tipo,
+valor anterior, valor nuevo y motivo). Debajo, las acciones posibles: añadir la salida,
+cambiar la hora de la entrada o de la salida, o anular. Cada una con fecha, hora (en hora
+local, que `HoraLocalAdmin` convierte a UTC según RN-06) y **motivo obligatorio**. Si la
+corrección dejaría datos incoherentes, se vuelve al formulario con el motivo del rechazo
+(RN-10). Los avisos de cambio de hora («esa hora no existe el 29/03», «se ha tomado la
+primera 02:30 del 25/10») salen junto al campo.
 
 ---
 
@@ -437,3 +691,4 @@ se configura a mano con el cliente HTTP de Java (`JdkClientHttpRequestFactory`).
 | 22/11/2026 | D-01 aprobada: API HTTP directa en lugar de TelegramBots. Se añade el apartado 2.5 y se quitan las dependencias de TelegramBots. |
 | 22/11/2026 | Apartados 1 a 6 aprobados (incluidas D-09 y D-12). El diagrama de capas pasa a un SVG compartido con la memoria. |
 | 22/11/2026 | Revisión SDD: errores pasajeros, permanentes y al responder en 2.5 (cumple RF-06); excepción de RN-08 según la decisión P-14 de la especificación. |
+| 24/11/2026 | Borrador de los apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. |
