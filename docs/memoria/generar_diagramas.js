@@ -7,7 +7,9 @@
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const dir = path.join(__dirname, "img");
-const mermaidJs = fs.readFileSync(require.resolve("mermaid/dist/mermaid.min.js"), "utf8");
+// Mermaid solo se carga si hay algún .mmd: los SVG no lo necesitan.
+let mermaidJs;
+const cargarMermaid = () => mermaidJs ??= fs.readFileSync(require.resolve("mermaid/dist/mermaid.min.js"), "utf8");
 
 (async () => {
   const browser = await chromium.launch();
@@ -23,7 +25,7 @@ const mermaidJs = fs.readFileSync(require.resolve("mermaid/dist/mermaid.min.js")
     } else if (file.endsWith(".mmd")) {
       await page.setViewportSize({ width: 1400, height: 900 });
       await page.setContent('<html><body style="margin:0;background:#fff"><div id="d" style="display:inline-block;padding:16px;background:#fff"></div></body></html>');
-      await page.addScriptTag({ content: mermaidJs });
+      await page.addScriptTag({ content: cargarMermaid() });
       await page.evaluate(async (src) => {
         mermaid.initialize({ startOnLoad: false, theme: "neutral", fontFamily: "Arial", er: { useMaxWidth: false } });
         document.getElementById("d").innerHTML = (await mermaid.render("g", src)).svg;

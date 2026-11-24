@@ -47,6 +47,16 @@ const bullet = (text) =>
 const numbered = (text, ref = "pasos") =>
   new Paragraph({ children: runs(text), numbering: { reference: ref, level: 0 }, spacing: { after: 60, line: 300 } });
 
+// Fragmento de código en letra monoespaciada, con fondo gris.
+const code = (text) => text.split("\n").map((linea, i, todas) =>
+  new Paragraph({
+    keepNext: i < todas.length - 1,
+    spacing: { before: i === 0 ? 80 : 0, after: i === todas.length - 1 ? 160 : 0 },
+    shading: { type: ShadingType.CLEAR, fill: "F2F2F2", color: "auto" },
+    indent: { left: 200, right: 200 },
+    children: [new TextRun({ text: linea || " ", font: "Consolas", size: 17 })],
+  }));
+
 const border = { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6" };
 const borders = { top: border, bottom: border, left: border, right: border };
 
@@ -325,7 +335,44 @@ const contenido = [
   bullet("**La vinculación no es exclusiva de Telegram:** guarda el canal y el identificador de la cuenta en ese canal, de modo que otros canales no obligarían a cambiar el esquema."),
   bullet("**El fichaje no guarda la empresa:** se obtiene a través del empleado, que no cambia de empresa. Así no hay dos datos que puedan contradecirse."),
   h2("5.3. Diseño de la interfaz"),
-  pending("Conversación del bot y bocetos/capturas de las pantallas del panel."),
+  p("La aplicación tiene dos interfaces, una para cada actor: el **bot de Telegram**, con el que el empleado ficha y consulta sus horas, y el **panel web**, con el que el administrador gestiona a los empleados y consulta, corrige y exporta los registros. El diseño detallado, con el texto exacto de cada respuesta del bot y el mapa de pantallas del panel, está en los apartados 7 y 8 del plan técnico (carpeta **specs/** del repositorio)."),
+  h3("Conversación con el bot"),
+  p("Fichar tiene que costar un solo toque. Por eso el bot muestra un **teclado fijo** con cuatro botones bajo el campo de texto: Entrada, Salida, Hoy y Semana. Se eligió este tipo de teclado, y no los botones que aparecen dentro de un mensaje, por un motivo técnico: al pulsarlo se envía un mensaje normal, que llega con la hora a la que el empleado lo envió. Esa es la hora que se registra (regla RN-07), de modo que un retraso de la aplicación no cambia la hora del fichaje y el empleado no puede alterarla."),
+  table(["Comando", "Qué hace"], [
+    ["/start", "Sin código, explica cómo vincularse. Con código (lo envía Telegram al abrir el enlace directo que genera el panel), vincula la cuenta."],
+    ["/entrada, /salida", "Fichar la entrada o la salida. Equivalen a los botones y a las palabras «entrada» y «salida»."],
+    ["/hoy, /semana", "Horas de hoy, con el tramo en curso, y total de cada día de la semana."],
+    ["/historial", "Jornadas de los últimos 30 días (prioridad P2)."],
+    ["/ayuda", "Qué puede hacer el bot y a quién acudir si hay un error."],
+  ], [2400, CONTENT_W - 2400]),
+  tcap("Comandos del bot."),
+  p("Antes de responder, el bot hace siempre las mismas comprobaciones y en el mismo orden: descarta un mensaje que ya había atendido (Telegram puede entregarlo dos veces), solo atiende chats privados, distingue si la cuenta está vinculada y, por último, interpreta la orden. Los mensajes se envían en texto plano, sin formato, para que el nombre de un empleado o el motivo de una corrección no puedan romper el mensaje."),
+  img("bot_conversacion.png", 280),
+  fcap("Boceto de una conversación con el bot: vinculación, entrada, entrada repetida y salida."),
+  p("Cada intento de fichaje recibe una respuesta, aunque sea un rechazo, y el rechazo explica el motivo:"),
+  table(["Situación", "Respuesta del bot"], [
+    ["Entrada sin tramo abierto", "«Entrada registrada a las 08:02.»"],
+    ["Entrada con un tramo abierto (RN-01)", "«Ya tienes una entrada registrada a las 08:02. No se ha registrado otra.»"],
+    ["Salida con tramo abierto", "«Salida registrada a las 14:00. Tramo: 5 h 58 min. Total de hoy: 5 h 58 min.»"],
+    ["Salida sin tramo abierto (RN-02)", "«No tienes ninguna entrada abierta. Tu última salida fue a las 14:00.»"],
+    ["Salida de una entrada de hace más de 16 horas (RN-04)", "«Tu entrada del lun 23/11 a las 08:05 lleva más de 16 horas abierta. Esa salida la tiene que corregir tu responsable.»"],
+    ["Empleado de baja (RN-14)", "«Estás de baja y no puedes fichar. Si es un error, habla con tu responsable.»"],
+  ], [3400, CONTENT_W - 3400]),
+  tcap("Respuestas del bot al fichar."),
+  h3("Pantallas del panel"),
+  p("El panel se genera en el servidor con Thymeleaf y no usa JavaScript. Toda acción que cambia datos se envía con un formulario protegido frente a CSRF, y las que no se pueden deshacer, como dar de baja a un empleado o desvincular su cuenta, piden confirmación en una página propia."),
+  table(["Pantalla", "Qué permite"], [
+    ["Inicio de sesión", "Entrar con usuario y contraseña. Un único mensaje de error, que no dice si falla el usuario o la contraseña."],
+    ["Fichajes", "Ver los tramos de la plantilla por empleado y por fechas, con sus totales. Los tramos pendientes de salida aparecen destacados. Es la pantalla de inicio."],
+    ["Empleados y ficha del empleado", "Dar de alta, editar y dar de baja; ver la cuenta de Telegram vinculada y cuándo se vinculó; desvincularla."],
+    ["Código de vinculación", "Generar el código de 8 caracteres y el enlace directo al bot. Se muestra una sola vez, porque solo se guarda su hash."],
+    ["Exportar", "Descargar en CSV los registros de un periodo, de toda la plantilla o de un empleado."],
+    ["Corrección de un tramo (P2)", "Añadir la salida olvidada, cambiar una hora o anular un fichaje, con motivo obligatorio, y ver el historial de cambios."],
+  ], [2800, CONTENT_W - 2800]),
+  tcap("Pantallas del panel de administración."),
+  img("panel_fichajes.png", 600),
+  fcap("Boceto de la pantalla «Fichajes» del panel."),
+  p("El tramo pendiente de salida se distingue con un fondo, un icono y un texto, no solo con el color, para que sea reconocible también por personas que no distinguen bien los colores. Si un administrador intenta abrir un recurso de otra empresa cambiando el identificador en la dirección, el panel responde lo mismo que si no existiera (RN-11)."),
 
   h1("6. Seguridad y protección de datos"),
   p("El acceso al panel requiere inicio de sesión y los permisos se limitan por empresa, de modo que un administrador no puede consultar datos de otra. Este aislamiento se comprobará con una prueba de integración específica entre dos empresas ficticias."),
@@ -347,7 +394,14 @@ const contenido = [
   p("Se prevén dos niveles de pruebas:"),
   bullet("**Pruebas unitarias (JUnit 5)** de las reglas de negocio del apartado 4.5."),
   bullet("**Pruebas de integración (Spring Boot Test con MySQL real)**, incluida la prueba de aislamiento entre dos empresas ficticias."),
-  pending("Añadir los casos de prueba y sus resultados cuando se ejecuten."),
+  p("Todas las pruebas se ejecutan con la zona horaria del PC configurada en Europe/Madrid, para comprobar que lo que se guarda y se calcula no depende de ella. A fecha de 24/11/2026 se han ejecutado las primeras pruebas de integración, que cubren la base del proyecto:"),
+  table(["Prueba", "Qué comprueba", "Casos", "Resultado"], [
+    ["FichajeAppApplicationIT", "La aplicación arranca con el perfil de pruebas, se conecta a MySQL y aplica las migraciones, sin necesitar el token de Telegram.", "1", "Supera"],
+    ["PermisosBaseDatosIT", "El usuario de MySQL de la aplicación no puede modificar fichajes ni correcciones, no puede borrar en ninguna de las 11 tablas y no puede crear empresas ni cambiar la estructura de las tablas.", "16", "Supera"],
+    ["RepositoriosIT", "Las entidades coinciden con las tablas; un fichaje de las 08:02 en Madrid se guarda como 07:02 UTC con sus microsegundos; un empleado de otra empresa no se encuentra; una cuenta de Telegram no puede estar vinculada a dos empleados a la vez.", "4", "Supera"],
+  ], [2300, CONTENT_W - 2300 - 900 - 1100, 900, 1100]),
+  tcap("Pruebas ejecutadas a 24/11/2026."),
+  pending("Añadir las pruebas de las reglas de negocio (apartado 4.5), del bot y del panel a medida que se implementen."),
 
   // 8
   h1("8. Gestión del proyecto"),
@@ -358,7 +412,14 @@ const contenido = [
   p("Para controlar el riesgo de retraso se fijan dos puntos de control:"),
   bullet("**Punto de control (26/11/2026):** si para ese día los fichajes no se guardan en la base de datos con sus pruebas, se recorta el alcance: las funciones de prioridad P2 (apartado 4), como las correcciones, pasan a líneas futuras, y el panel queda en consulta y exportación."),
   bullet("**Congelación del código (01/12/2026):** a partir de ese día no se añaden funcionalidades nuevas; solo se corrigen errores."),
-  pending("Ampliar la descripción de la metodología si la plantilla lo pide."),
+  h3("Fase 1. Análisis (21/11/2026)"),
+  p("Se partió de la idea inicial y de las decisiones tomadas al preparar el entorno, y se redactaron dos documentos. La **constitución** fija los principios que no cambian: el registro no se reescribe, cada empresa es un compartimento estanco, el tiempo se guarda en UTC, el núcleo no conoce el canal de mensajería, toda regla tiene su prueba, etc. La **especificación** describe qué hace la aplicación: 9 historias de usuario, 22 requisitos funcionales, 17 reglas de negocio y 11 requisitos no funcionales (apartado 4)."),
+  p("El primer borrador dejaba 13 preguntas abiertas, como qué hacer si el empleado olvida fichar la salida o a qué día cuenta un turno que cruza la medianoche. Se cerraron todas antes de aprobar la especificación, y cada decisión quedó anotada con su motivo. A continuación se hizo una revisión de seguridad, que añadió dos requisitos, dos reglas y las limitaciones del apartado 6.1. La especificación se aprobó el mismo día."),
+  h3("Fase 2. Diseño (22/11/2026 – 24/11/2026)"),
+  p("Se redactó el **plan técnico**, que explica cómo se construye cada parte: la arquitectura por capas y sus paquetes (apartado 5.1), el modelo de datos (apartado 5.2), dónde se cumple cada regla de negocio y con qué prueba se comprueba, cómo se tratan los fallos y la concurrencia, la configuración, la conversación del bot y las pantallas del panel (apartado 5.3). Recoge 22 decisiones técnicas, cada una con su motivo."),
+  p("La decisión más importante fue cómo comunicarse con Telegram (apartado 9.4): se eligieron las llamadas directas a su API en lugar de una librería, para que ningún fichaje se pierda si la aplicación se detiene. Al diseñar el bot surgieron dos dudas que afectaban a la especificación, cómo consultar las horas con un toque y si un empleado de baja puede ver sus registros, y se anotaron en ella antes de seguir. La fase terminó con la **lista de tareas**: 39 pasos pequeños, cada uno con el requisito que cumple y la prueba que lo da por terminado."),
+  h3("Seguimiento a 24/11/2026"),
+  p("El diseño del bot y del panel, previsto para el 23/11, se hizo el 24/11. El retraso se recuperó ese mismo día: además del diseño, se completó la base del proyecto (estructura, configuración, base de datos, entidades y datos de demostración), con sus pruebas superadas (apartado 7). El punto de control del 26/11 se mantiene."),
   h2("8.2. Planificación"),
   p("La planificación y el seguimiento de las tareas se realizan con **GitHub Projects**, el tablero integrado en el propio repositorio del proyecto. Permite organizar las tareas por estado (pendiente, en curso, terminada) y visualizarlas en forma de cronograma. La tabla siguiente resume las fechas de cada fase."),
   table(
@@ -380,6 +441,8 @@ const contenido = [
       ["Creación del repositorio y del entorno de desarrollo", "20/11/2026"],
       ["Inicio de las fases del proyecto", "21/11/2026"],
       ["Especificación aprobada (Spec-Driven Development)", "21/11/2026"],
+      ["Plan técnico y lista de tareas aprobados", "24/11/2026"],
+      ["Base del proyecto terminada (estructura, base de datos y datos de demostración)", "24/11/2026"],
       ["Punto de control: fichajes guardados con sus pruebas", "26/11/2026"],
       ["Congelación del código", "01/12/2026"],
       ["Fin previsto de las fases", "03/12/2026"],
@@ -389,10 +452,10 @@ const contenido = [
     { keep: true }
   ),
   tcap("Hitos del proyecto."),
-  p("La Figura 1 muestra la vista de tabla del proyecto en GitHub Projects, con cada fase agrupada y sus fechas de inicio y fin."),
+  p("La figura siguiente muestra la vista de tabla del proyecto en GitHub Projects, con cada fase agrupada y sus fechas de inicio y fin."),
   img("planificacion_tabla.png", 520),
   fcap("Vista de tabla de las fases en GitHub Projects."),
-  p("La Figura 2 muestra el cronograma (vista Roadmap), donde se aprecia la duración de cada fase y cómo se solapan la implementación, las pruebas y la documentación."),
+  p("A continuación, el cronograma (vista Roadmap), donde se aprecia la duración de cada fase y cómo se solapan la implementación, las pruebas y la documentación."),
   img("planificacion_cronograma.png", 600),
   fcap("Cronograma del proyecto en GitHub Projects."),
 
@@ -411,6 +474,7 @@ const contenido = [
     ["Claude Code (Anthropic)", "Asistente de inteligencia artificial utilizado para debatir la arquitectura, comparar alternativas tecnológicas y configurar el entorno de desarrollo en la nube."],
     ["Entorno en la nube (contenedor Ubuntu 24.04)", "Entorno aislado donde se clona el repositorio y se prueban las instalaciones de Java, Maven y MySQL."],
     ["Visual Studio Code", "Editor, con las extensiones de Java y Spring Boot, para escribir, ejecutar y depurar el código."],
+    ["Mermaid, SVG y Playwright", "Diagramas. Mermaid permite escribir diagramas como texto dentro de la documentación técnica, y GitHub los muestra dibujados. Las figuras de esta memoria se dibujan en SVG y se convierten a imagen con Playwright para que se lean bien en una página A4."],
   ], [2800, CONTENT_W - 2800]),
   tcap("Herramientas de asistencia y entorno de desarrollo."),
   h2("9.3. Lenguajes y frameworks"),
@@ -418,7 +482,7 @@ const contenido = [
     ["Java 21 (OpenJDK)", "Lenguaje principal de toda la aplicación: núcleo, bot y panel."],
     ["Maven 3.9", "Gestión de dependencias y construcción del proyecto."],
     ["Spring Boot 4.1.3", "Framework base: configuración, inyección de dependencias y servidor web integrado. Se elige la versión 4.1.3, estable, en lugar de la 4.2.0, publicada muy recientemente."],
-    ["Spring Data JPA", "Acceso a la base de datos mediante entidades y repositorios."],
+    ["Spring Data JPA (Hibernate)", "Acceso a la base de datos mediante entidades y repositorios. Al arrancar, Hibernate comprueba que las entidades coinciden con las tablas creadas por Flyway."],
     ["Spring Security", "Inicio de sesión del administrador y control de permisos, de forma que cada administrador solo ve su empresa."],
     ["Thymeleaf", "Plantillas HTML del panel de administración, renderizadas en el servidor."],
     ["Flyway", "Migraciones de la base de datos: el esquema queda versionado en archivos SQL."],
@@ -433,20 +497,62 @@ const contenido = [
   p("La comunicación con Telegram se hace con llamadas directas a su API HTTP, usando el cliente RestClient que ya incluye Spring. Se valoró la librería TelegramBots, pero se descartó por dos motivos: confirma a Telegram que ha recibido cada mensaje antes de que la aplicación lo haya guardado, de modo que un fallo en ese momento haría perder el fichaje, y añade tres dependencias más (OkHttp, Kotlin y una segunda versión de Jackson). Con las llamadas directas, la aplicación solo confirma un mensaje después de guardarlo y controla que el token del bot no aparezca nunca en los registros."),
   h2("9.5. Base de datos"),
   table(["Herramienta", "Función en el proyecto"], [
-    ["MySQL 8", "Base de datos relacional que almacena empresas, empleados, fichajes y correcciones. Su instalación (versión 8.0.46) se probó en el entorno en la nube."],
+    ["MySQL 8", "Base de datos relacional que almacena empresas, empleados, fichajes y correcciones (versión 8.0.46). Se usan dos usuarios: uno que solo utiliza Flyway para crear las tablas y otro, con los permisos mínimos, con el que trabaja la aplicación."],
   ], [2800, CONTENT_W - 2800]),
   tcap("Base de datos."),
   h2("9.6. Pruebas"),
   table(["Herramienta", "Función en el proyecto"], [
     ["JUnit 5", "Pruebas automáticas de las reglas de negocio: doble entrada, actualización duplicada de Telegram, jornada abierta, medianoche y cambio de hora."],
-    ["Spring Boot Test + MySQL", "Pruebas de integración contra una base de datos real, incluida la prueba de aislamiento entre dos empresas ficticias."],
+    ["Spring Boot Test + MySQL", "Pruebas de integración contra una base de datos real, incluida la prueba de aislamiento entre dos empresas ficticias. Usan una base de datos propia (fichajeapp_test)."],
+    ["AssertJ", "Comprobaciones legibles en las pruebas, por ejemplo que un error de MySQL sea el de «permiso denegado»."],
   ], [2800, CONTENT_W - 2800]),
   tcap("Herramientas de pruebas."),
 
   // 10
   h1("10. Desarrollo del Proyecto"),
   p("En este apartado se muestran las partes más relevantes del código junto con la explicación de su lógica. El código fuente completo se adjunta como anexo (ver apartado 14)."),
-  pending("Añadir capturas del código más relevante y su explicación a medida que se desarrolle."),
+  h2("10.1. Estructura y configuración"),
+  p("El proyecto es un único proyecto Maven con Spring Boot 4.1.3 y Java 21. El código está en el paquete **es.fichajeapp**, dividido en las tres capas del apartado 5.1: **dominio**, **aplicacion** e **infraestructura**."),
+  p("La configuración está en **application.yml** y no contiene ningún secreto: las contraseñas de la base de datos y el token del bot se leen de un archivo **.env** que está excluido del repositorio. Spring Boot lo carga sin librerías adicionales:"),
+  ...code(`spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:3306/fichajeapp
+    username: fichajeapp
+    password: \${FICHAJEAPP_DB_PASSWORD}
+  flyway:
+    user: fichajeapp_migra          # solo Flyway crea tablas
+    password: \${FICHAJEAPP_DB_MIGRA_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate            # Hibernate comprueba, no crea
+    properties:
+      hibernate.jdbc.time_zone: UTC # instantes siempre en UTC`),
+  p("Hay dos perfiles: **demo**, que carga los datos de demostración y activa el bot, y **test**, que usa una base de datos propia para las pruebas y deja el bot apagado. Así las pruebas no necesitan el token de Telegram."),
+  h2("10.2. Base de datos"),
+  p("El esquema se versiona con Flyway en tres archivos SQL: **V1** crea las once tablas, **V2** reparte los permisos del usuario de la aplicación y **V1000** carga los datos de demostración, solo con el perfil demo."),
+  p("Los permisos merecen explicación, porque son los que hacen que la base de datos garantice por sí misma que el registro no se reescribe. El usuario con el que trabaja la aplicación solo puede leer en toda la base, y la migración V2 le concede tabla a tabla lo justo para escribir. En **fichaje** y **correccion** solo puede insertar, y no tiene permiso para borrar en ninguna tabla:"),
+  ...code(`GRANT INSERT, UPDATE ON empleado           TO 'fichajeapp'@'localhost';
+GRANT INSERT, UPDATE ON vinculacion        TO 'fichajeapp'@'localhost';
+GRANT INSERT         ON fichaje            TO 'fichajeapp'@'localhost';
+GRANT INSERT         ON correccion         TO 'fichajeapp'@'localhost';
+-- ... ninguna tabla tiene DELETE`),
+  p("Estos permisos van en una migración y no en el script que crea los usuarios porque MySQL no permite conceder permisos sobre tablas que todavía no existen. La prueba **PermisosBaseDatosIT** (apartado 7) comprueba que cualquier intento de modificar un fichaje o de borrar datos es rechazado por MySQL."),
+  p("En Java, cada tabla tiene una entidad JPA. Las entidades se relacionan por el identificador (por ejemplo, **empleadoId**) y no con relaciones de JPA, para que el filtro por empresa quede explícito en cada consulta. La entidad del fichaje no tiene ningún método para modificarla y lleva la anotación **@Immutable**, de modo que Hibernate nunca generará una sentencia UPDATE sobre ella:"),
+  ...code(`@Entity
+@Immutable
+@Table(name = "fichaje")
+public class FichajeEntidad {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private Long empleadoId;
+    private TipoFichaje tipo;   // ENTRADA o SALIDA
+    private Instant instante;   // hora del mensaje de Telegram, en UTC
+    ...
+}`),
+  p("Las horas se guardan como **Instant** de Java en columnas DATETIME(6) de MySQL, siempre en UTC y con microsegundos. Solo se convierten a la zona horaria de la empresa para mostrarlas, y la duración de un tramo es siempre la diferencia entre dos instantes, lo que hace que los cambios de hora no la alteren."),
+  pending("Lógica del núcleo (cálculo de jornadas y reglas), bot de Telegram y panel: se añadirán a medida que se desarrollen."),
 
   // 11-12
   h1("11. Resultados"),

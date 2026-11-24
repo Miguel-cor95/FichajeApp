@@ -48,7 +48,7 @@ la parte de la memoria que se redacta.
 | ✅ Bocetos de las pantallas del panel — `plan.md` 8 (hecho el 24/11) | 10. Interfaces |
 | Crear el bot en @BotFather y guardar el token en `.env` (nunca en el repo) | — |
 | Tutorial exprés de Spring Boot | — |
-| Redactar las fases de análisis y diseño | 8.1 Fases 1 y 2 |
+| ✅ Redactar las fases de análisis y diseño (hecho el 24/11, con el seguimiento) | 8.1 Fases 1 y 2 |
 
 ### Martes 24/11 — Fase 3: Base del proyecto
 
