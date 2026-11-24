@@ -68,6 +68,7 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
 |---|---|---|
 | Telegram Bot API (long polling) | 📌 | Canal por el que el empleado ficha entrada y salida. Long polling permite hacer la demo desde el PC sin publicar una URL. |
 | `RestClient` de Spring (llamadas directas a la API HTTP) | 📌 | Comunicación con Telegram desde un adaptador aislado (`getUpdates`, `sendMessage`, `setMyCommands`). Decidido el 22/11/2026 frente a la librería TelegramBots: así la aplicación confirma cada mensaje a Telegram solo después de guardarlo (no se pierden fichajes si se cae), no añade dependencias y controla que el token no salga en los logs. TelegramBots 10.3.0 confirma los mensajes antes de procesarlos y añade OkHttp, Kotlin y una segunda versión de Jackson; su starter para Spring declara Spring Boot 3.5.5. |
+| @BotFather | 📌 | Bot oficial de Telegram para crear el bot de FichajeApp y obtener su token (que va en `.env`). Se usa antes del 27/11/2026. |
 
 ### Canales futuros (línea futura, apartado 12.2 de la memoria)
 

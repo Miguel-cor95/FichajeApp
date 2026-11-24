@@ -489,11 +489,12 @@ const contenido = [
   tcap("Lenguajes y frameworks."),
   h2("9.4. Canal de mensajería"),
   table(["Herramienta", "Función en el proyecto"], [
-    ["Telegram Bot API (long polling)", "Canal por el que el empleado ficha la entrada y la salida. El modo long polling permite que la aplicación consulte los mensajes a Telegram, lo que hace posible la demostración desde un PC sin publicar una URL en Internet."],
-    ["RestClient (Spring)", "Cliente HTTP con el que la aplicación pide los mensajes a Telegram y envía las respuestas del bot, sin librerías adicionales."],
+    ["Telegram Bot API (long polling)", "Es el canal por el que el empleado ficha. Uso el modo long polling: es mi aplicación la que pregunta a Telegram si hay mensajes nuevos, así que puedo hacer la demostración desde mi PC sin publicar ninguna URL en Internet. De la API solo uso tres funciones: getUpdates para recibir los mensajes, sendMessage para contestar y setMyCommands para el menú de comandos del bot."],
+    ["RestClient (Spring)", "El cliente HTTP que ya trae Spring. Con él pido los mensajes a Telegram y envío las respuestas del bot, sin añadir ninguna librería."],
+    ["@BotFather", "El bot oficial de Telegram para crear bots. Con él creo el bot de FichajeApp, le pongo nombre y obtengo su token, que guardo en el archivo .env y nunca en el repositorio."],
   ], [2800, CONTENT_W - 2800]),
   tcap("Canal de mensajería."),
-  p("Para hablar con Telegram llamo directamente a su API HTTP con RestClient, que ya viene con Spring. Miré la librería TelegramBots, pero la descarté por dos motivos. El primero, que confirma a Telegram que ha recibido un mensaje antes de que mi aplicación lo haya guardado, así que si fallara justo en ese momento se perdería el fichaje. El segundo, que añade tres dependencias más (OkHttp, Kotlin y otra versión de Jackson). Con las llamadas directas, solo confirmo un mensaje después de guardarlo y controlo que el token del bot no aparezca nunca en los logs."),
+  p("Para hablar con Telegram llamo directamente a su API HTTP con RestClient. Miré la librería TelegramBots, que es la más conocida para Java, pero la descarté por tres motivos. El primero, que confirma a Telegram que ha recibido un mensaje antes de que mi aplicación lo haya guardado, así que si fallara justo en ese momento se perdería el fichaje. El segundo, que añade tres dependencias más (OkHttp, Kotlin y otra versión de Jackson). Y el tercero, que su integración con Spring está preparada para Spring Boot 3.5.5, y yo uso la versión 4.1.3. Con las llamadas directas solo confirmo un mensaje después de guardarlo, no dependo de nadie para actualizar Spring y controlo que el token del bot no aparezca nunca en los logs."),
   h2("9.5. Base de datos"),
   table(["Herramienta", "Función en el proyecto"], [
     ["MySQL 8", "Base de datos relacional que almacena empresas, empleados, fichajes y correcciones (versión 8.0.46). Se usan dos usuarios: uno que solo utiliza Flyway para crear las tablas y otro, con los permisos mínimos, con el que trabaja la aplicación."],
