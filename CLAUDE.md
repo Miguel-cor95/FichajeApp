@@ -50,6 +50,14 @@ siguiente sesión pueda seguir sin depender de la conversación.
   la fusión no tenga conflictos. Con conflictos, preguntar antes.
 - No incluye: borrar ramas, reescribir historia, `push --force` ni crear pull requests.
 
+## Compilar y probar
+
+- `mvn verify` ejecuta todas las pruebas; las de integración (`*IT`) necesitan MySQL.
+- En la nube MySQL no se conserva entre sesiones. Si no está instalado:
+  `apt-get update && apt-get install -y mysql-server`, y después
+  `bash db/preparar-mysql-pruebas.sh` (arranca MySQL, crea un `.env` con contraseñas
+  aleatorias si no existe y crea las bases y los usuarios).
+
 ## Reglas
 
 - Nunca subir secretos: el token del bot y las contraseñas van en `.env` (en `.gitignore`).

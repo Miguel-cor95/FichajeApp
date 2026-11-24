@@ -36,10 +36,11 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## Entorno en la nube (no se guarda nada sin aprobación)
 
-- [ ] Script de configuración: instalar MySQL 8 y descargar las dependencias de Maven. Se propondrá cuando exista el `pom.xml`, después de probarlo.
+- [ ] Script de configuración: instalar MySQL 8 y descargar las dependencias de Maven. El `pom.xml` ya existe y la instalación está probada (24/11); falta proponerlo. Mientras tanto, cada sesión hace `apt-get update && apt-get install -y mysql-server` y `bash db/preparar-mysql-pruebas.sh`.
 - [ ] Red: sin hosts extra. Secretos: ninguno.
 - [ ] El token del bot de Telegram va en un `.env` en el PC, incluido en `.gitignore` (no se puede proteger con los secretos del entorno porque va dentro de la URL).
 
 ## Al crear el proyecto Spring Boot
 
 - [x] `spring-boot-starter-validation` 4.1.3 comprobado en Maven Central el 22/11.
+- [x] Proyecto creado el 24/11 (T-01 a T-03). Todas las dependencias del plan resuelven con Spring Boot 4.1.3; `thymeleaf-extras-springsecurity6` 3.1.7 es la que gestiona Spring Boot (no existe una versión «7»).

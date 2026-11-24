@@ -1,0 +1,8 @@
+# Perfil de pruebas: esquema propio y bot apagado (decisiones D-03 y D-12).
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/fichajeapp_test
+
+fichajeapp:
+  telegram:
+    habilitado: false

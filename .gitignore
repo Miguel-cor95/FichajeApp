@@ -1,0 +1,11 @@
+# Secretos: token del bot y contraseñas (constitución, art. IX)
+.env
+
+# Maven
+target/
+
+# Editores
+.idea/
+*.iml
+.vscode/
+.DS_Store
