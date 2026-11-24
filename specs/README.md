@@ -12,7 +12,7 @@ especificación, no contra lo que se recuerde de una conversación.
 | 0. Principios | [`constitucion.md`](constitucion.md) | ✅ v1.0 aprobada el 21/11 |
 | 1. Especificación (qué y por qué) | [`001-fichaje-mvp/especificacion.md`](001-fichaje-mvp/especificacion.md) | ✅ Aprobada el 21/11 |
 | 2. Aclaraciones | Apartado 11 de la especificación | ✅ 13 decisiones cerradas el 21/11 |
-| 3. Plan técnico (cómo) | [`001-fichaje-mvp/plan.md`](001-fichaje-mvp/plan.md) | ✅ Apartados 1–6 aprobados el 22/11 · 📝 bot y panel el 23/11 |
+| 3. Plan técnico (cómo) | [`001-fichaje-mvp/plan.md`](001-fichaje-mvp/plan.md) | ✅ Aprobado: apartados 1–6 el 22/11, bot y panel (7–8) el 24/11 |
 | 4. Tareas | `001-fichaje-mvp/tareas.md` (se vuelcan a GitHub Projects) | 23/11, después del plan |
 | 5. Implementación | Código | No se empieza hasta cerrar los pasos 1 a 4 |
 

@@ -1,8 +1,8 @@
 # Plan técnico 001 · FichajeApp, versión mínima (MVP)
 
-- **Estado:** ✅ apartados 1 a 6 aprobados el 22/11/2026. 📝 Apartados 7 y 8 en borrador (24/11/2026), pendientes de aprobar.
+- **Estado:** ✅ aprobado. Apartados 1 a 6 el 22/11/2026; apartados 7 y 8 el 24/11/2026.
 - **Especificación:** [`especificacion.md`](especificacion.md) (aprobada el 21/11/2026).
-- **Siguiente:** aprobar los apartados 7 y 8, y después `tareas.md`.
+- **Siguiente:** [`tareas.md`](tareas.md).
 
 > La especificación dice **qué** hace la aplicación. Este plan dice **cómo**: paquetes,
 > tablas, librerías y dónde se cumple cada regla. Si algo de aquí contradice la
@@ -691,4 +691,4 @@ primera 02:30 del 25/10») salen junto al campo.
 | 22/11/2026 | D-01 aprobada: API HTTP directa en lugar de TelegramBots. Se añade el apartado 2.5 y se quitan las dependencias de TelegramBots. |
 | 22/11/2026 | Apartados 1 a 6 aprobados (incluidas D-09 y D-12). El diagrama de capas pasa a un SVG compartido con la memoria. |
 | 22/11/2026 | Revisión SDD: errores pasajeros, permanentes y al responder en 2.5 (cumple RF-06); excepción de RN-08 según la decisión P-14 de la especificación. |
-| 24/11/2026 | Borrador de los apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. |
+| 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |

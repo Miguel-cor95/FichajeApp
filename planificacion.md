@@ -44,8 +44,8 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Flujo de conversación del bot (vincular, fichar, consultar) | 10. Interfaces |
-| Bocetos de las pantallas del panel | 10. Interfaces |
+| ✅ Flujo de conversación del bot (vincular, fichar, consultar) — `plan.md` 7 (hecho el 24/11) | 10. Interfaces |
+| ✅ Bocetos de las pantallas del panel — `plan.md` 8 (hecho el 24/11) | 10. Interfaces |
 | Crear el bot en @BotFather y guardar el token en `.env` (nunca en el repo) | — |
 | Tutorial exprés de Spring Boot | — |
 | Redactar las fases de análisis y diseño | 8.1 Fases 1 y 2 |

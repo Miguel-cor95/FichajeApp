@@ -3,7 +3,7 @@
 - **Estado:** ✅ aprobada el 21/11/2026. Siguiente paso: `plan.md` (22/11/2026).
 - **Fecha:** 21/11/2026
 - **Fuentes:** `notas.md`, `planificacion.md`, borrador de la memoria y decisiones del 20/11/2026.
-- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1. 22/11/2026, tras diseñar el plan: excepción en RN-08, HU-02.4 y P-14.
+- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1. 22/11/2026, tras diseñar el plan: excepción en RN-08, HU-02.4 y P-14. 24/11/2026, al diseñar el bot: P-15 y P-16.
 
 > Este documento dice **qué** hace la aplicación y **por qué**. El **cómo** (clases,
 > tablas, librerías) irá en `plan.md`. Las decisiones que se tomaron al pulirla están
@@ -375,3 +375,5 @@ texto afectado.
 | P-12 | ¿Se recuerda al empleado que fiche la salida? | Solo el aviso cuando el tramo pasa a pendiente de salida (P2). Los recordatorios a hora fija quedan fuera. | HU-09, RF-20 | ✅ |
 | P-13 | ¿Se puede fichar escribiendo? | Sí, con `/entrada` y `/salida` y con las palabras «entrada» y «salida» escritas tal cual, sin distinguir mayúsculas. Nada de lenguaje natural. | HU-02 | ✅ |
 | P-14 | Al diseñar el plan (22/11/2026): ¿qué pasa si la aplicación se detiene entre guardar un fichaje y responder? | Se **acepta como excepción** de RN-08: el fichaje queda registrado sin confirmación. Si el empleado repite el gesto, el rechazo le dice que ya estaba hecho (HU-02.3, HU-02.4). Se descartó guardar la respuesta para reenviarla: más código en los días del bot para un caso rarísimo. Queda como trabajo futuro. | RN-08, HU-02, plan 2.5 | ✅ |
+| P-15 | Al diseñar el bot (24/11/2026): ¿cómo se consultan las horas con un toque? | El teclado lleva también los botones **Hoy** y **Semana**, y por eso se aceptan las palabras «hoy» y «semana» escritas tal cual, además de `/hoy` y `/semana`. Sigue sin haber lenguaje natural. | HU-03, P-13, plan D-15 | ✅ |
+| P-16 | Al diseñar el bot (24/11/2026): ¿un empleado de baja puede consultar sus horas? | **Sí**, si su cuenta sigue vinculada: no puede fichar (RN-14), pero puede usar `/hoy`, `/semana` y `/historial`. Tiene derecho a acceder a sus registros (art. 34.9 ET) y el bot es su única vía. | RN-14, HU-03, HU-08, plan 7.3 | ✅ |
