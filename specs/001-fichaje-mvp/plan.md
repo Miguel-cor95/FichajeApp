@@ -27,6 +27,7 @@
 | D-11 | **Datos de demostración en un perfil `demo`** (migraciones en `db/demo`), separados del esquema (`db/migration`). | El esquema no arrastra datos ficticios y la demo se carga con un solo parámetro. | RF-15 |
 | D-12 | **Pruebas de integración contra un MySQL real** con un esquema propio (`fichajeapp_test`), sin Testcontainers. | La constitución pide MySQL real y en el entorno en la nube no hay Docker. Menos dependencias. | Const. VI, VII |
 | D-13 | **Arquitectura por capas con el núcleo puro** (apartado 2), sin duplicar cada entidad en el dominio. | Ver el apartado 2.3. | Const. V, VII |
+| D-22 | **Las entidades JPA se relacionan por id** (`empresaId`, `empleadoId`), sin `@ManyToOne`. `FichajeEntidad`, `CorreccionEntidad` y las tablas de registro llevan `@Immutable`. Decidido el 24/11 al implementar T-05. | Con `open-in-view: false` no hay errores de carga perezosa; el filtro por empresa queda explícito en cada consulta (RN-11); Hibernate nunca genera un `UPDATE` sobre un fichaje. | Const. II, III, VII |
 
 ## 2. Arquitectura
 
@@ -693,3 +694,4 @@ primera 02:30 del 25/10») salen junto al campo.
 | 22/11/2026 | Revisión SDD: errores pasajeros, permanentes y al responder en 2.5 (cumple RF-06); excepción de RN-08 según la decisión P-14 de la especificación. |
 | 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |
 | 24/11/2026 | Al implementar T-03 y T-04: los permisos de D-07 se reparten entre `db/crear-usuarios.sql` y la migración `V2__permisos_aplicacion.sql`. |
+| 24/11/2026 | D-22: entidades relacionadas por id e inmutables donde corresponde (T-05). |

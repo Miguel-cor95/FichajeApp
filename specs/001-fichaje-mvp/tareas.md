@@ -29,9 +29,9 @@ del 26/11 no se mueve.
 | ✅ T-02 | `application.yml` de plan 6, perfiles `demo` y `test`, y `.env.ejemplo` sin valores reales. | D-03, D-10 | La aplicación arranca con el perfil `test` sin token de Telegram. Hecho el 24/11. | P1 |
 | ✅ T-03 | Script `db/crear-usuarios.sql`: base `fichajeapp` y `fichajeapp_test`, usuarios `fichajeapp_migra` y `fichajeapp` con los permisos de D-07. Se ejecuta una vez como root, a mano. En Linux, `db/preparar-mysql-pruebas.sh` lo hace todo. Los permisos de escritura de cada tabla los concede la migración de T-04 (MySQL no deja darlos sobre tablas que aún no existen). | D-07, const. XIII | `PermisosBaseDatosIT`: el usuario `fichajeapp` no puede hacer `UPDATE` ni `DELETE` en `fichaje`. Hecho el 24/11 (16 casos). | P1 |
 | ✅ T-04 | Migración `V1__esquema.sql`: todas las tablas de plan 3 (las nueve del diagrama y las dos técnicas) con índices, columnas generadas y claves ajenas, y `V2__permisos_aplicacion.sql` con los permisos de escritura tabla a tabla. | Plan 3, RN-13, D-07 | Flyway las aplica sobre `fichajeapp_test` y `PermisosBaseDatosIT` pasa. Hecho el 24/11. | P1 |
-| T-05 | Entidades JPA y repositorios Spring Data de `infraestructura.persistencia`. Consultas del panel con `...AndEmpresaId`. | D-04, RN-11 | `RepositoriosIT`: guardar y leer un fichaje; el instante vuelve igual (UTC, 6 decimales). | P1 |
+| ✅ T-05 | Entidades JPA y repositorios Spring Data de `infraestructura.persistencia`. Consultas del panel con `...AndEmpresaId`. | D-04, RN-11 | `RepositoriosIT`: guardar y leer un fichaje; el instante vuelve igual (UTC, 6 decimales) aunque las pruebas corren en hora de Madrid; aislamiento por empresa; RN-13 en la base de datos. Hecho el 24/11. | P1 |
 | T-06 | Datos de demostración `db/demo/V1000__datos_demo.sql`: dos empresas, un administrador y tres empleados cada una (contraseñas con BCrypt). | RF-15, D-11 | Arranca con el perfil `demo` y se puede iniciar sesión (se comprueba en T-30). | P1 |
-| T-07 | Configuración de `Clock` (D-05). | D-05 | Se usa en todas las pruebas de reglas. | P1 |
+| ✅ T-07 | Configuración de `Clock` (D-05). | D-05 | Se usa en todas las pruebas de reglas. Hecho el 24/11 (`RelojConfig`). | P1 |
 
 ## Bloque 2 · Núcleo: fichajes y jornadas (25/11 – 26/11)
 
@@ -41,7 +41,7 @@ del 26/11 no se mueve.
 | T-09 | `CalculadoraJornadas`: empareja entradas y salidas, tramo abierto, pendiente de salida a las 16 h, jornada por fecha local de la entrada, duración real. | RN-04, RN-05, RN-06 | `CalculadoraJornadasTest`: lun 22:00 → mar 06:00 = 8 h del lunes; 28/03 → 29/03 = 7 h; 24/10 → 25/10 = 9 h; 16 h exactas y 16 h + 1 s. | P1 |
 | T-10 | `ReglasFichaje` y `ResultadoFichaje`: aceptar o rechazar con motivo. | RN-01, RN-02, RN-04 | `ReglasFichajeTest`: doble entrada, salida sin entrada, entrada con tramo pendiente (se acepta con aviso), salida con solo tramo pendiente (se rechaza). | P1 |
 | T-11 | Estado vigente a partir de las correcciones (sin correcciones en esta tarea: solo el caso «vale el original»). | D-06 | `CalculadoraJornadasTest`. | P1 |
-| T-12 | `MensajesDuplicados` y `FicharServicio`: vinculación activa, bloqueo `FOR UPDATE`, reglas, `INSERT` de fichaje y `mensaje_procesado` en una transacción. | RN-03, RN-07, RN-14, plan 2.4 | `FicharServicioIT`: mismo `update_id` dos veces = un fichaje; empleado de baja = rechazo; se guarda la hora del mensaje, no la de proceso. | P1 |
+| T-12 | `MensajesDuplicados` y `FicharServicio`: vinculación activa, bloqueo `FOR UPDATE`, reglas, `INSERT` de fichaje y `mensaje_procesado` en una transacción. Ojo: `save()` de Spring Data hace *merge* si la clave ya existe y no falla; para `mensaje_procesado` hay que usar `persist` o comprobar antes. | RN-03, RN-07, RN-14, plan 2.4 | `FicharServicioIT`: mismo `update_id` dos veces = un fichaje; empleado de baja = rechazo; se guarda la hora del mensaje, no la de proceso. | P1 |
 | T-13 | `ConsultaHorasServicio`: hoy y semana (lunes a domingo) de un empleado, con el total provisional del tramo en curso. | RF-07, RF-08 | `ConsultaHorasServicioIT`. | P1 |
 | — | **Punto de control 26/11:** T-01 a T-13 hechas y sus pruebas pasan. Si no, las P2 pasan a líneas futuras. | — | `mvn verify` en verde. | — |
 
@@ -96,4 +96,5 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | Fecha | Cambio |
 |---|---|
 | 24/11/2026 | Primer borrador, a partir del plan aprobado. Aprobado el mismo día. |
+| 24/11/2026 | T-05 y T-07 hechas. Las entidades se relacionan por id (D-22 del plan). |
 | 24/11/2026 | T-01 a T-04 hechas. Los permisos de escritura se conceden en una migración aparte (V2) porque MySQL no los admite sobre tablas que aún no existen. |

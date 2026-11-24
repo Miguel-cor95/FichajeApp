@@ -88,10 +88,22 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+            <!-- Las pruebas se ejecutan en hora de Madrid: así se comprueba que lo que se
+                 guarda y se calcula no depende de la zona horaria del PC (const. IV). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-Duser.timezone=Europe/Madrid</argLine>
+                </configuration>
+            </plugin>
             <!-- Las pruebas de integración (*IT) se ejecutan con mvn verify. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <argLine>-Duser.timezone=Europe/Madrid</argLine>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
