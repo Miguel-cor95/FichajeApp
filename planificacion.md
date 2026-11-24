@@ -55,7 +55,7 @@ la parte de la memoria que se redacta.
 | Tarea | Memoria |
 |---|---|
 | ✅ Esqueleto Spring Boot 4.1.3 + Maven + conexión a MySQL — T-01 a T-03 | 10. Configuraciones |
-| Migración Flyway con el esquema, entidades JPA y repositorios | 10. Base de datos |
+| ✅ Migración Flyway con el esquema, entidades JPA y repositorios — T-04 a T-07 | 10. Base de datos |
 | Redactar herramientas y tecnologías (a partir de `notas.md`) | 9. Herramientas |
 
 ### Miércoles 25/11 — Fase 3: Núcleo
