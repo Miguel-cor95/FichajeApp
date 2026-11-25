@@ -549,7 +549,14 @@ public class FichajeEntidad {
     ...
 }`),
   p("Las horas las guardo como Instant de Java en columnas DATETIME(6) de MySQL, siempre en UTC y con microsegundos. Solo las paso a la zona horaria de la empresa para mostrarlas, y la duración de un tramo es siempre la resta entre dos instantes, por eso los cambios de hora no la alteran."),
-  pending("Explicar aquí, con capturas del código, el cálculo de jornadas, las reglas, el bot y el panel cuando los termine."),
+  h2("10.3. Cálculo de jornadas y reglas de fichaje"),
+  p("En CalculadoraJornadas ordeno las entradas y salidas de un empleado y las emparejo. Si encuentro dos entradas seguidas, dejo la primera sin salida y abro otro tramo con la segunda."),
+  p("Agrupo los tramos por la fecha local de la entrada, en la zona de la empresa. De lunes a las 22:00 a martes a las 06:00, las ocho horas cuentan en el lunes. Calculo la duración con Duration.between sobre los dos instantes. En el cambio de hora, ese turno dura siete horas en marzo y nueve en octubre."),
+  ...code(`LocalDate fecha = tramo.entrada().instante().atZone(zonaEmpresa).toLocalDate();
+porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
+  p("Un tramo sin salida suma horas al total provisional hasta las 16 horas exactas. Pasado ese límite, lo marco como pendiente de salida. Deja de sumar horas y queda pendiente de corrección."),
+  p("En ReglasFichaje compruebo los tramos a la hora del mensaje, aunque se procese más tarde. Rechazo una segunda entrada si hay un tramo en curso y una salida si no hay un tramo que cerrar. Si solo queda un tramo pendiente, acepto otra entrada y devuelvo un aviso para pedir la corrección."),
+  pending("Añadir las capturas del código de esta sección y explicar el bot y el panel cuando los termine."),
 
   // 11-12
   h1("11. Resultados"),

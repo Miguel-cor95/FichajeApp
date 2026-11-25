@@ -14,7 +14,7 @@ especificación, no contra lo que se recuerde de una conversación.
 | 2. Aclaraciones | Apartado 11 de la especificación | ✅ 13 decisiones cerradas el 21/11 |
 | 3. Plan técnico (cómo) | [`001-fichaje-mvp/plan.md`](001-fichaje-mvp/plan.md) | ✅ Aprobado: apartados 1–6 el 22/11, bot y panel (7–8) el 24/11 |
 | 4. Tareas | [`001-fichaje-mvp/tareas.md`](001-fichaje-mvp/tareas.md) (se vuelcan a GitHub Projects) | ✅ Aprobado el 24/11 |
-| 5. Implementación | Código | No se empieza hasta cerrar los pasos 1 a 4 |
+| 5. Implementación | Código | En curso. Base del proyecto (T-01 a T-07) y lógica de fichajes y jornadas (T-08 a T-10) implementadas. |
 
 ## Relación con la planificación
 

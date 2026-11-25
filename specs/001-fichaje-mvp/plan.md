@@ -133,7 +133,7 @@ sequenceDiagram
     F->>DB: ¿mensaje 123 ya procesado? (RN-03)
     F->>DB: vinculación activa + empleado (bloqueado con FOR UPDATE)
     F->>DB: fichajes vigentes recientes
-    F->>R: decidir(ENTRADA, 08:02, fichajes, ahora)
+    F->>R: decidir(ENTRADA, 08:02, fichajes)
     R-->>F: Aceptado (o Rechazado con motivo)
     F->>DB: INSERT fichaje + INSERT mensaje_procesado (misma transacción)
     F-->>B: resultado
@@ -311,12 +311,16 @@ Un fichaje nunca cambia (D-06). Su estado vigente sale de sus correcciones, en o
 - `ANADIR`: el fichaje se crea con `origen = CORRECCION` y la corrección lo acompaña
   para dejar el motivo y el autor.
 
-`CalculadoraJornadas` (dominio) recibe los fichajes vigentes de un empleado ordenados
-por instante y los empareja: cada `ENTRADA` con la `SALIDA` que la sigue. Una `ENTRADA`
-seguida de otra `ENTRADA`, o la última sin salida, es un tramo abierto; si han pasado
+`CalculadoraJornadas` (dominio) ordena los fichajes vigentes de un empleado por
+instante y, si coinciden, por identificador. Empareja cada `ENTRADA` con la `SALIDA`
+que la sigue. Una `ENTRADA` seguida de otra `ENTRADA`, o la última sin salida, es un
+tramo abierto; si han pasado
 más de 16 horas, está **pendiente de salida** (RN-04). Cada tramo va a la jornada de la
 fecha local de su entrada (RN-05) y su duración es `Duration.between` de dos instantes
 (RN-06).
+
+Al validar un fichaje, `ReglasFichaje` calcula los tramos a la hora del mensaje,
+también si se procesa más tarde (RN-07).
 
 Para que una corrección que mueve una hora no deje un tramo fuera del listado, las
 consultas por fechas cargan un día de margen por cada lado y filtran después.

@@ -62,8 +62,8 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Fichajes como eventos y cálculo de jornadas | 10. Lógica |
-| Reglas: doble entrada, jornada abierta («pendiente de salida») | 10. Lógica |
+| ✅ Fichajes como eventos y cálculo de jornadas (T-08 y T-09) | 10.3 Cálculo de jornadas y reglas de fichaje |
+| ✅ Reglas de doble entrada, salida sin entrada y tramo pendiente (T-10) | 10.3 Cálculo de jornadas y reglas de fichaje |
 
 ### Jueves 26/11 — Fase 4: Tests del núcleo · punto de control
 

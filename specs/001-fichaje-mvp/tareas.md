@@ -37,9 +37,9 @@ del 26/11 no se mueve.
 
 | ID | Tarea | Cumple | Prueba | Prio. |
 |---|---|---|---|---|
-| T-08 | `dominio.fichaje`: `TipoFichaje`, `OrigenFichaje`, `FichajeVigente`, `Tramo`, `EstadoTramo`, `Jornada`. | Plan 2.2 | Las usan T-09 y T-10. | P1 |
-| T-09 | `CalculadoraJornadas`: empareja entradas y salidas, tramo abierto, pendiente de salida a las 16 h, jornada por fecha local de la entrada, duración real. | RN-04, RN-05, RN-06 | `CalculadoraJornadasTest`: lun 22:00 → mar 06:00 = 8 h del lunes; 28/03 → 29/03 = 7 h; 24/10 → 25/10 = 9 h; 16 h exactas y 16 h + 1 s. | P1 |
-| T-10 | `ReglasFichaje` y `ResultadoFichaje`: aceptar o rechazar con motivo. | RN-01, RN-02, RN-04 | `ReglasFichajeTest`: doble entrada, salida sin entrada, entrada con tramo pendiente (se acepta con aviso), salida con solo tramo pendiente (se rechaza). | P1 |
+| ✅ T-08 | `dominio.fichaje`: `TipoFichaje`, `OrigenFichaje`, `FichajeVigente`, `Tramo`, `EstadoTramo`, `Jornada`. | Plan 2.2 | Las usan T-09 y T-10. | P1 |
+| ✅ T-09 | `CalculadoraJornadas`: empareja entradas y salidas, tramo abierto, pendiente de salida al superar las 16 h, jornada por fecha local de la entrada, duración real. | RN-04, RN-05, RN-06 | `CalculadoraJornadasTest`: lun 22:00 → mar 06:00 = 8 h del lunes; 28/03 → 29/03 = 7 h; 24/10 → 25/10 = 9 h; 16 h exactas y 16 h + 1 s. | P1 |
+| ✅ T-10 | `ReglasFichaje` y `ResultadoFichaje`: aceptar o rechazar con motivo. | RN-01, RN-02, RN-04 | `ReglasFichajeTest`: doble entrada, salida sin entrada, entrada con tramo pendiente (se acepta con aviso), salida con solo tramo pendiente (se rechaza). | P1 |
 | T-11 | Estado vigente a partir de las correcciones (sin correcciones en esta tarea: solo el caso «vale el original»). | D-06 | `CalculadoraJornadasTest`. | P1 |
 | T-12 | `MensajesDuplicados` y `FicharServicio`: vinculación activa, bloqueo `FOR UPDATE`, reglas, `INSERT` de fichaje y `mensaje_procesado` en una transacción. Ojo: `save()` de Spring Data hace *merge* si la clave ya existe y no falla; para `mensaje_procesado` hay que usar `persist` o comprobar antes. | RN-03, RN-07, RN-14, plan 2.4 | `FicharServicioIT`: mismo `update_id` dos veces = un fichaje; empleado de baja = rechazo; se guarda la hora del mensaje, no la de proceso. | P1 |
 | T-13 | `ConsultaHorasServicio`: hoy y semana (lunes a domingo) de un empleado, con el total provisional del tramo en curso. | RF-07, RF-08 | `ConsultaHorasServicioIT`. | P1 |
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 25/11/2026 | T-08 a T-10 implementadas. `mvn verify` pasa con 16 pruebas unitarias y 21 de integración sobre MySQL. |
 | 24/11/2026 | Primer borrador, a partir del plan aprobado. Aprobado el mismo día. |
 | 24/11/2026 | T-06 hecha: bloque 1 terminado. |
 | 24/11/2026 | T-05 y T-07 hechas. Las entidades se relacionan por id (D-22 del plan). |
