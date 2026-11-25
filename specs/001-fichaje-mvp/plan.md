@@ -699,3 +699,4 @@ primera 02:30 del 25/10») salen junto al campo.
 | 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |
 | 24/11/2026 | Al implementar T-03 y T-04: los permisos de D-07 se reparten entre `db/crear-usuarios.sql` y la migración `V2__permisos_aplicacion.sql`. |
 | 24/11/2026 | D-22: entidades relacionadas por id e inmutables donde corresponde (T-05). |
+| 25/11/2026 | Al implementar T-09 y T-10: `ReglasFichaje.decidir` ya no recibe la hora actual, porque evalúa los tramos a la hora del mensaje (RN-07); los fichajes del mismo instante se ordenan por identificador. Se actualizan el diagrama de 2.4 y el apartado de cálculo de jornadas. |
