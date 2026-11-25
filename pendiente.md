@@ -16,6 +16,8 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
   - Pruebas y resultados deben ir juntos en **11. Pruebas y Resultados** (en el borrador están separados en 7 y 11).
   - El borrador tiene dos apartados que la plantilla no trae: **4. Análisis de requisitos** (resumen de la especificación SDD) y **6. Seguridad y protección de datos**. Al reordenar hay que decidir dónde van: por ejemplo, los requisitos en **8.1, Fase 1 (análisis)** y la seguridad dentro de **10. Desarrollo**.
 
+- [ ] **PDF de la memoria en el PC:** el PDF del 25/11 se generó con LibreOffice 26.8 *alpha* (versión de desarrollo) y salió mal: el código con una fuente que no era monoespaciada y el número de página resaltado en amarillo. El Word estaba bien. Se regeneró en la nube con LibreOffice 24.2 el mismo día. Hasta instalar una versión estable en el PC, generar el PDF en una sesión en la nube (`python3 docs/memoria/generar_pdf.py`) o comprobarlo antes de subirlo.
+
 ## A confirmar con el tutor
 
 - [ ] Formato de entrega del código: ZIP, enlace al repositorio de GitHub o anexo dentro del PDF.
