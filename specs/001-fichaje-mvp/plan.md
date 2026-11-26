@@ -65,7 +65,7 @@ es.fichajeapp
 │   │                  Jornada, CalculadoraJornadas, ReglasFichaje, ResultadoFichaje
 │   ├── correccion     TipoCorreccion, ValidadorCorreccion, HoraLocalAdmin
 │   └── vinculacion    GeneradorCodigo, ReglasCodigo
-├── aplicacion
+├── aplicacion            (también EstadoCuenta y ResultadoVinculacion)
 │   ├── FicharServicio            RF-04, RF-05, RF-06 · RN-01..04, RN-07, RN-14
 │   ├── ResultadoFichar           lo que necesita el canal para responder (plan 7.5)
 │   ├── FichajesVigentes          estado vigente de los fichajes (3.3, D-06)
@@ -81,9 +81,10 @@ es.fichajeapp
 └── infraestructura
     ├── persistencia   entidades JPA (EmpresaEntidad…) y repositorios Spring Data
     ├── telegram       TelegramConfig, ClienteTelegram (llamadas HTTP), BucleSondeo
-    │                  (long polling y confirmación), BotTelegram (atiende cada mensaje),
-    │                  InterpreteMensajes, TecladoFichaje, CanalTelegram (implementa
-    │                  CanalMensajeria) y api/ (Update, Message, Chat, User…)
+    │                  (long polling y confirmación), BotTelegram (atiende cada mensaje
+    │                  y devuelve un MensajeSaliente), InterpreteMensajes (→ Orden),
+    │                  TecladoFichaje, Formato (horas y fechas de D-17), CanalTelegram
+    │                  (implementa CanalMensajeria) y api/ (Update, Message, Chat, User…)
     ├── web            controladores del panel, formularios y CsvRespuesta
     └── seguridad      SeguridadConfig, AdministradorDetalles, BloqueoInicioSesion
 ```
@@ -709,6 +710,7 @@ primera 02:30 del 25/10») salen junto al campo.
 | 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |
 | 24/11/2026 | Al implementar T-03 y T-04: los permisos de D-07 se reparten entre `db/crear-usuarios.sql` y la migración `V2__permisos_aplicacion.sql`. |
 | 24/11/2026 | D-22: entidades relacionadas por id e inmutables donde corresponde (T-05). |
+| 26/11/2026 | Al implementar T-14 a T-21: `BotTelegram.procesar` guarda en una transacción y devuelve la respuesta (`MensajeSaliente`); `BucleSondeo` la envía, de modo que un fallo al enviar no deshace lo guardado (2.5). |
 | 26/11/2026 | D-24 y aviso de tramos pendientes en el listado de fichajes (HU-05.4, P-17 de la especificación), aprobado por el alumno. |
 | 26/11/2026 | Al implementar T-11 a T-13: D-23 (ventana de medio año para las reglas, primero 31 días); `FichajesVigentes` y `ResultadoFichar` en `aplicacion`. `MensajesDuplicados` anota con `persist`, no con `save`. |
 | 25/11/2026 | Al implementar T-09 y T-10: `ReglasFichaje.decidir` ya no recibe la hora actual, porque evalúa los tramos a la hora del mensaje (RN-07); los fichajes del mismo instante se ordenan por identificador. Se actualizan el diagrama de 2.4 y el apartado de cálculo de jornadas. |

@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "update_id": 873214560,
+      "message": {
+        "message_id": 41,
+        "from": {
+          "id": 1234567890,
+          "is_bot": false,
+          "first_name": "Ana",
+          "last_name": "López",
+          "username": "ana_lopez",
+          "language_code": "es"
+        },
+        "chat": {
+          "id": 1234567890,
+          "first_name": "Ana",
+          "last_name": "López",
+          "username": "ana_lopez",
+          "type": "private"
+        },
+        "date": 1795503720,
+        "text": "Entrada"
+      }
+    },
+    {
+      "update_id": 873214561,
+      "message": {
+        "message_id": 42,
+        "from": {
+          "id": 1234567890,
+          "is_bot": false,
+          "first_name": "Ana",
+          "language_code": "es"
+        },
+        "chat": {
+          "id": 1234567890,
+          "first_name": "Ana",
+          "type": "private"
+        },
+        "date": 1795503725,
+        "text": "/start K7M2QX9P",
+        "entities": [
+          { "offset": 0, "length": 6, "type": "bot_command" }
+        ]
+      }
+    },
+    {
+      "update_id": 873214562,
+      "message": {
+        "message_id": 43,
+        "from": { "id": 1234567890, "is_bot": false, "first_name": "Ana" },
+        "chat": { "id": 1234567890, "first_name": "Ana", "type": "private" },
+        "date": 1795503730,
+        "sticker": { "file_id": "CAACAgIAAxkBAAI", "emoji": "👍" }
+      }
+    }
+  ]
+}

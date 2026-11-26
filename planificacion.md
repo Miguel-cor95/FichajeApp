@@ -76,15 +76,16 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Vincular cuenta con código (caduca, un solo uso, solo chat privado) | 10. Módulos |
-| Fichar entrada y salida con botones | 10. Módulos |
+| ✅ Vincular cuenta con código (caduca, un solo uso, solo chat privado) — T-17 a T-20, adelantado al 26/11 | 10. Módulos |
+| ✅ Fichar entrada y salida con botones — T-14, T-15 y T-20, adelantado al 26/11 | 10. Módulos |
 
 ### Sábado 28/11 — Fase 3: Bot de Telegram (2/2)
 
 | Tarea | Memoria |
 |---|---|
-| Consultar horas de hoy y de la semana | 10. Módulos |
-| Protección frente a actualizaciones duplicadas (`update_id`) | 10. Lógica |
+| ✅ Consultar horas de hoy y de la semana — T-21, adelantado al 26/11 | 10. Módulos |
+| Protección frente a actualizaciones duplicadas (`update_id`): `MensajesDuplicados` hecho el 26/11; falta el bucle de sondeo (T-16) | 10. Lógica |
+| Prueba con el móvil (T-22): necesita el token del bot en el `.env` | 11. Pruebas |
 
 ### Domingo 29/11 — Fase 3: Panel (1/3)
 
