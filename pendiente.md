@@ -38,18 +38,35 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## Prueba del bot con el móvil (T-22, en el PC)
 
-- [ ] Crear el bot en @BotFather y poner en el `.env` del PC `TELEGRAM_BOT_TOKEN` y `TELEGRAM_BOT_USUARIO` (sin la @). Desde la nube no se puede probar: la red del entorno no deja llegar a `api.telegram.org`.
+Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se puede usar desde la nube). La red del entorno en la nube no deja llegar a `api.telegram.org`.
+
+- [x] Bot creado en @BotFather el 26/11 (el auténtico: @BotFather con la insignia de verificado; ojo, existe uno falso, @FathepBot, que copia su foto y su descripción).
+- [ ] `.env` del PC en la raíz del proyecto (al lado de `pom.xml`; nunca en `.env.ejemplo`): contraseñas de MySQL, `TELEGRAM_BOT_TOKEN` y `TELEGRAM_BOT_USUARIO` (sin la @). Comprobar con `git status` que `.env` no aparece.
+- [ ] MySQL del PC preparado para el proyecto (usuarios y bases de `db/crear-usuarios.sql`). Comprobar Java 21.
 - [ ] Arrancar con el perfil `demo` (carga los datos de demostración y enciende el bot): `mvn spring-boot:run -Dspring-boot.run.profiles=demo`. En el log debe salir «Bot de Telegram en marcha».
-- [ ] Hasta que esté el panel (T-27) no se pueden generar códigos. Para probar, crear uno para Ana (Talleres Norte) desde MySQL como root; el código es `K7M2QX9P` y caduca en 24 horas:
+- [ ] Hasta que esté el panel (T-27) no se pueden generar códigos. Crear uno para Ana (`K7M2QX9P`) y otro para Luis (`ABCD2345`), de Talleres Norte, desde MySQL como root. Caducan en 24 horas:
   ```sql
   USE fichajeapp;
   INSERT INTO codigo_vinculacion (empleado_id, hash_codigo, generado_por, generado_en, caduca_en)
-  SELECT e.id, SHA2('K7M2QX9P', 256), 1, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6) + INTERVAL 24 HOUR
-  FROM empleado e WHERE e.empresa_id = 1 AND e.nombre = 'Ana';
+  SELECT e.id, SHA2(IF(e.nombre = 'Ana', 'K7M2QX9P', 'ABCD2345'), 256), 1,
+         UTC_TIMESTAMP(6), UTC_TIMESTAMP(6) + INTERVAL 24 HOUR
+  FROM empleado e WHERE e.empresa_id = 1 AND e.nombre IN ('Ana', 'Luis');
   ```
-- [ ] En el móvil: enviar `K7M2QX9P` al bot → saludo y botones. Después: Entrada, Hoy, Salida, Semana. Probar también un código falso, escribir «hola» y añadir el bot a un grupo.
-- [ ] HU-02.6: parar la aplicación, pulsar Entrada dos veces con unos minutos de diferencia, arrancar → se registra la primera con su hora y la segunda se rechaza como doble entrada.
-- [ ] Hacer capturas para la memoria (apartados 10.4 y 11).
+- [ ] Con las dos cuentas de Telegram del alumno (una como Ana y otra como Luis), seguir esta lista y hacer una captura por fila (irá en el apartado 11 de la memoria):
+
+  | # | Prueba | Resultado esperado |
+  |---|---|---|
+  | 1 | Escribir «hola» sin estar vinculado | Explica cómo vincularse |
+  | 2 | Enviar un código falso | «Ese código no es válido» |
+  | 3 | Cuenta 1 envía `K7M2QX9P` | Saludo a Ana, aviso de privacidad y botones |
+  | 4 | Cuenta 2 envía `K7M2QX9P` (ya usado) y después `ABCD2345` | El primero no vale; con el segundo queda vinculada como Luis |
+  | 5 | Entrada → Hoy → Salida → Semana | Horas correctas; cada cuenta ve solo las suyas |
+  | 6 | Pulsar Entrada dos veces | Rechaza la segunda |
+  | 7 | Parar la aplicación, pulsar Entrada, esperar 5 min, pulsar otra vez y arrancar | Registra la primera con su hora real y rechaza la segunda (HU-02.6) |
+  | 8 | Añadir el bot a un grupo y escribirle | «Solo funciono en chat privado» |
+  | 9 | Poner un token incorrecto en el `.env` y arrancar | El log avisa (401) y el token no aparece |
+
+- [ ] Grabar un vídeo corto de la prueba para la defensa, por si falla la red ese día.
 
 ## Entorno en la nube (no se guarda nada sin aprobación)
 
