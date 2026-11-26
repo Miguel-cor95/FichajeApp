@@ -39,9 +39,9 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 ## GitHub Projects
 
-- [x] Proyecto «FichajeApp» creado (se borraron o cerraron los «untitled project» sobrantes).
+- [x] Proyecto «FichajeApp» creado (se borraron o cerraron los «untitled project» sobrantes). Ojo: el 26/11, `gh project list` todavía muestra abiertos seis «@Miguel-cor95's untitled project» (números 1 a 6). Cerrarlos o borrarlos lo decide el alumno.
 - [x] Campo **Fase** creado (reutilizando el campo *Team* de la plantilla) con las seis fases y colores. El roadmap ya agrupa por Fase.
-- [ ] Meter las tareas de `planificacion.md` con *Start date* y *Target date* (se van metiendo día a día; hechas: Análisis y las dos tareas de Diseño del 22/11, #9 y #10, como subtareas de la Fase 2 #4; el 25/11 se añaden, ya cerradas, el diseño del bot y del panel, #11 y #12, en la Fase 2 #4, y T-01 a T-10, #13 a #16, en la Fase 3 #5). Desde la sesión no se pueden poner el campo Fase ni las fechas: lo hace el alumno en el tablero.
+- [ ] Meter las tareas de `planificacion.md` con *Start date* y *Target date* (se van metiendo día a día; hechas: Análisis y las dos tareas de Diseño del 22/11, #9 y #10, como subtareas de la Fase 2 #4; el 25/11 se añaden, ya cerradas, el diseño del bot y del panel, #11 y #12, en la Fase 2 #4, y T-01 a T-10, #13 a #16, en la Fase 3 #5; el 26/11, T-11 a T-21, #17 a #20, en la Fase 3 #5, y las pruebas del núcleo y T-22, #21 y #22, en la Fase 4 #6). **Desde el 26/11, `gh` en el PC tiene el permiso `project`**, así que la sesión local ya puede poner Fase, fechas y estado (`gh project item-edit`, proyecto 7): hechas el 26/11 para #10 y #17 a #22. Ese día también se cerró la Fase 2 #4 (diseño terminado el 24/11) y se pusieron «In progress» las fases 3, 4 y 5. Las incidencias nuevas entran solas en el tablero y pasan a «Done» al cerrarlas. Seguir así con cada tarea que se termine.
 - [ ] Revisar y ajustar las fechas a tu disponibilidad real.
 - [x] Hacer la captura del roadmap para el apartado 8.2 (vista de tabla y cronograma, ya en la memoria).
 - [ ] Limpiar lo que sobra: vistas *Quarterly roadmap* y *View 4*, campos *Iteration* y *Quarter*.
