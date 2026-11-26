@@ -70,7 +70,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | T-25 | Plantilla común (cabecera, menú, mensajes) y `static/css`. Páginas de error sin detalles técnicos. | D-18, D-21 | Revisión visual. | P1 |
 | T-26 | Empleados: lista, alta, edición, ficha, baja con confirmación. | RF-10, RN-14, HU-04 | `EmpleadosControladorIT`. | P1 |
 | T-27 | Generar código (página de un solo uso con el enlace directo) y desvincular con confirmación; la ficha muestra la cuenta vinculada. | RF-11, RF-21, D-20 | `VinculacionServicioIT` y `EmpleadosControladorIT`. | P1 |
-| T-28 | Listado de fichajes: filtros, semana actual por defecto, totales, pendientes destacados. | RF-12, RF-13, HU-05 | `FichajesControladorIT`. | P1 |
+| T-28 | Listado de fichajes: filtros, semana actual por defecto, totales, pendientes destacados y aviso de los pendientes fuera de las fechas (HU-05.4, D-24). | RF-12, RF-13, HU-05 | `FichajesControladorIT`: un tramo pendiente de hace meses sale en el aviso; al filtrar su día sale en el listado y no en el aviso; sin pendientes no hay aviso; los de otra empresa no salen (RN-11). | P1 |
 | T-29 | Exportación CSV: UTF-8 con BOM, `;`, columnas de P-10, apóstrofo ante `= + - @`. | RF-14, RN-17, RNF-11 | `ExportacionServicioTest` y abrirlo en Excel y LibreOffice (CE-05). | P1 |
 | T-30 | `AislamientoIT`: con las dos empresas, cada ruta del panel con identificadores de la otra da 404. | RN-11, RNF-01 | La propia prueba. | P1 |
 | T-31 | `HoraLocalAdmin` y `ValidadorCorreccion`. | RN-06, RN-10 | `HoraLocalAdminTest` (29/03 02:30 no existe; 25/10 02:30 se toma la primera) y `ValidadorCorreccionTest`. | P2 |
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 26/11/2026 | T-28 amplía su alcance con el aviso de tramos pendientes (HU-05.4, P-17). |
 | 26/11/2026 | T-11 a T-13 implementadas: punto de control alcanzado. `mvn verify` pasa con 16 pruebas unitarias y 42 de integración sobre MySQL (ventana de D-23 cambiada a medio año). |
 | 25/11/2026 | T-08 a T-10 implementadas. `mvn verify` pasa con 16 pruebas unitarias y 21 de integración sobre MySQL. |
 | 24/11/2026 | Primer borrador, a partir del plan aprobado. Aprobado el mismo día. |

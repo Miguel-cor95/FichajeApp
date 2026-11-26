@@ -3,7 +3,7 @@
 - **Estado:** ✅ aprobada el 21/11/2026. Siguiente paso: `plan.md` (22/11/2026).
 - **Fecha:** 21/11/2026
 - **Fuentes:** `notas.md`, `planificacion.md`, borrador de la memoria y decisiones del 20/11/2026.
-- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1. 22/11/2026, tras diseñar el plan: excepción en RN-08, HU-02.4 y P-14. 24/11/2026, al diseñar el bot: P-15 y P-16.
+- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1. 22/11/2026, tras diseñar el plan: excepción en RN-08, HU-02.4 y P-14. 24/11/2026, al diseñar el bot: P-15 y P-16. 26/11/2026, al implementar el fichaje: HU-05.4, RF-13 y P-17.
 
 > Este documento dice **qué** hace la aplicación y **por qué**. El **cómo** (clases,
 > tablas, librerías) irá en `plan.md`. Las decisiones que se tomaron al pulirla están
@@ -172,6 +172,10 @@ empleado y las fechas elegidas, con sus totales.
    agrupada por jornada, con horas locales y el total por empleado.
 2. **Cuando** filtro por empleado y por rango de fechas, **entonces** solo veo esos tramos.
 3. **Dado** un tramo pendiente de salida, **entonces** aparece destacado.
+4. **Dado** que hay tramos pendientes de salida fuera de las fechas que estoy viendo,
+   **entonces** arriba del listado aparece un aviso con cuántos son y, de cada uno, el
+   empleado y el día y la hora de la entrada, con un enlace que filtra ese día. Sale
+   siempre, sea cual sea su antigüedad, hasta que se corrijan (P-17).
 
 ### HU-06 · Exportar los registros — Administrador · P1
 
@@ -251,7 +255,7 @@ registro siga siendo fiable.
 | RF-10 | Alta, edición y baja de empleados (sin borrado). | HU-04 | P1 |
 | RF-11 | Generar el código de vinculación (anulando el anterior) y desvincular. | HU-04 | P1 |
 | RF-12 | Listar los tramos por empleado y por rango de fechas, con totales. | HU-05 | P1 |
-| RF-13 | Destacar los tramos pendientes de salida en el panel. | HU-05, HU-09 | P1 |
+| RF-13 | Destacar los tramos pendientes de salida en el panel, también los que quedan fuera de las fechas del listado. | HU-05, HU-09 | P1 |
 | RF-14 | Exportar a CSV por rango de fechas y, opcionalmente, por empleado. | HU-06 | P1 |
 | RF-15 | Cargar unos datos iniciales de demostración: dos empresas ficticias, con un administrador y varios empleados cada una. No hay alta de empresas desde la aplicación. | — | P1 |
 | RF-16 | Corregir fichajes: añadir uno omitido, cambiar su hora o anularlo, siempre con motivo. | HU-07 | P2 |
@@ -377,3 +381,4 @@ texto afectado.
 | P-14 | Al diseñar el plan (22/11/2026): ¿qué pasa si la aplicación se detiene entre guardar un fichaje y responder? | Se **acepta como excepción** de RN-08: el fichaje queda registrado sin confirmación. Si el empleado repite el gesto, el rechazo le dice que ya estaba hecho (HU-02.3, HU-02.4). Se descartó guardar la respuesta para reenviarla: más código en los días del bot para un caso rarísimo. Queda como trabajo futuro. | RN-08, HU-02, plan 2.5 | ✅ |
 | P-15 | Al diseñar el bot (24/11/2026): ¿cómo se consultan las horas con un toque? | El teclado lleva también los botones **Hoy** y **Semana**, y por eso se aceptan las palabras «hoy» y «semana» escritas tal cual, además de `/hoy` y `/semana`. Sigue sin haber lenguaje natural. | HU-03, P-13, plan D-15 | ✅ |
 | P-16 | Al diseñar el bot (24/11/2026): ¿un empleado de baja puede consultar sus horas? | **Sí**, si su cuenta sigue vinculada: no puede fichar (RN-14), pero puede usar `/hoy`, `/semana` y `/historial`. Tiene derecho a acceder a sus registros (art. 34.9 ET) y el bot es su única vía. | RN-14, HU-03, HU-08, plan 7.3 | ✅ |
+| P-17 | Al implementar el fichaje (26/11/2026): el listado abre en la semana actual, así que un tramo olvidado hace meses solo se ve si se buscan esas fechas. ¿Cómo se entera el administrador? | Un **aviso fijo** arriba del listado con todos los tramos pendientes de salida de su empresa que no salen en pantalla, sin límite de antigüedad. Un tramo sin salida es un día con el registro de jornada incompleto (art. 34.9 ET) y el administrador es quien puede corregirlo. El bot, en cambio, solo lo recuerda al empleado durante medio año (plan D-23). Decidido por el alumno. | HU-05, RF-13, plan D-24 | ✅ |

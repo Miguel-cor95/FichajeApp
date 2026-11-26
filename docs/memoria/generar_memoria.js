@@ -237,7 +237,7 @@ const contenido = [
     ["RF-10", "Alta, edición y baja de empleados, sin borrado.", "HU-04", "P1"],
     ["RF-11", "Generar el código de vinculación (anulando el anterior) y desvincular una cuenta.", "HU-04", "P1"],
     ["RF-12", "Listar los tramos por empleado y por rango de fechas, con totales.", "HU-05", "P1"],
-    ["RF-13", "Destacar en el panel los tramos pendientes de salida.", "HU-05, HU-09", "P1"],
+    ["RF-13", "Destacar en el panel los tramos pendientes de salida, también los que quedan fuera de las fechas del listado.", "HU-05, HU-09", "P1"],
     ["RF-14", "Exportar a CSV por rango de fechas y, opcionalmente, por empleado.", "HU-06", "P1"],
     ["RF-15", "Cargar datos iniciales de demostración: dos empresas ficticias, cada una con un administrador y varios empleados. Las empresas no se dan de alta desde la aplicación.", "—", "P1"],
     ["RF-16", "Corregir fichajes: añadir uno omitido, cambiar su hora o anularlo, siempre con motivo.", "HU-07", "P2"],
@@ -359,7 +359,7 @@ const contenido = [
   p("El panel lo genero en el servidor con Thymeleaf y no lleva JavaScript. Todo lo que cambia datos va en un formulario protegido contra CSRF, y lo que no se puede deshacer, como dar de baja a un empleado o desvincular su cuenta, pide confirmación en una página aparte."),
   table(["Pantalla", "Qué permite"], [
     ["Inicio de sesión", "Entrar con usuario y contraseña. Un único mensaje de error, que no dice si falla el usuario o la contraseña."],
-    ["Fichajes", "Ver los tramos de la plantilla por empleado y por fechas, con sus totales. Los tramos pendientes de salida aparecen destacados. Es la pantalla de inicio."],
+    ["Fichajes", "Ver los tramos de la plantilla por empleado y por fechas, con sus totales. Los tramos pendientes de salida aparecen destacados, y los que quedan fuera de las fechas elegidas salen en un aviso arriba, sean de cuando sean, hasta que se corrigen. Es la pantalla de inicio."],
     ["Empleados y ficha del empleado", "Dar de alta, editar y dar de baja; ver la cuenta de Telegram vinculada y cuándo se vinculó; desvincularla."],
     ["Código de vinculación", "Generar el código de 8 caracteres y el enlace directo al bot. Se muestra una sola vez, porque solo se guarda su hash."],
     ["Exportar", "Descargar en CSV los registros de un periodo, de toda la plantilla o de un empleado."],
