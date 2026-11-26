@@ -16,6 +16,20 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
   - Pruebas y resultados deben ir juntos en **11. Pruebas y Resultados** (en el borrador están separados en 7 y 11).
   - El borrador tiene dos apartados que la plantilla no trae: **4. Análisis de requisitos** (resumen de la especificación SDD) y **6. Seguridad y protección de datos**. Al reordenar hay que decidir dónde van: por ejemplo, los requisitos en **8.1, Fase 1 (análisis)** y la seguridad dentro de **10. Desarrollo**.
 
+- [ ] **Sintetizar la memoria (aviso del 26/11):** tiene que tener **entre 20 y 40 páginas**. Al alumno le dijeron que ya lleva 33; el PDF del 26/11 tiene 35 contando portada e índice. Hay que dejar sitio para lo que falta: pruebas con las capturas del bot (`capturas/t22-bot/`, unas 2-3 páginas), desarrollo y capturas del panel (2-3), resultados (1-2) y conclusiones (1). **Objetivo: bajar a unas 27-28 páginas antes de añadir eso.** Hacerlo a la vez que la reordenación del punto anterior. Análisis hecho el 26/11 (páginas del PDF) y recortes propuestos, pendientes de que el alumno los apruebe:
+
+  | Apartado actual | Páginas | Propuesta | Se gana |
+  |---|---|---|---|
+  | Saltos de página | — | Cada capítulo empieza en página nueva (`h1` con `pageBreakBefore`) y quedan páginas casi vacías: p. 12 (102 palabras), 24 (51), 27 (88) y 31 (26). Quitar el salto en los capítulos cortos o en todos, si la plantilla no lo exige. | 1,5-2 |
+  | 4. Análisis de requisitos | 7-12 (≈5,5) | Dejar actores, términos e historias de usuario. Cambiar las tablas de requisitos funcionales (22 filas) y no funcionales (11) por un párrafo cada una con lo esencial y remitir a `specs/`. Dejar en la tabla de reglas de negocio solo las que luego salen en pruebas y desarrollo (doble entrada, duplicado, olvidada, medianoche, cambio de hora, hora del fichaje, inmutabilidad y aislamiento) y resumir el resto en una frase. | ≈3 |
+  | 5.3. Diseño de la interfaz | 15-18 (≈3,5) | Quitar la tabla de respuestas del bot y el boceto de la conversación: las capturas reales de T-22 lo enseñan mejor (en 11). Dejar la tabla de comandos y la de pantallas del panel; el boceto del panel se cambia por la captura real cuando esté. | ≈1-1,5 |
+  | 9. Herramientas | 25-27 (≈2,3) | Juntar las seis tablas en una sola. Quitar el párrafo largo de por qué no TelegramBots, que ya se cuenta en 8.1 (fase 2): dejar una frase y remitir. | ≈1 |
+  | 8.1. Metodología | 22 (≈1) | Acortar el relato fase a fase y quitar «Seguimiento a 24/11», que ya no aporta. SDD se explica aquí y no también al principio del 4. | ≈0,5 |
+  | 7. Pruebas | 20-21 (≈2) | Pasa a 11. Pruebas y Resultados. Agrupar la tabla de 13 filas por niveles (dominio, servicios con MySQL, bot) para que no crezca fila a fila con las del panel. | ≈0,5 |
+  | Repeticiones | — | 6. Seguridad repite RNF-04, RNF-05 y RN-12; 10.4 repite el long polling de 9.4. Dejar cada cosa en un sitio. | ≈0,5 |
+
+  Total estimado: 8-9 páginas, suficiente para quedar en 27-28 sin tocar lo que más pesa en la nota (justificación, diseño, desarrollo).
+
 - [ ] **PDF de la memoria en el PC:** el PDF del 25/11 se generó con LibreOffice 26.8 *alpha* (versión de desarrollo) y salió mal: el código con una fuente que no era monoespaciada y el número de página resaltado en amarillo. El Word estaba bien. Se regeneró en la nube con LibreOffice 24.2 el mismo día. Hasta instalar una versión estable en el PC, generar el PDF en una sesión en la nube (`python3 docs/memoria/generar_pdf.py`) o comprobarlo antes de subirlo.
 
 ## A confirmar con el tutor
