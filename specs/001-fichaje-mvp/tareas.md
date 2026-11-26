@@ -55,8 +55,8 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | T-15 | `ClienteTelegram`: `getUpdates`, `sendMessage`, `setMyCommands` con `RestClient`; el token sustituido por `***` en toda excepción. | D-01, const. XIII | `ClienteTelegramTest` con `MockRestServiceServer`: el token no aparece en ningún mensaje de error; 429 respeta `retry_after`. | P1 |
 | T-16 | `BucleSondeo` (`SmartLifecycle`): uno a uno y en orden, `offset` solo tras guardar, errores pasajeros, permanentes y al responder (plan 2.5); 401 y 409. | RN-03, RN-08, D-03 | `BucleSondeoTest`: no avanza si falla el guardado; error permanente → responde y avanza; fallo al enviar → 3 reintentos. | P1 |
 | T-17 | `InterpreteMensajes`: comandos, palabras, `@UsuarioBot`, códigos (normalizados). | P-13, P-15, plan 7.2–7.3 | `InterpreteMensajesTest`. | P1 |
-| T-18 | `dominio.vinculacion`: `GeneradorCodigo` (8 caracteres sin 0, O, 1, I) y `ReglasCodigo` (caducidad, uso, 5 intentos en 15 min). | RN-12, P-08 | `ReglasCodigoTest`. | P1 |
-| T-19 | `VinculacionServicio.vincular`: hash SHA-256, una cuenta una vinculación, intentos fallidos. | RF-01, RN-12, RN-13, D-09 | `VinculacionServicioIT`: código válido, caducado, usado, cuenta ya vinculada, 6.º intento bloqueado. | P1 |
+| ✅ T-18 | `dominio.vinculacion`: `GeneradorCodigo` (8 caracteres sin 0, O, 1, I) y `ReglasCodigo` (caducidad, uso, 5 intentos en 15 min). | RN-12, P-08 | `ReglasCodigoTest` y `GeneradorCodigoTest` (el hash SHA-256 de D-09 también está en `GeneradorCodigo`). Hecho el 26/11, adelantado. | P1 |
+| ✅ T-19 | `VinculacionServicio.vincular`: hash SHA-256, una cuenta una vinculación, intentos fallidos. | RF-01, RN-12, RN-13, D-09 | `VinculacionServicioIT`: código válido, caducado, usado, cuenta ya vinculada, 6.º intento bloqueado. Hecho el 26/11, adelantado (10 casos; también empleado de baja, revincular tras desvincular y mensaje repetido). | P1 |
 | T-20 | `BotTelegram` + `TecladoFichaje`: árbol de decisión de plan 7.3, textos de 7.4 a 7.8, solo chat privado, texto plano, `setMyCommands` al arrancar. | RF-02, RF-03, RF-06, D-14, D-15, D-16 | `BotTelegramTest` (con el cliente simulado): una prueba por fila de las tablas de 7.4 y 7.5. | P1 |
 | T-21 | Respuestas de `/hoy` y `/semana` con el formato de 7.6. | RF-07, RF-08, D-17 | `BotTelegramTest`. | P1 |
 | T-22 | Prueba manual con el móvil: vincular, entrada, `/hoy`, salida; parar la aplicación, fichar, arrancar (HU-02.6). | CE-01, CE-02 | Checklist en la memoria (apartado 11). | P1 |
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 26/11/2026 | T-18 y T-19 adelantadas (eran del 27/11). El 5.º fallo ya responde «Demasiados intentos» y bloquea; el 6.º no se comprueba. |
 | 26/11/2026 | T-28 amplía su alcance con el aviso de tramos pendientes (HU-05.4, P-17). |
 | 26/11/2026 | T-11 a T-13 implementadas: punto de control alcanzado. `mvn verify` pasa con 16 pruebas unitarias y 42 de integración sobre MySQL (ventana de D-23 cambiada a medio año). |
 | 25/11/2026 | T-08 a T-10 implementadas. `mvn verify` pasa con 16 pruebas unitarias y 21 de integración sobre MySQL. |
