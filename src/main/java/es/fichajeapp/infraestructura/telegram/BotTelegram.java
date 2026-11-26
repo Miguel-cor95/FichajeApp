@@ -50,6 +50,8 @@ public class BotTelegram {
     static final String PRIVACIDAD = "Para registrar tu jornada, FichajeApp guarda tu nombre, el identificador "
             + "de esta cuenta de Telegram y su nombre visible, y la hora de cada fichaje. No guarda tu "
             + "teléfono ni tu ubicación. Tu empresa es la responsable de estos datos.";
+    static final String ERROR_PERMANENTE = "No se ha podido registrar. Vuelve a intentarlo y, si se repite, "
+            + "avisa a tu responsable.";
     static final String DE_BAJA = "Estás de baja y no puedes fichar. Si es un error, habla con tu responsable.";
     static final String AYUDA = """
             Puedes usar los botones o escribir:

@@ -84,8 +84,8 @@ la parte de la memoria que se redacta.
 | Tarea | Memoria |
 |---|---|
 | ✅ Consultar horas de hoy y de la semana — T-21, adelantado al 26/11 | 10. Módulos |
-| Protección frente a actualizaciones duplicadas (`update_id`): `MensajesDuplicados` hecho el 26/11; falta el bucle de sondeo (T-16) | 10. Lógica |
-| Prueba con el móvil (T-22): necesita el token del bot en el `.env` | 11. Pruebas |
+| ✅ Protección frente a actualizaciones duplicadas (`update_id`): `MensajesDuplicados` y bucle de sondeo (T-16), adelantado al 26/11 | 10. Lógica |
+| Prueba con el móvil (T-22): la hace el alumno en su PC con el token (pasos en `pendiente.md`) | 11. Pruebas |
 
 ### Domingo 29/11 — Fase 3: Panel (1/3)
 

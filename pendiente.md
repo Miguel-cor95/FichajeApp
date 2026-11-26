@@ -36,6 +36,21 @@ Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o b
 
 - [ ] Confirmar qué extensiones de VS Code se usan de verdad (en `notas.md` pone «extensiones de Java y Spring Boot»).
 
+## Prueba del bot con el móvil (T-22, en el PC)
+
+- [ ] Crear el bot en @BotFather y poner en el `.env` del PC `TELEGRAM_BOT_TOKEN` y `TELEGRAM_BOT_USUARIO` (sin la @). Desde la nube no se puede probar: la red del entorno no deja llegar a `api.telegram.org`.
+- [ ] Arrancar con el perfil `demo` (carga los datos de demostración y enciende el bot): `mvn spring-boot:run -Dspring-boot.run.profiles=demo`. En el log debe salir «Bot de Telegram en marcha».
+- [ ] Hasta que esté el panel (T-27) no se pueden generar códigos. Para probar, crear uno para Ana (Talleres Norte) desde MySQL como root; el código es `K7M2QX9P` y caduca en 24 horas:
+  ```sql
+  USE fichajeapp;
+  INSERT INTO codigo_vinculacion (empleado_id, hash_codigo, generado_por, generado_en, caduca_en)
+  SELECT e.id, SHA2('K7M2QX9P', 256), 1, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6) + INTERVAL 24 HOUR
+  FROM empleado e WHERE e.empresa_id = 1 AND e.nombre = 'Ana';
+  ```
+- [ ] En el móvil: enviar `K7M2QX9P` al bot → saludo y botones. Después: Entrada, Hoy, Salida, Semana. Probar también un código falso, escribir «hola» y añadir el bot a un grupo.
+- [ ] HU-02.6: parar la aplicación, pulsar Entrada dos veces con unos minutos de diferencia, arrancar → se registra la primera con su hora y la segunda se rechaza como doble entrada.
+- [ ] Hacer capturas para la memoria (apartados 10.4 y 11).
+
 ## Entorno en la nube (no se guarda nada sin aprobación)
 
 - [x] Script de configuración guardado en el entorno «FichajeApp» el 24/11 (aprobado por el alumno): instala MySQL 8, ejecuta `db/preparar-mysql-pruebas.sh` y descarga las dependencias de Maven. Se estrena en la próxima sesión nueva: comprobar que MySQL está listo.
