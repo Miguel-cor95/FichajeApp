@@ -2,6 +2,16 @@
 
 Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o borrando según se resuelvan.
 
+## Para la próxima sesión (domingo 29/11/2026)
+
+Estado al cerrar el 26/11: hecho todo lo previsto hasta el 28/11 (núcleo y bot, con T-22 probada en el móvil). Vamos **dos días adelantados**. `mvn verify` pasa con 136 pruebas. La aplicación y el contenedor de MySQL quedaron parados.
+
+1. **Arrancar en el PC:** `podman start fichajeapp-mysql` (MySQL 8.4, puerto 3307) y, para usar el bot, `mvn spring-boot:run -Dspring-boot.run.profiles=demo`. Las pruebas en el PC: `SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3307/fichajeapp_test mvn verify`. En la nube no hace falta nada de esto (MySQL va instalado en el contenedor, en el 3306).
+2. **Toca el panel (Fase 3, Panel 1/3):** T-23 a T-27 de `tareas.md`: seguridad e inicio de sesión, bloqueo tras 5 fallos, plantilla común, empleados y generar el código de vinculación. Con T-27 ya no hará falta crear los códigos a mano en MySQL.
+3. **Al cerrar cada tarea:** crear su incidencia, colgarla de su fase y ponerle Fase y fechas en GitHub Projects (desde el PC, `gh` ya tiene permiso; ver el apartado GitHub Projects).
+4. **Memoria, cuando haya un hueco:** sintetizar y reordenar a la vez (ver el apartado Memoria: recortes propuestos, pendientes de aprobar). Al regenerar, comprobar si el PDF sale bien en el PC con LibreOffice 26.2.6 (ya no es la *alpha*) y, si es así, cerrar ese punto.
+5. **Preguntar a la tutora:** formato de entrega del código y fecha límite (apartado A confirmar con el tutor).
+
 ## Decisiones
 
 - [x] **Especificación (SDD):** constitución y especificación aprobadas el 21/11, con revisión de seguridad (`specs/`). Plan: apartados 1–6 aprobados el 22/11 (arquitectura y modelo de datos, ya en los apartados 5.1 y 5.2 de la memoria). Siguiente (23/11): apartados 7 y 8 del plan (bot y panel) y `tareas.md`.
