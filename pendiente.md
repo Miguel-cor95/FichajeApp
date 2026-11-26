@@ -54,7 +54,7 @@ Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se pu
          UTC_TIMESTAMP(6), UTC_TIMESTAMP(6) + INTERVAL 24 HOUR
   FROM empleado e WHERE e.empresa_id = 1 AND e.nombre IN ('Ana', 'Luis');
   ```
-- [ ] Con las dos cuentas de Telegram del alumno (una como Ana y otra como Luis), seguir esta lista y hacer una captura por fila (irá en el apartado 11 de la memoria). **Hechas el 26/11 todas menos la 8 (grupo), comprobadas también en la base de datos.** La respuesta de la 2 y la 4 es la misma a propósito: el bot no dice si el código es inventado, usado o caducado. En la 7, la Entrada de las 19:43 se guardó con su hora al arrancar a las 19:48 y la segunda no se guardó. En la 9 se probó con un token falso en una variable de entorno (sin tocar el `.env`): el log dice «Telegram no acepta el token del bot (401)», el bot se para y el token no aparece.
+- [x] Con las dos cuentas de Telegram del alumno (una como Ana y otra como Luis), seguir esta lista y hacer una captura por fila (irá en el apartado 11 de la memoria). **Hechas las nueve el 26/11, comprobadas también en la base de datos.** En la 8, el bot contesta «Solo funciono en chat privado.» nada más añadirlo al grupo. La respuesta de la 2 y la 4 es la misma a propósito: el bot no dice si el código es inventado, usado o caducado. En la 7, la Entrada de las 19:43 se guardó con su hora al arrancar a las 19:48 y la segunda no se guardó. En la 9 se probó con un token falso en una variable de entorno (sin tocar el `.env`): el log dice «Telegram no acepta el token del bot (401)», el bot se para y el token no aparece.
 
   | # | Prueba | Resultado esperado |
   |---|---|---|

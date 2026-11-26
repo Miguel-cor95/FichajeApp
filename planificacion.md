@@ -85,7 +85,7 @@ la parte de la memoria que se redacta.
 |---|---|
 | ✅ Consultar horas de hoy y de la semana — T-21, adelantado al 26/11 | 10. Módulos |
 | ✅ Protección frente a actualizaciones duplicadas (`update_id`): `MensajesDuplicados` y bucle de sondeo (T-16), adelantado al 26/11 | 10. Lógica |
-| Prueba con el móvil (T-22): hecha el 26/11 en el PC salvo la prueba del grupo (resultados en `pendiente.md`) | 11. Pruebas |
+| ✅ Prueba con el móvil (T-22): hecha el 26/11 en el PC con dos cuentas (resultados en `pendiente.md`) | 11. Pruebas |
 
 ### Domingo 29/11 — Fase 3: Panel (1/3)
 
