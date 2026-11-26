@@ -59,7 +59,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | ✅ T-19 | `VinculacionServicio.vincular`: hash SHA-256, una cuenta una vinculación, intentos fallidos. | RF-01, RN-12, RN-13, D-09 | `VinculacionServicioIT`: código válido, caducado, usado, cuenta ya vinculada, 6.º intento bloqueado. Hecho el 26/11, adelantado (10 casos; también empleado de baja, revincular tras desvincular y mensaje repetido). | P1 |
 | ✅ T-20 | `BotTelegram` + `TecladoFichaje`: árbol de decisión de plan 7.3, textos de 7.4 a 7.8, solo chat privado, texto plano. `BotTelegram.procesar` guarda y devuelve la respuesta; la envía `BucleSondeo` (T-16), que también registra los comandos al arrancar. | RF-02, RF-03, RF-06, D-14, D-15, D-16 | `BotTelegramIT` (servicios y MySQL reales; solo se simula Telegram): una prueba por fila de las tablas de 7.4 a 7.6. Hecho el 26/11, adelantado. | P1 |
 | ✅ T-21 | Respuestas de `/hoy` y `/semana` con el formato de 7.6. | RF-07, RF-08, D-17 | `BotTelegramIT`. Hecho el 26/11, adelantado (era del 28/11). | P1 |
-| T-22 | Prueba manual con el móvil: vincular, entrada, `/hoy`, salida; parar la aplicación, fichar, arrancar (HU-02.6). | CE-01, CE-02 | Checklist en la memoria (apartado 11). | P1 |
+| T-22 | Prueba manual con el móvil: vincular, entrada, `/hoy`, salida; parar la aplicación, fichar, arrancar (HU-02.6). | CE-01, CE-02 | Checklist en la memoria (apartado 11). Hecha el 26/11 en el PC salvo la prueba del grupo (ver `pendiente.md`). | P1 |
 
 ## Bloque 4 · Panel (29/11 – 01/12)
 
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 26/11/2026 | T-22 en el PC con dos cuentas de Telegram: pasan las pruebas 1 a 7 y 9 de `pendiente.md` (falta la del grupo). Corregido el doble punto del saludo cuando el nombre de la empresa acaba en punto, con una prueba nueva. MySQL 8.4 en podman, puerto 3307. `mvn verify` pasa con 136 pruebas. |
 | 26/11/2026 | T-16 adelantada: bloque 3 terminado salvo la prueba con el móvil (T-22), que hace el alumno en su PC con el token. Para vincularse antes de T-27 hay un código de prueba en `pendiente.md`. `mvn verify` pasa con 62 pruebas unitarias y 73 de integración. |
 | 26/11/2026 | T-14, T-15, T-17, T-20 y T-21 adelantadas. `BotTelegramTest` pasa a `BotTelegramIT` (con MySQL real) y `setMyCommands` al arrancar pasa a T-16. `mvn verify` pasa con 51 pruebas unitarias y 73 de integración. Del bot quedan T-16 (bucle) y T-22 (prueba con el móvil). |
 | 26/11/2026 | T-18 y T-19 adelantadas (eran del 27/11). El 5.º fallo ya responde «Demasiados intentos» y bloquea; el 6.º no se comprueba. |

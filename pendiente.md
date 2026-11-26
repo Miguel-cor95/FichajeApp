@@ -44,7 +44,7 @@ Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se pu
 - [x] `.env` del PC creado el 26/11 en la raíz del proyecto, con las cuatro claves rellenas y la línea `spring.datasource.url=jdbc:mysql://localhost:3307/fichajeapp` (ver el punto siguiente). `git status` no lo muestra.
 - [x] MySQL del PC (26/11): el PC tiene MariaDB 11.8 en el puerto 3306, que se usa en otros proyectos y no puede convivir instalada con MySQL. Por eso MySQL 8.4 va en un contenedor de podman, `fichajeapp-mysql`, en el puerto 3307, con red del anfitrión, los datos en el volumen `fichajeapp-mysql-data` y su configuración en `~/.config/fichajeapp/mysql.cnf` (fuera del repositorio). Esa configuración quita el `skip-name-resolve` de la imagen oficial: sin eso, las conexiones TCP desde 127.0.0.1 no cuentan como `localhost` y los usuarios `@localhost` de `db/crear-usuarios.sql` no pueden entrar. Usuarios y bases ya creados. Tras reiniciar el PC: `podman start fichajeapp-mysql`.
 - [x] Java en el PC (26/11, instalado `java-25-openjdk-devel`): Fedora 44 no trae Java 21; hay Java 25, pero solo la parte *headless* (sin `javac`), y Maven falla con «release version 21 not supported». Instalar `sudo dnf install -y java-25-openjdk-devel`: compila para Java 21 (`<java.version>21</java.version>`), así que el código sigue siendo Java 21. Anotarlo en la memoria (entorno de desarrollo).
-- [ ] Las pruebas de integración (`*IT`) en el PC van al puerto 3306 (`application-test.yml`), donde está MariaDB. Hasta decidir cómo apuntarlas al 3307, ejecutarlas en la nube.
+- [x] Pruebas de integración en el PC (26/11): `application-test.yml` apunta al 3306 (MariaDB), así que se lanzan con la URL del contenedor en una variable de entorno, que manda sobre los archivos de configuración: `SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3307/fichajeapp_test mvn verify`. Pasan las 136.
 - [x] (26/11, funciona) Arrancar con el perfil `demo` (carga los datos de demostración y enciende el bot): `mvn spring-boot:run -Dspring-boot.run.profiles=demo`. En el log debe salir «Bot de Telegram en marcha».
 - [x] (26/11, creados; caducan el 27/11 a las 19:11) Hasta que esté el panel (T-27) no se pueden generar códigos. Crear uno para Ana (`K7M2QX9P`) y otro para Luis (`ABCD2345`), de Talleres Norte, desde MySQL como root. Caducan en 24 horas:
   ```sql
@@ -54,7 +54,7 @@ Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se pu
          UTC_TIMESTAMP(6), UTC_TIMESTAMP(6) + INTERVAL 24 HOUR
   FROM empleado e WHERE e.empresa_id = 1 AND e.nombre IN ('Ana', 'Luis');
   ```
-- [ ] Con las dos cuentas de Telegram del alumno (una como Ana y otra como Luis), seguir esta lista y hacer una captura por fila (irá en el apartado 11 de la memoria):
+- [ ] Con las dos cuentas de Telegram del alumno (una como Ana y otra como Luis), seguir esta lista y hacer una captura por fila (irá en el apartado 11 de la memoria). **Hechas el 26/11 todas menos la 8 (grupo), comprobadas también en la base de datos.** La respuesta de la 2 y la 4 es la misma a propósito: el bot no dice si el código es inventado, usado o caducado. En la 7, la Entrada de las 19:43 se guardó con su hora al arrancar a las 19:48 y la segunda no se guardó. En la 9 se probó con un token falso en una variable de entorno (sin tocar el `.env`): el log dice «Telegram no acepta el token del bot (401)», el bot se para y el token no aparece.
 
   | # | Prueba | Resultado esperado |
   |---|---|---|
@@ -68,8 +68,8 @@ Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se pu
   | 8 | Añadir el bot a un grupo y escribirle | «Solo funciono en chat privado» |
   | 9 | Poner un token incorrecto en el `.env` y arrancar | El log avisa (401) y el token no aparece |
 
-- [ ] Grabar un vídeo corto de la prueba para la defensa, por si falla la red ese día.
-- [ ] Al terminar la tanda de pruebas: corregir el doble punto del saludo («vinculada a Talleres Norte S.L..»). El nombre de la empresa ya acaba en punto y `BotTelegram` (línea 118) añade otro. Visto en la prueba del 26/11.
+- [ ] ~~Grabar un vídeo corto de la prueba para la defensa~~: el alumno prefiere capturas (26/11).
+- [x] Doble punto del saludo («vinculada a Talleres Norte S.L..») corregido el 26/11 en `BotTelegram` (también en «Esta cuenta ya está vinculada a…»), con una prueba nueva en `BotTelegramIT`.
 - Para repetir la prueba desde cero (26/11): parar la aplicación, `DROP DATABASE fichajeapp` como root, volver a ejecutar `db/crear-usuarios.sql`, arrancar con el perfil `demo` y crear de nuevo los códigos con el SQL de arriba. En Telegram, borrar el historial del chat con el bot en las dos cuentas.
 
 ## Entorno en la nube (no se guarda nada sin aprobación)

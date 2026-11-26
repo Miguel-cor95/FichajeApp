@@ -81,6 +81,18 @@ class BotTelegramIT {
     }
 
     @Test
+    void siElNombreDeLaEmpresaAcabaEnPuntoNoSaleDosVeces() { // HU-01.1, prueba en el móvil del 26/11
+        long empresaId = datos.crearEmpresa("Talleres Sur S.L.");
+        long otroAdmin = datos.crearAdministrador(empresaId, "pepe");
+        EmpleadoEntidad luis = empleados.save(new EmpleadoEntidad(empresaId, "Luis", "Gómez", null, AHORA));
+        codigos.save(new CodigoVinculacionEntidad(luis.getId(), GeneradorCodigo.hash("ABCD2345"), otroAdmin, AHORA,
+                AHORA.plus(Duration.ofHours(24))));
+
+        assertThat(respuesta(privado(222L, "ABCD2345")).texto())
+                .startsWith("Hola, Luis. Tu cuenta ya está vinculada a Talleres Sur S.L. Usa los botones");
+    }
+
+    @Test
     void unCodigoNoValidoNoDiceElMotivo() { // HU-01.2
         assertThat(respuesta(privado(ANA, "ABCD-2345")).texto()).isEqualTo(BotTelegram.CODIGO_NO_VALIDO);
     }

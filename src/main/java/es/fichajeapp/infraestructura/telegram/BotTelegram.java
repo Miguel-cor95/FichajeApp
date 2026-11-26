@@ -115,8 +115,8 @@ public class BotTelegram {
             return switch (resultado) {
                 case ResultadoVinculacion.Duplicado d -> Optional.empty();
                 case ResultadoVinculacion.Vinculada v -> responder(chat, "Hola, " + v.nombreEmpleado()
-                        + ". Tu cuenta ya está vinculada a " + v.nombreEmpresa()
-                        + ". Usa los botones para fichar la entrada y la salida.\n\n" + PRIVACIDAD,
+                        + ". Tu cuenta ya está vinculada a " + conPunto(v.nombreEmpresa())
+                        + " Usa los botones para fichar la entrada y la salida.\n\n" + PRIVACIDAD,
                         TecladoFichaje.TECLADO);
                 case ResultadoVinculacion.CodigoNoValido n -> responder(chat, CODIGO_NO_VALIDO, null);
                 case ResultadoVinculacion.Bloqueada b -> responder(chat, DEMASIADOS_INTENTOS, null);
@@ -258,8 +258,13 @@ public class BotTelegram {
     }
 
     private static String yaVinculada(String nombreCompleto) {
-        return "Esta cuenta ya está vinculada a " + nombreCompleto
-                + ". Si no eres tú, pide a tu responsable que la desvincule.";
+        return "Esta cuenta ya está vinculada a " + conPunto(nombreCompleto)
+                + " Si no eres tú, pide a tu responsable que la desvincule.";
+    }
+
+    /** Cierra la frase con un punto, salvo que el nombre ya acabe en uno («Talleres Norte S.L.»). */
+    private static String conPunto(String nombre) {
+        return nombre.endsWith(".") ? nombre : nombre + ".";
     }
 
     private static Optional<MensajeSaliente> responder(long chat, String texto, Teclado teclado) {
