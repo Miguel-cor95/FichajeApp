@@ -69,6 +69,8 @@ Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se pu
   | 9 | Poner un token incorrecto en el `.env` y arrancar | El log avisa (401) y el token no aparece |
 
 - [ ] Grabar un vídeo corto de la prueba para la defensa, por si falla la red ese día.
+- [ ] Al terminar la tanda de pruebas: corregir el doble punto del saludo («vinculada a Talleres Norte S.L..»). El nombre de la empresa ya acaba en punto y `BotTelegram` (línea 118) añade otro. Visto en la prueba del 26/11.
+- Para repetir la prueba desde cero (26/11): parar la aplicación, `DROP DATABASE fichajeapp` como root, volver a ejecutar `db/crear-usuarios.sql`, arrancar con el perfil `demo` y crear de nuevo los códigos con el SQL de arriba. En Telegram, borrar el historial del chat con el bot en las dos cuentas.
 
 ## Entorno en la nube (no se guarda nada sin aprobación)
 
