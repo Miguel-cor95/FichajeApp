@@ -35,10 +35,11 @@ import es.fichajeapp.infraestructura.persistencia.VinculacionRepositorio;
 public class FicharServicio {
 
     /**
-     * Fichajes anteriores que se tienen en cuenta al aplicar las reglas. Un tramo pendiente
-     * de salida más antiguo ya no se recuerda al fichar; sigue destacado en el panel.
+     * Fichajes anteriores que se tienen en cuenta al aplicar las reglas: medio año (D-23).
+     * Un tramo pendiente de salida más antiguo ya no se recuerda al fichar, pero sigue
+     * guardado y el administrador lo ve en el panel.
      */
-    static final Duration VENTANA_REGLAS = Duration.ofDays(31);
+    static final Duration VENTANA_REGLAS = Duration.ofDays(183);
 
     private final MensajesDuplicados mensajes;
     private final VinculacionRepositorio vinculaciones;

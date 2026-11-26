@@ -181,6 +181,29 @@ class FicharServicioIT {
     }
 
     @Test
+    void unTramoPendienteSeRecuerdaDuranteMedioAno() { // RN-04, D-23
+        Instant olvidada = Instant.parse("2026-06-01T06:00:00Z");             // hace casi seis meses
+        fichar(TipoFichaje.ENTRADA, olvidada);
+
+        ResultadoFichar.Decidido entrada = decidido(
+                fichar(TipoFichaje.ENTRADA, Instant.parse("2026-11-24T07:02:00Z")));
+
+        assertThat(entrada.resultado().motivo()).isEqualTo(Motivo.ENTRADA_CON_TRAMO_PENDIENTE);
+        assertThat(entrada.resultado().horaInformativa()).contains(olvidada);
+    }
+
+    @Test
+    void unTramoPendienteDeHaceMasDeMedioAnoYaNoSeRecuerda() { // D-23
+        fichar(TipoFichaje.ENTRADA, Instant.parse("2026-05-01T06:00:00Z"));   // hace casi siete meses
+
+        ResultadoFichar.Decidido entrada = decidido(
+                fichar(TipoFichaje.ENTRADA, Instant.parse("2026-11-24T07:02:00Z")));
+
+        assertThat(entrada.resultado().motivo()).isEqualTo(Motivo.ENTRADA_ACEPTADA);
+        assertThat(fichajes.count()).isEqualTo(2);   // el antiguo sigue guardado
+    }
+
+    @Test
     void unaSalidaConSoloUnTramoPendienteSeRechaza() { // HU-09.2, RN-04
         fichar(TipoFichaje.ENTRADA, Instant.parse("2026-11-23T07:05:00Z"));
 

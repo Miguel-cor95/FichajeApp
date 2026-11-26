@@ -41,7 +41,7 @@ del 26/11 no se mueve.
 | ✅ T-09 | `CalculadoraJornadas`: empareja entradas y salidas, tramo abierto, pendiente de salida al superar las 16 h, jornada por fecha local de la entrada, duración real. | RN-04, RN-05, RN-06 | `CalculadoraJornadasTest`: lun 22:00 → mar 06:00 = 8 h del lunes; 28/03 → 29/03 = 7 h; 24/10 → 25/10 = 9 h; 16 h exactas y 16 h + 1 s. | P1 |
 | ✅ T-10 | `ReglasFichaje` y `ResultadoFichaje`: aceptar o rechazar con motivo. | RN-01, RN-02, RN-04 | `ReglasFichajeTest`: doble entrada, salida sin entrada, entrada con tramo pendiente (se acepta con aviso), salida con solo tramo pendiente (se rechaza). | P1 |
 | ✅ T-11 | Estado vigente a partir de las correcciones (sin correcciones en esta tarea: solo el caso «vale el original»). | D-06 | `FichajesVigentes`, probado a través de `FicharServicioIT` y `ConsultaHorasServicioIT` (es una lectura de la base de datos, no una regla del dominio). Hecho el 26/11. | P1 |
-| ✅ T-12 | `MensajesDuplicados` y `FicharServicio`: vinculación activa, bloqueo `FOR UPDATE`, reglas, `INSERT` de fichaje y `mensaje_procesado` en una transacción. Ojo: `save()` de Spring Data hace *merge* si la clave ya existe y no falla; para `mensaje_procesado` hay que usar `persist` o comprobar antes. | RN-03, RN-07, RN-14, plan 2.4 | `FicharServicioIT`: mismo `update_id` dos veces = un fichaje; empleado de baja = rechazo; se guarda la hora del mensaje, no la de proceso. Hecho el 26/11 (12 casos). | P1 |
+| ✅ T-12 | `MensajesDuplicados` y `FicharServicio`: vinculación activa, bloqueo `FOR UPDATE`, reglas, `INSERT` de fichaje y `mensaje_procesado` en una transacción. Ojo: `save()` de Spring Data hace *merge* si la clave ya existe y no falla; para `mensaje_procesado` hay que usar `persist` o comprobar antes. | RN-03, RN-07, RN-14, plan 2.4 | `FicharServicioIT`: mismo `update_id` dos veces = un fichaje; empleado de baja = rechazo; se guarda la hora del mensaje, no la de proceso. Hecho el 26/11 (14 casos, dos de ellos de la ventana de medio año de D-23). | P1 |
 | ✅ T-13 | `ConsultaHorasServicio`: hoy y semana (lunes a domingo) de un empleado, con el total provisional del tramo en curso. | RF-07, RF-08 | `ConsultaHorasServicioIT`. Hecho el 26/11 (7 casos). | P1 |
 | ✅ | **Punto de control 26/11:** T-01 a T-13 hechas y sus pruebas pasan. Si no, las P2 pasan a líneas futuras. | — | `mvn verify` en verde. Alcanzado el 26/11: las P2 se mantienen. | — |
 
@@ -95,7 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
-| 26/11/2026 | T-11 a T-13 implementadas: punto de control alcanzado. `mvn verify` pasa con 16 pruebas unitarias y 40 de integración sobre MySQL. |
+| 26/11/2026 | T-11 a T-13 implementadas: punto de control alcanzado. `mvn verify` pasa con 16 pruebas unitarias y 42 de integración sobre MySQL (ventana de D-23 cambiada a medio año). |
 | 25/11/2026 | T-08 a T-10 implementadas. `mvn verify` pasa con 16 pruebas unitarias y 21 de integración sobre MySQL. |
 | 24/11/2026 | Primer borrador, a partir del plan aprobado. Aprobado el mismo día. |
 | 24/11/2026 | T-06 hecha: bloque 1 terminado. |
