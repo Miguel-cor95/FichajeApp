@@ -68,7 +68,7 @@ Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se pu
   | 8 | Añadir el bot a un grupo y escribirle | «Solo funciono en chat privado» |
   | 9 | Poner un token incorrecto en el `.env` y arrancar | El log avisa (401) y el token no aparece |
 
-- [ ] ~~Grabar un vídeo corto de la prueba para la defensa~~: el alumno prefiere capturas (26/11).
+- [x] ~~Grabar un vídeo corto de la prueba para la defensa~~: el alumno prefiere capturas. Hechas el 26/11 y guardadas en `capturas/t22-bot/` (el nombre de la cuenta de Telegram está tapado en la del grupo).
 - [x] Doble punto del saludo («vinculada a Talleres Norte S.L..») corregido el 26/11 en `BotTelegram` (también en «Esta cuenta ya está vinculada a…»), con una prueba nueva en `BotTelegramIT`.
 - Para repetir la prueba desde cero (26/11): parar la aplicación, `DROP DATABASE fichajeapp` como root, volver a ejecutar `db/crear-usuarios.sql`, arrancar con el perfil `demo` y crear de nuevo los códigos con el SQL de arriba. En Telegram, borrar el historial del chat con el bot en las dos cuentas.
 
@@ -76,7 +76,7 @@ Se hace en una sesión local de Claude Code en el PC (la carpeta del PC no se pu
 
 - [x] Script de configuración guardado en el entorno «FichajeApp» el 24/11 (aprobado por el alumno): instala MySQL 8, ejecuta `db/preparar-mysql-pruebas.sh` y descarga las dependencias de Maven. Se estrena en la próxima sesión nueva: comprobar que MySQL está listo.
 - [ ] Red: sin hosts extra. Secretos: ninguno.
-- [ ] El token del bot de Telegram va en un `.env` en el PC, incluido en `.gitignore` (no se puede proteger con los secretos del entorno porque va dentro de la URL).
+- [x] El token del bot de Telegram va en un `.env` en el PC (creado el 26/11), incluido en `.gitignore` (no se puede proteger con los secretos del entorno porque va dentro de la URL).
 
 ## Al crear el proyecto Spring Boot
 
