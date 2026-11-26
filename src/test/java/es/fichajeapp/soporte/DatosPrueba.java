@@ -45,6 +45,10 @@ public class DatosPrueba {
         return insertar("INSERT INTO empresa (nombre) VALUES (?)", nombre);
     }
 
+    public long crearEmpresa(String nombre, String zonaHoraria) {
+        return insertar("INSERT INTO empresa (nombre, zona_horaria) VALUES (?, ?)", nombre, zonaHoraria);
+    }
+
     /** Administrador con un hash cualquiera: las pruebas de inicio de sesión ponen el suyo. */
     public long crearAdministrador(long empresaId, String usuario) {
         return insertar("INSERT INTO administrador (empresa_id, usuario, hash_contrasena, nombre) "

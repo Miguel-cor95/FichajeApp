@@ -28,6 +28,7 @@
 | D-12 | **Pruebas de integración contra un MySQL real** con un esquema propio (`fichajeapp_test`), sin Testcontainers. | La constitución pide MySQL real y en el entorno en la nube no hay Docker. Menos dependencias. | Const. VI, VII |
 | D-13 | **Arquitectura por capas con el núcleo puro** (apartado 2), sin duplicar cada entidad en el dominio. | Ver el apartado 2.3. | Const. V, VII |
 | D-22 | **Las entidades JPA se relacionan por id** (`empresaId`, `empleadoId`), sin `@ManyToOne`. `FichajeEntidad`, `CorreccionEntidad` y las tablas de registro llevan `@Immutable`. Decidido el 24/11 al implementar T-05. | Con `open-in-view: false` no hay errores de carga perezosa; el filtro por empresa queda explícito en cada consulta (RN-11); Hibernate nunca genera un `UPDATE` sobre un fichaje. | Const. II, III, VII |
+| D-23 | **Al fichar, las reglas miran los fichajes de los últimos 31 días.** Un tramo pendiente de salida más antiguo ya no se recuerda en el bot (sigue destacado en el panel, RF-13). Decidido el 26/11 al implementar T-12. | No se carga el historial entero en cada fichaje, y un tramo olvidado hace más de un mes ya lo habrá visto el administrador. | RN-04 |
 
 ## 2. Arquitectura
 
@@ -65,6 +66,8 @@ es.fichajeapp
 │   └── vinculacion    GeneradorCodigo, ReglasCodigo
 ├── aplicacion
 │   ├── FicharServicio            RF-04, RF-05, RF-06 · RN-01..04, RN-07, RN-14
+│   ├── ResultadoFichar           lo que necesita el canal para responder (plan 7.5)
+│   ├── FichajesVigentes          estado vigente de los fichajes (3.3, D-06)
 │   ├── ConsultaHorasServicio     RF-07, RF-08, RF-12, RF-19
 │   ├── VinculacionServicio       RF-01, RF-11, RF-21 · RN-12, RN-13
 │   ├── EmpleadosServicio         RF-10 · RN-14
@@ -699,4 +702,5 @@ primera 02:30 del 25/10») salen junto al campo.
 | 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |
 | 24/11/2026 | Al implementar T-03 y T-04: los permisos de D-07 se reparten entre `db/crear-usuarios.sql` y la migración `V2__permisos_aplicacion.sql`. |
 | 24/11/2026 | D-22: entidades relacionadas por id e inmutables donde corresponde (T-05). |
+| 26/11/2026 | Al implementar T-11 a T-13: D-23 (ventana de 31 días para las reglas); `FichajesVigentes` y `ResultadoFichar` en `aplicacion`. `MensajesDuplicados` anota con `persist`, no con `save`. |
 | 25/11/2026 | Al implementar T-09 y T-10: `ReglasFichaje.decidir` ya no recibe la hora actual, porque evalúa los tramos a la hora del mensaje (RN-07); los fichajes del mismo instante se ordenan por identificador. Se actualizan el diagrama de 2.4 y el apartado de cálculo de jornadas. |

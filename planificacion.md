@@ -69,8 +69,8 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Tests JUnit: doble entrada, jornada abierta, medianoche, cambio de hora | 11. Pruebas |
-| **Punto de control: fichajes guardándose en la base de datos con tests** | — |
+| ✅ Tests JUnit: doble entrada, jornada abierta, medianoche, cambio de hora (y T-11 a T-13: `FicharServicio` y `ConsultaHorasServicio`) | 11. Pruebas |
+| ✅ **Punto de control: fichajes guardándose en la base de datos con tests** (alcanzado el 26/11) | — |
 
 ### Viernes 27/11 — Fase 3: Bot de Telegram (1/2)
 
