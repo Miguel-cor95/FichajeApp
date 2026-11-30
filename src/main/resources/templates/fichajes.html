@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Fichajes')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('fichajes')}"></header>
+<main class="contenido">
+    <h1>Fichajes</h1>
+
+    <!-- HU-05.4: tramos pendientes de salida que no salen en pantalla, sean de cuando sean (D-24). -->
+    <div class="aviso-pendiente" role="alert" th:if="${listado != null and !listado.pendientesFuera.isEmpty()}">
+        <strong th:text="'⚠ ' + (${listado.pendientesFuera.size() == 1}
+                ? 'Hay 1 tramo pendiente de salida fuera de estas fechas:'
+                : 'Hay ' + ${listado.pendientesFuera.size()} + ' tramos pendientes de salida fuera de estas fechas:')">
+            ⚠ Hay 2 tramos pendientes de salida fuera de estas fechas:</strong>
+        <ul>
+            <li th:each="p : ${listado.pendientesFuera}">
+                <span th:text="${p.nombreCompleto()} + ', ' + ${@fmt.dia(p.fecha)} + ' desde las ' + ${@fmt.hora(p.tramo.entrada.instante, listado.zona)}">
+                    Eva Ruiz, vie 02/10 desde las 08:05</span>
+                <a th:href="@{/fichajes(empleado=${p.empleado.id},desde=${p.fecha},hasta=${p.fecha})}">Ver día</a>
+            </li>
+        </ul>
+    </div>
+
+    <form class="filtros" method="get" th:action="@{/fichajes}">
+        <div>
+            <label for="empleado">Empleado</label>
+            <select id="empleado" name="empleado">
+                <option value="">Todos</option>
+                <option th:each="f : ${empleados}" th:value="${f.empleado.id}" th:text="${f.nombreCompleto()}"
+                        th:selected="${f.empleado.id == empleadoElegido}">Ana López</option>
+            </select>
+        </div>
+        <div>
+            <label for="desde">Desde</label>
+            <input id="desde" name="desde" type="date" th:value="${desde}" required>
+        </div>
+        <div>
+            <label for="hasta">Hasta</label>
+            <input id="hasta" name="hasta" type="date" th:value="${hasta}" required>
+        </div>
+        <button type="submit">Filtrar</button>
+    </form>
+
+    <th:block th:if="${listado}">
+        <p class="suave" th:if="${listado.bloques.isEmpty()}">No hay empleados que mostrar.</p>
+        <section class="empleado-bloque" th:each="b : ${listado.bloques}">
+            <h2>
+                <span th:text="${b.nombreCompleto()}">Ana López</span>
+                <span class="num" th:text="'Total: ' + ${@fmt.duracion(b.total())} + (${b.totalProvisional()} ? ' (provisional)' : '')">
+                    Total: 15 h 15 min</span>
+            </h2>
+            <p class="suave" th:if="${b.jornadas.isEmpty()}">Sin fichajes en estas fechas.</p>
+            <div class="tabla-envoltorio" th:unless="${b.jornadas.isEmpty()}">
+                <table class="tabla">
+                    <thead><tr><th>Día</th><th>Tramo</th><th class="num">Duración</th></tr></thead>
+                    <tbody>
+                    <th:block th:each="j : ${b.jornadas}">
+                        <tr th:each="t, i : ${j.tramos}" th:classappend="${t.estado.name() == 'PENDIENTE_DE_SALIDA'} ? 'pendiente'">
+                            <td class="dia" th:text="${i.first} ? ${@fmt.dia(j.fecha)} : ''">lun 23/11</td>
+                            <td class="tramo" th:switch="${t.estado.name()}">
+                                <span th:case="'CERRADO'"
+                                      th:text="${@fmt.hora(t.entrada.instante, listado.zona)} + ' – ' + ${@fmt.hora(t.salida.get().instante, listado.zona)}
+                                               + (${t.salida.get().instante.atZone(listado.zona).toLocalDate() != j.fecha} ? ' (' + ${@fmt.dia(t.salida.get().instante, listado.zona)} + ')' : '')">
+                                    08:05 – 16:10</span>
+                                <span th:case="'EN_CURSO'" th:text="${@fmt.hora(t.entrada.instante, listado.zona)} + ' – en curso'">15:00 – en curso</span>
+                                <span th:case="*" th:text="'⚠ ' + ${@fmt.hora(t.entrada.instante, listado.zona)} + ' – PENDIENTE DE SALIDA'">⚠ 08:05 – PENDIENTE DE SALIDA</span>
+                            </td>
+                            <td class="num" th:switch="${t.estado.name()}">
+                                <span th:case="'PENDIENTE_DE_SALIDA'">—</span>
+                                <span th:case="'EN_CURSO'" th:text="${@fmt.duracion(t.duracion)} + ' (provisional)'">1 h 12 min (provisional)</span>
+                                <span th:case="*" th:text="${@fmt.duracion(t.duracion)}">8 h 05 min</span>
+                            </td>
+                        </tr>
+                    </th:block>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </th:block>
+</main>
+</body>
+</html>

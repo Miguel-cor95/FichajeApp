@@ -1,6 +1,7 @@
 package es.fichajeapp.infraestructura.persistencia;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,4 +14,7 @@ public interface FichajeRepositorio extends JpaRepository<FichajeEntidad, Long> 
      */
     List<FichajeEntidad> findByEmpleadoIdAndInstanteBetweenOrderByInstanteAsc(
             Long empleadoId, Instant desde, Instant hasta);
+
+    /** Todos los fichajes de varios empleados, para buscar sus tramos pendientes (plan D-24). */
+    List<FichajeEntidad> findByEmpleadoIdInOrderByInstanteAsc(Collection<Long> empleadoIds);
 }

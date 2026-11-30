@@ -2,7 +2,10 @@ package es.fichajeapp.aplicacion;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
@@ -35,6 +38,16 @@ public class FichajesVigentes {
                 .stream()
                 .map(FichajesVigentes::vigente)
                 .toList();
+    }
+
+    /** Todos los fichajes de varios empleados, agrupados por empleado (plan D-24). */
+    public Map<Long, List<FichajeVigente>> deEmpleados(Collection<Long> empleadoIds) {
+        if (empleadoIds.isEmpty()) {
+            return Map.of();
+        }
+        return fichajes.findByEmpleadoIdInOrderByInstanteAsc(empleadoIds).stream()
+                .collect(Collectors.groupingBy(FichajeEntidad::getEmpleadoId,
+                        Collectors.mapping(FichajesVigentes::vigente, Collectors.toList())));
     }
 
     static FichajeVigente vigente(FichajeEntidad fichaje) {

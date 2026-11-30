@@ -98,7 +98,7 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Listado y filtro de fichajes, con el aviso de tramos pendientes (T-28) | 10. Interfaces |
+| ✅ Listado y filtro de fichajes, con el aviso de tramos pendientes (T-28) | 10. Interfaces |
 | Correcciones con motivo e historial | 10. Lógica |
 | Aviso al empleado por el bot cuando se corrige un fichaje | 10. Módulos |
 

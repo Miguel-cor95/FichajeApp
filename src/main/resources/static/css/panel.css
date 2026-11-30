@@ -70,7 +70,8 @@ button.enlace { background: none; border: none; color: var(--principal); padding
 .tabla th, .tabla td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
 .tabla th { background: var(--fondo-suave); font-size: 0.9rem; }
 .tabla-envoltorio { overflow-x: auto; }
-.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.num, .tabla .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla td.tramo, .tabla td.dia { white-space: nowrap; }
 .suave { color: var(--suave); }
 
 /* Tramos pendientes de salida: color e icono, no solo color (HU-05.3). */
