@@ -99,8 +99,8 @@ la parte de la memoria que se redacta.
 | Tarea | Memoria |
 |---|---|
 | ✅ Listado y filtro de fichajes, con el aviso de tramos pendientes (T-28) | 10. Interfaces |
-| Correcciones con motivo e historial | 10. Lógica |
-| Aviso al empleado por el bot cuando se corrige un fichaje | 10. Módulos |
+| ✅ Correcciones con motivo e historial — T-31 y T-32 | 10. Lógica |
+| ✅ Aviso al empleado por el bot cuando se corrige un fichaje — T-33 | 10. Módulos |
 
 ### Martes 01/12 — Fase 3: Panel (3/3) · congelación del código
 

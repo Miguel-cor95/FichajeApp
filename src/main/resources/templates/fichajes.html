@@ -5,6 +5,7 @@
 <header th:replace="~{fragmentos :: cabecera('fichajes')}"></header>
 <main class="contenido">
     <h1>Fichajes</h1>
+    <p><a class="boton secundario" th:href="@{/fichajes/nuevo(empleado=${empleadoElegido})}">+ Añadir un fichaje omitido</a></p>
 
     <!-- HU-05.4: tramos pendientes de salida que no salen en pantalla, sean de cuando sean (D-24). -->
     <div class="aviso-pendiente" role="alert" th:if="${listado != null and !listado.pendientesFuera.isEmpty()}">
@@ -52,7 +53,7 @@
             <p class="suave" th:if="${b.jornadas.isEmpty()}">Sin fichajes en estas fechas.</p>
             <div class="tabla-envoltorio" th:unless="${b.jornadas.isEmpty()}">
                 <table class="tabla">
-                    <thead><tr><th>Día</th><th>Tramo</th><th class="num">Duración</th></tr></thead>
+                    <thead><tr><th>Día</th><th>Tramo</th><th class="num">Duración</th><th></th></tr></thead>
                     <tbody>
                     <th:block th:each="j : ${b.jornadas}">
                         <tr th:each="t, i : ${j.tramos}" th:classappend="${t.estado.name() == 'PENDIENTE_DE_SALIDA'} ? 'pendiente'">
@@ -69,6 +70,11 @@
                                 <span th:case="'PENDIENTE_DE_SALIDA'">—</span>
                                 <span th:case="'EN_CURSO'" th:text="${@fmt.duracion(t.duracion)} + ' (provisional)'">1 h 12 min (provisional)</span>
                                 <span th:case="*" th:text="${@fmt.duracion(t.duracion)}">8 h 05 min</span>
+                            </td>
+                            <td>
+                                <span class="suave" th:if="${listado.corregido(t)}">(corregido)</span>
+                                <a th:href="@{/tramos/{id}(id=${t.entrada.id})}"
+                                   th:text="${t.estado.name() == 'PENDIENTE_DE_SALIDA'} ? 'Corregir' : 'Historial'">Historial</a>
                             </td>
                         </tr>
                     </th:block>

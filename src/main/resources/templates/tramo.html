@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Historial del tramo')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('fichajes')}"></header>
+<main class="contenido" th:with="h=${historial}, z=${historial.zona}">
+    <h1 th:text="'Tramo de ' + ${h.nombreCompleto()}">Tramo de Luis Pérez</h1>
+
+    <p th:if="${h.tramo != null}" th:switch="${h.tramo.estado.name()}">
+        <span th:case="'CERRADO'" th:text="${@fmt.dia(h.tramo.entrada.instante, z)} + ', ' + ${@fmt.hora(h.tramo.entrada.instante, z)} + ' – ' + ${@fmt.hora(h.tramo.salida.get().instante, z)} + ' (' + ${@fmt.duracion(h.tramo.duracion)} + ')'">lun 23/11, 08:05 – 17:30</span>
+        <span th:case="'EN_CURSO'" th:text="${@fmt.dia(h.tramo.entrada.instante, z)} + ', desde las ' + ${@fmt.hora(h.tramo.entrada.instante, z)} + ', en curso'"></span>
+        <strong th:case="*" class="aviso-pendiente" th:text="'⚠ ' + ${@fmt.dia(h.tramo.entrada.instante, z)} + ', desde las ' + ${@fmt.hora(h.tramo.entrada.instante, z)} + ': PENDIENTE DE SALIDA'"></strong>
+    </p>
+    <p th:if="${h.tramo == null}" class="suave">Este fichaje está anulado: ya no forma parte de ningún tramo.</p>
+
+    <!-- Historial (RF-17, RNF-03): el original de cada fichaje y todas sus correcciones. -->
+    <h2>Historial</h2>
+    <div class="tabla-envoltorio">
+        <table class="tabla">
+            <thead><tr><th>Fichaje</th><th>Fecha de la acción</th><th>Autor</th><th>Acción</th><th>Antes</th><th>Después</th><th>Motivo</th></tr></thead>
+            <tbody>
+            <th:block th:each="f : ${h.fichajes}">
+                <tr th:if="${f.original.origen.name() == 'BOT'}">
+                    <td th:text="${f.original.tipo.name() == 'ENTRADA'} ? 'Entrada' : 'Salida'">Entrada</td>
+                    <td th:text="${@fmt.fechaHora(f.original.registradoEn, z)}"></td>
+                    <td>Empleado (bot)</td>
+                    <td>Fichaje original</td>
+                    <td>—</td>
+                    <td th:text="${@fmt.dia(f.original.instante, z)} + ' ' + ${@fmt.hora(f.original.instante, z)}"></td>
+                    <td>—</td>
+                </tr>
+                <tr th:each="l : ${f.correcciones}">
+                    <td th:text="${f.original.tipo.name() == 'ENTRADA'} ? 'Entrada' : 'Salida'">Salida</td>
+                    <td th:text="${@fmt.fechaHora(l.correccion.realizadaEn, z)}"></td>
+                    <td th:text="${l.autor}">Marta Gil</td>
+                    <td th:switch="${l.correccion.tipo.name()}">
+                        <span th:case="'ANADIR'">Añadido</span>
+                        <span th:case="'CAMBIAR_HORA'">Hora cambiada</span>
+                        <span th:case="*">Anulado</span>
+                    </td>
+                    <td th:text="${l.correccion.instanteAnterior} ? ${@fmt.dia(l.correccion.instanteAnterior, z)} + ' ' + ${@fmt.hora(l.correccion.instanteAnterior, z)} : 'sin hora'"></td>
+                    <td th:text="${l.correccion.instanteNuevo} ? ${@fmt.dia(l.correccion.instanteNuevo, z)} + ' ' + ${@fmt.hora(l.correccion.instanteNuevo, z)} : 'anulado'"></td>
+                    <td th:text="${l.correccion.motivo}"></td>
+                </tr>
+            </th:block>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Acciones (P-06): añadir la salida, cambiar la hora o anular. Motivo obligatorio. -->
+    <th:block th:if="${h.tramo != null}">
+        <h2>Corregir</h2>
+        <form th:if="${h.sinSalida()}" class="ficha" method="post" th:action="@{/tramos/{id}/correcciones(id=${fichajeId})}">
+            <input type="hidden" name="accion" value="ANADIR_SALIDA">
+            <strong>Añadir la salida</strong>
+            <div><label for="fs">Fecha</label><input id="fs" name="fecha" type="date" required></div>
+            <div><label for="hs">Hora</label><input id="hs" name="hora" type="time" required></div>
+            <div><label for="ms">Motivo</label><input id="ms" name="motivo" type="text" maxlength="500" required></div>
+            <button type="submit">Guardar la salida</button>
+        </form>
+        <th:block th:each="f : ${h.fichajes}">
+            <form th:unless="${f.anulado()}" class="ficha" method="post" th:action="@{/tramos/{id}/correcciones(id=${fichajeId})}">
+                <input type="hidden" name="accion" value="CAMBIAR_HORA">
+                <input type="hidden" name="objetivo" th:value="${f.original.id}">
+                <strong th:text="'Cambiar la hora de la ' + (${f.original.tipo.name() == 'ENTRADA'} ? 'entrada' : 'salida')">Cambiar la hora</strong>
+                <div><label th:for="'f' + ${f.original.id}">Fecha</label>
+                    <input th:id="'f' + ${f.original.id}" name="fecha" type="date" required
+                           th:value="${f.vigente.instante.atZone(z).toLocalDate()}"></div>
+                <div><label th:for="'h' + ${f.original.id}">Hora</label>
+                    <input th:id="'h' + ${f.original.id}" name="hora" type="time" required
+                           th:value="${@fmt.hora(f.vigente.instante, z)}"></div>
+                <div><label th:for="'m' + ${f.original.id}">Motivo</label>
+                    <input th:id="'m' + ${f.original.id}" name="motivo" type="text" maxlength="500" required></div>
+                <button type="submit">Cambiar la hora</button>
+            </form>
+            <form th:unless="${f.anulado()}" class="ficha" method="post" th:action="@{/tramos/{id}/correcciones(id=${fichajeId})}">
+                <input type="hidden" name="accion" value="ANULAR">
+                <input type="hidden" name="objetivo" th:value="${f.original.id}">
+                <strong th:text="'Anular la ' + (${f.original.tipo.name() == 'ENTRADA'} ? 'entrada' : 'salida')">Anular</strong>
+                <div><label th:for="'a' + ${f.original.id}">Motivo</label>
+                    <input th:id="'a' + ${f.original.id}" name="motivo" type="text" maxlength="500" required></div>
+                <button type="submit" class="peligro">Anular</button>
+            </form>
+        </th:block>
+    </th:block>
+    <p><a th:href="@{/fichajes(empleado=${h.empleado.id})}">← Volver a los fichajes</a></p>
+</main>
+</body>
+</html>

@@ -106,7 +106,7 @@ public class FicharServicio {
 
         // Salida: tramo que cierra y total de la jornada de su entrada (RN-05, plan 7.5).
         List<FichajeVigente> conLaSalida = new ArrayList<>(anteriores);
-        conLaSalida.add(FichajesVigentes.vigente(guardado));
+        conLaSalida.add(FichajesVigentes.original(guardado));
         Optional<Jornada> jornada = calculadora.calcular(conLaSalida, zona, instante).stream()
                 .filter(dia -> dia.tramos().stream().anyMatch(tramo -> cierraCon(tramo, guardado)))
                 .findFirst();

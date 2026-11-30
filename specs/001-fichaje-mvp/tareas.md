@@ -73,9 +73,9 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | ✅ T-28 | Listado de fichajes: filtros, semana actual por defecto, totales, pendientes destacados y aviso de los pendientes fuera de las fechas (HU-05.4, D-24). | RF-12, RF-13, HU-05 | `FichajesControladorIT`: un tramo pendiente de hace meses sale en el aviso; al filtrar su día sale en el listado y no en el aviso; sin pendientes no hay aviso; los de otra empresa no salen (RN-11). Hecho el 30/11 (8 casos). | P1 |
 | T-29 | Exportación CSV: UTF-8 con BOM, `;`, columnas de P-10, apóstrofo ante `= + - @`. | RF-14, RN-17, RNF-11 | `ExportacionServicioTest` y abrirlo en Excel y LibreOffice (CE-05). | P1 |
 | T-30 | `AislamientoIT`: con las dos empresas, cada ruta del panel con identificadores de la otra da 404. | RN-11, RNF-01 | La propia prueba. | P1 |
-| T-31 | `HoraLocalAdmin` y `ValidadorCorreccion`. | RN-06, RN-10 | `HoraLocalAdminTest` (29/03 02:30 no existe; 25/10 02:30 se toma la primera) y `ValidadorCorreccionTest`. | P2 |
-| T-32 | `CorreccionServicio` + pantallas de corrección e historial del tramo, y añadir fichaje omitido. | RF-16, RF-17, RN-09 | `CorreccionServicioIT`: el fichaje original no cambia. | P2 |
-| T-33 | `CanalMensajeria` / `CanalTelegram`: aviso de corrección al empleado. | RF-18 | `CorreccionServicioIT` con el canal simulado. | P2 |
+| ✅ T-31 | `HoraLocalAdmin` y `ValidadorCorreccion`. | RN-06, RN-10 | `HoraLocalAdminTest` (29/03 02:30 no existe; 25/10 02:30 se toma la primera) y `ValidadorCorreccionTest`. Hecho el 30/11 (12 casos). | P2 |
+| ✅ T-32 | `CorreccionServicio` + pantallas de corrección e historial del tramo, y añadir fichaje omitido. | RF-16, RF-17, RN-09 | `CorreccionServicioIT`: el fichaje original no cambia. Hecho el 30/11 (9 casos, más 4 de `CorreccionesControladorIT` para las pantallas). Completa T-11: `FichajesVigentes` ya aplica las correcciones, también a las reglas del bot. | P2 |
+| ✅ T-33 | `CanalMensajeria` / `CanalTelegram`: aviso de corrección al empleado. | RF-18 | `CorreccionServicioIT` con el canal simulado y `CanalTelegramTest` (textos). El aviso sale solo si la corrección se ha guardado y un fallo al enviarlo no la deshace. Hecho el 30/11. | P2 |
 | T-34 | `/historial` (30 días, jornadas corregidas marcadas). | RF-19 | `BotTelegramTest`. | P2 |
 | T-35 | `AvisosTramosTarea`: aviso de tramo pendiente, una sola vez. | RF-20 | `AvisosTramosTareaIT`. | P2 |
 | T-36 | Registro de acciones del administrador y su pantalla. | RF-22 | `RegistroAccionesIT`. | P2 |
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 30/11/2026 | T-31 a T-33 hechas: correcciones con motivo e historial y aviso al empleado. RN-10 se comprueba sobre cómo quedarían los fichajes y se rechaza la corrección que añade un problema (D-25 del plan). `mvn verify` pasa con 77 pruebas unitarias y 111 de integración. |
 | 30/11/2026 | T-28 hecha: listado con filtros, totales, pendientes destacados y aviso de los pendientes fuera de las fechas (D-24). Un empleado de baja solo sale si tiene fichajes en esas fechas. |
 | 30/11/2026 | T-23 a T-27 (eran del 29/11, que no se trabajó): inicio de sesión, bloqueo, plantilla, empleados y código de vinculación. Al darse de baja, se anula el código pendiente del empleado. |
 | 26/11/2026 | T-22 en el PC con dos cuentas de Telegram: pasan las nueve pruebas de `pendiente.md`; el bloque 3 (bot) queda terminado. Corregido el doble punto del saludo cuando el nombre de la empresa acaba en punto, con una prueba nueva. MySQL 8.4 en podman, puerto 3307. `mvn verify` pasa con 136 pruebas. |

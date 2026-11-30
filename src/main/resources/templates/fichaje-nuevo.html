@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Añadir un fichaje')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('fichajes')}"></header>
+<main class="contenido">
+    <h1>Añadir un fichaje omitido</h1>
+    <form class="ficha" method="post" th:action="@{/fichajes}">
+        <div>
+            <label for="empleado">Empleado</label>
+            <select id="empleado" name="empleado" required>
+                <option th:each="f : ${empleados}" th:value="${f.empleado.id}" th:text="${f.nombreCompleto()}"
+                        th:selected="${f.empleado.id == empleadoElegido}">Ana López</option>
+            </select>
+        </div>
+        <div>
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo">
+                <option value="ENTRADA">Entrada</option>
+                <option value="SALIDA">Salida</option>
+            </select>
+        </div>
+        <div><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" required></div>
+        <div><label for="hora">Hora</label><input id="hora" name="hora" type="time" required></div>
+        <div><label for="motivo">Motivo</label><input id="motivo" name="motivo" type="text" maxlength="500" required></div>
+        <div class="acciones">
+            <button type="submit">Añadir</button>
+            <a th:href="@{/fichajes}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

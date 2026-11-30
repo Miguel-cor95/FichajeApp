@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -108,7 +109,14 @@ public class ConsultaHorasServicio {
             }
         }
         pendientesFuera.sort(Comparator.comparing(p -> p.tramo().entrada().instante()));
-        return Optional.of(new ListadoFichajes(desde, hasta, zona, bloques, pendientesFuera));
+        List<Long> enPantalla = bloques.stream()
+                .flatMap(b -> b.jornadas().stream())
+                .flatMap(j -> j.tramos().stream())
+                .flatMap(t -> Stream.concat(Stream.of(t.entrada().id()),
+                        t.salida().map(s -> s.id()).stream()))
+                .toList();
+        return Optional.of(new ListadoFichajes(desde, hasta, zona, bloques, pendientesFuera,
+                vigentes.corregidos(enPantalla)));
     }
 
     private List<Jornada> jornadas(long empleadoId, LocalDate primero, LocalDate ultimo, ZoneId zona,

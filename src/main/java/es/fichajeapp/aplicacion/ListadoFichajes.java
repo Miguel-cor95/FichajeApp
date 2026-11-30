@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Set;
 
 import es.fichajeapp.dominio.fichaje.EstadoTramo;
 import es.fichajeapp.dominio.fichaje.Jornada;
@@ -15,7 +16,13 @@ import es.fichajeapp.infraestructura.persistencia.EmpleadoEntidad;
  * jornadas entre dos fechas, y los tramos pendientes de salida que no se ven en pantalla.
  */
 public record ListadoFichajes(LocalDate desde, LocalDate hasta, ZoneId zona, List<Bloque> bloques,
-        List<Pendiente> pendientesFuera) {
+        List<Pendiente> pendientesFuera, Set<Long> corregidos) {
+
+    /** Si algún fichaje del tramo tiene correcciones: se marca «(corregido)» (RN-09). */
+    public boolean corregido(Tramo tramo) {
+        return corregidos.contains(tramo.entrada().id())
+                || tramo.salida().map(s -> corregidos.contains(s.id())).orElse(false);
+    }
 
     /** Las jornadas de un empleado que tienen algún tramo entre las dos fechas. */
     public record Bloque(EmpleadoEntidad empleado, List<Jornada> jornadas) {

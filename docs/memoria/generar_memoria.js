@@ -390,7 +390,7 @@ const contenido = [
   p("Tengo previstos dos niveles de pruebas:"),
   bullet("Pruebas unitarias con JUnit 5 de las reglas de negocio del apartado 4.5."),
   bullet("Pruebas de integración con Spring Boot Test contra un MySQL real, incluida la de aislamiento entre dos empresas ficticias."),
-  p("Ejecuto todas las pruebas con la zona horaria del PC puesta en Europe/Madrid, para asegurarme de que lo que se guarda y se calcula no depende de ella. Las pruebas que fijan una hora (una medianoche, un cambio de hora, las 16 horas de un tramo olvidado) no esperan: le paso a la aplicación un reloj fijo. A 26/11/2026 llevo 135 pruebas, y todas pasan:"),
+  p("Ejecuto todas las pruebas con la zona horaria del PC puesta en Europe/Madrid, para asegurarme de que lo que se guarda y se calcula no depende de ella. Las pruebas que fijan una hora (una medianoche, un cambio de hora, las 16 horas de un tramo olvidado) no esperan: le paso a la aplicación un reloj fijo. A 30/11/2026 llevo 188 pruebas, y todas pasan:"),
   table(["Prueba", "Qué comprueba", "Casos", "Resultado"], [
     ["FichajeAppApplicationIT", "La aplicación arranca con el perfil de pruebas, se conecta a MySQL y aplica las migraciones, sin necesitar el token de Telegram.", "1", "Supera"],
     ["PermisosBaseDatosIT", "El usuario de MySQL de la aplicación no puede modificar fichajes ni correcciones, no puede borrar en ninguna de las 11 tablas y no puede crear empresas ni cambiar la estructura de las tablas.", "16", "Supera"],
@@ -405,8 +405,13 @@ const contenido = [
     ["InterpreteMensajesTest", "Los comandos, las palabras de los botones (con mayúsculas o espacios) y los códigos se entienden; cualquier otra frase no, porque no hay lenguaje natural.", "21", "Supera"],
     ["BotTelegramIT", "Una prueba por cada respuesta del bot: vincular, código no válido, demasiados intentos, cuenta desvinculada, grupo, cada caso de fichar, /hoy, /semana y la ayuda. Comprueba el texto exacto que recibiría el empleado.", "21", "Supera"],
     ["BucleSondeoTest", "Confirma a Telegram solo lo que se ha guardado; si MySQL falla, no se salta el mensaje y espera cada vez más (de 1 a 30 segundos); ante un fallo del código responde al empleado y sigue; si no puede responder, lo intenta tres veces sin deshacer el fichaje; con un token incorrecto el bot se para.", "11", "Supera"],
+    ["InicioSesionIT", "Sin sesión todo lleva al inicio de sesión; el error no dice si falla el usuario o la contraseña; con 5 fallos seguidos la cuenta queda bloqueada 15 minutos, aunque luego se ponga la contraseña buena; un formulario sin token CSRF se rechaza; cerrar sesión es un POST.", "7", "Supera"],
+    ["EmpleadosControladorIT", "Alta, edición y baja de empleados (sin borrado); el código de vinculación se ve una sola vez, con su caducidad y el enlace al bot, y generar otro anula el anterior; desvincular pide confirmación; un empleado de otra empresa da 404.", "9", "Supera"],
+    ["FichajesControladorIT", "El listado abre en la semana actual con el total de cada empleado; filtra por empleado y fechas; un turno de noche sale en el día de entrada; un tramo pendiente sale destacado, y si es de otras fechas, en el aviso de arriba.", "8", "Supera"],
+    ["HoraLocalAdminTest y ValidadorCorreccionTest", "Al corregir, las 02:30 del 29/03 no existen y se rechazan, y las del 25/10 se toman como la primera con un aviso; una corrección sin motivo, en el futuro o que deja una salida sin entrada o dos tramos solapados se rechaza.", "12", "Supera"],
+    ["CorreccionServicioIT y CorreccionesControladorIT", "Añadir la salida a un tramo pendiente, cambiar una hora y anular una entrada, con su historial (autor, antes, después y motivo); el fichaje original no cambia; el empleado recibe el aviso; el bot ya tiene en cuenta las correcciones.", "13", "Supera"],
   ], [2300, CONTENT_W - 2300 - 900 - 1100, 900, 1100]),
-  tcap("Pruebas ejecutadas a 26/11/2026."),
+  tcap("Pruebas ejecutadas a 30/11/2026."),
   p("El 26/11 tenía en la planificación un punto de control: si los fichajes no se guardaban ya en la base de datos con sus pruebas, recortaba el panel. Lo alcancé ese mismo día, así que mantengo el alcance previsto."),
   pending("Añadir las pruebas de las reglas de negocio, del bot y del panel según las vaya haciendo."),
 
@@ -579,6 +584,13 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   p("BotTelegram no envía la respuesta: la devuelve. Primero se guarda todo en una transacción (el fichaje y el mensaje como atendido) y después se envía. Si el envío falla, el fichaje ya está guardado y no se pierde."),
   p("De pedir los mensajes y enviar las respuestas se encarga BucleSondeo, un hilo que arranca con la aplicación. Pide los mensajes a Telegram, los atiende de uno en uno y en orden, y solo le confirma a Telegram un mensaje cuando ya está guardado. Si MySQL está parado, no avanza: espera, cada vez un poco más, y lo vuelve a intentar, y mientras tanto el mensaje sigue guardado en Telegram. Si el fallo es del propio código, reintentar no serviría, así que responde al empleado que no se ha podido registrar y pasa al siguiente."),
   pending("Añadir capturas del bot en el móvil cuando haga la prueba con el token real (T-22)."),
+
+  h2("10.5. Panel del administrador"),
+  p("El panel lo he hecho con Spring MVC y Thymeleaf, sin JavaScript. Todo pide haber iniciado sesión, salvo la propia página de entrada y la hoja de estilos. Los formularios llevan el token CSRF de Spring Security y la sesión caduca a los 30 minutos sin actividad. Si alguien falla la contraseña cinco veces seguidas, la cuenta queda bloqueada quince minutos, y el mensaje de error es siempre el mismo, para no dar pistas de qué ha fallado."),
+  p("Cada administrador lleva su empresa en la sesión, y todas las consultas la usan para filtrar. Si alguien cambia a mano el número de un empleado en la dirección y ese empleado es de otra empresa, la respuesta es la misma que si no existiera: un 404."),
+  p("El código de vinculación solo se ve una vez, en la página que sale justo después de generarlo, porque en la base de datos solo guardo su hash. Junto al código sale un enlace directo al bot que lo lleva incluido, así el empleado solo tiene que pulsar «Iniciar»."),
+  p("Las correcciones no tocan el fichaje original: se guardan aparte, con su autor, su motivo y el valor anterior y el nuevo, y la hora que cuenta se calcula a partir de ellas. Antes de guardar compruebo cómo quedarían los fichajes del empleado: si una corrección deja una salida sin entrada o dos tramos solapados, la rechazo y explico por qué. Solo rechazo la que añade un problema, no la que deja uno que ya estaba, porque del bot pueden venir varios tramos sin salida seguidos y hay que poder arreglarlos de uno en uno. Cuando la corrección se ha guardado, el bot avisa al empleado con la hora anterior, la nueva y el motivo."),
+  pending("Añadir capturas del panel: listado de fichajes con el aviso de tramos pendientes, ficha del empleado con el código y la corrección de un tramo."),
 
   // 11-12
   h1("11. Resultados"),

@@ -10,6 +10,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
+import es.fichajeapp.infraestructura.persistencia.VinculacionRepositorio;
+
 /**
  * El bot solo arranca con {@code fichajeapp.telegram.habilitado=true} (D-03): en las
  * pruebas y en la nube no hace falta el token.
@@ -28,6 +30,12 @@ public class TelegramConfig {
         // Mayor que la espera del long polling, para no confundir una espera normal con un fallo.
         fabrica.setReadTimeout(tiempoLectura);
         return new ClienteTelegram(RestClient.builder().requestFactory(fabrica), URL_API, token);
+    }
+
+    /** Avisos al empleado cuando se corrige uno de sus fichajes (RF-18). */
+    @Bean
+    CanalTelegram canalTelegram(ClienteTelegram cliente, VinculacionRepositorio vinculaciones) {
+        return new CanalTelegram(cliente, vinculaciones);
     }
 
     @Bean

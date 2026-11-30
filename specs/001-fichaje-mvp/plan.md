@@ -30,6 +30,7 @@
 | D-22 | **Las entidades JPA se relacionan por id** (`empresaId`, `empleadoId`), sin `@ManyToOne`. `FichajeEntidad`, `CorreccionEntidad` y las tablas de registro llevan `@Immutable`. Decidido el 24/11 al implementar T-05. | Con `open-in-view: false` no hay errores de carga perezosa; el filtro por empresa queda explícito en cada consulta (RN-11); Hibernate nunca genera un `UPDATE` sobre un fichaje. | Const. II, III, VII |
 | D-23 | **Al fichar, las reglas miran los fichajes del último medio año (183 días).** Un tramo pendiente de salida más antiguo ya no se recuerda en el bot, pero sigue guardado (RN-15) y el administrador lo ve en el panel (RF-12, RF-13). Decidido el 26/11 al implementar T-12; el alumno cambió el plazo de 31 días a medio año el mismo día. | El aviso al empleado ayuda a completar el registro diario de jornada (art. 34.9 ET), así que se mantiene mucho tiempo; medio año cubre de sobra vacaciones y bajas largas. La ley no fija cuánto hay que avisar y no se borra nada. | RN-04 |
 | D-24 | **El aviso de tramos pendientes del panel (HU-05.4) se calcula con todos los fichajes de la empresa**, sin ventana de fechas, en `ConsultaHorasServicio`. Decidido el 26/11. | Con el estado vigente calculado (D-06), un tramo pendiente no se puede buscar con una consulta SQL sencilla. Con los volúmenes de una pyme (unos 500 fichajes por empleado y año) cargarlo todo es rápido; si creciera, se guardaría aparte la última entrada abierta de cada empleado (línea futura). | RF-13, P-17 |
+| D-25 | **Una corrección se rechaza si añade un incumplimiento de RN-10**, no si deja uno que ya había. Decidido el 30/11 al implementar T-31. | Del bot pueden venir tramos pendientes seguidos de otra entrada (RN-04). Si se exigiera que todo quedara perfecto, no se podría corregir el primero sin corregir antes todos los demás. | RN-10, RN-04 |
 
 ## 2. Arquitectura
 
@@ -710,6 +711,7 @@ primera 02:30 del 25/10») salen junto al campo.
 | 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |
 | 24/11/2026 | Al implementar T-03 y T-04: los permisos de D-07 se reparten entre `db/crear-usuarios.sql` y la migración `V2__permisos_aplicacion.sql`. |
 | 24/11/2026 | D-22: entidades relacionadas por id e inmutables donde corresponde (T-05). |
+| 30/11/2026 | Al implementar T-23 a T-33: `AdministradorDetalles` lleva la empresa y su zona horaria; el puerto `CanalMensajeria` recibe un `AvisoCorreccion` y el texto lo redacta `CanalTelegram`; D-25. |
 | 26/11/2026 | Al implementar T-14 a T-21: `BotTelegram.procesar` guarda en una transacción y devuelve la respuesta (`MensajeSaliente`); `BucleSondeo` la envía, de modo que un fallo al enviar no deshace lo guardado (2.5). |
 | 26/11/2026 | D-24 y aviso de tramos pendientes en el listado de fichajes (HU-05.4, P-17 de la especificación), aprobado por el alumno. |
 | 26/11/2026 | Al implementar T-11 a T-13: D-23 (ventana de medio año para las reglas, primero 31 días); `FichajesVigentes` y `ResultadoFichar` en `aplicacion`. `MensajesDuplicados` anota con `persist`, no con `save`. |

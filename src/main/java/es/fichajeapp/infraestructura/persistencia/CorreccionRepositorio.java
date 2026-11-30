@@ -8,5 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface CorreccionRepositorio extends JpaRepository<CorreccionEntidad, Long> {
 
     /** Correcciones de varios fichajes, en el orden en que se hicieron (plan 3.3). */
-    List<CorreccionEntidad> findByFichajeIdInOrderByRealizadaEnAsc(Collection<Long> fichajeIds);
+    List<CorreccionEntidad> findByFichajeIdInOrderByRealizadaEnAscIdAsc(Collection<Long> fichajeIds);
 }
