@@ -14,7 +14,7 @@ especificación, no contra lo que se recuerde de una conversación.
 | 2. Aclaraciones | Apartado 11 de la especificación | ✅ 13 decisiones cerradas el 21/11 |
 | 3. Plan técnico (cómo) | [`001-fichaje-mvp/plan.md`](001-fichaje-mvp/plan.md) | ✅ Aprobado: apartados 1–6 el 22/11, bot y panel (7–8) el 24/11 |
 | 4. Tareas | [`001-fichaje-mvp/tareas.md`](001-fichaje-mvp/tareas.md) (se vuelcan a GitHub Projects) | ✅ Aprobado el 24/11 |
-| 5. Implementación | Código | En curso. Núcleo, bot (T-01 a T-22) y panel hasta las correcciones (T-23 a T-28 y T-31 a T-33) hechos a 30/11. Faltan T-29 (CSV), T-30 (aislamiento) y las P2 T-34 a T-36. |
+| 5. Implementación | Código | Casi terminada a 30/11: todas las tareas P1 (T-01 a T-30) y las P2 de correcciones (T-31 a T-33). Quedan las P2 T-34 a T-36 hasta la congelación del 01/12. |
 
 ## Relación con la planificación
 

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Exportar')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('exportar')}"></header>
+<main class="contenido">
+    <h1>Exportar los registros</h1>
+    <p>Descarga un CSV con una fila por tramo: empleado, fecha, entrada, salida, duración, estado y si se ha corregido.
+        Se abre en Excel y en LibreOffice.</p>
+    <form class="filtros" method="get" th:action="@{/exportar/csv}">
+        <div>
+            <label for="empleado">Empleado</label>
+            <select id="empleado" name="empleado">
+                <option value="">Todos</option>
+                <option th:each="f : ${empleados}" th:value="${f.empleado.id}" th:text="${f.nombreCompleto()}">Ana López</option>
+            </select>
+        </div>
+        <div>
+            <label for="desde">Desde</label>
+            <input id="desde" name="desde" type="date" th:value="${desde}" required>
+        </div>
+        <div>
+            <label for="hasta">Hasta</label>
+            <input id="hasta" name="hasta" type="date" th:value="${hasta}" required>
+        </div>
+        <button type="submit">Descargar CSV</button>
+    </form>
+</main>
+</body>
+</html>

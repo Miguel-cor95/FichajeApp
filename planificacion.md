@@ -106,8 +106,8 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Exportación a CSV por fechas | 10. Módulos |
-| Aislamiento por empresa en todas las consultas | 10. Seguridad |
+| ✅ Exportación a CSV por fechas — T-29, adelantado al 30/11 | 10. Módulos |
+| ✅ Aislamiento por empresa en todas las consultas — T-30, adelantado al 30/11 | 10. Seguridad |
 | **Fin del código nuevo: a partir de aquí solo se corrigen errores** | — |
 
 ### Miércoles 02/12 — Fase 4: Pruebas · Fase 6: Despliegue

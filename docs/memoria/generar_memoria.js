@@ -390,7 +390,7 @@ const contenido = [
   p("Tengo previstos dos niveles de pruebas:"),
   bullet("Pruebas unitarias con JUnit 5 de las reglas de negocio del apartado 4.5."),
   bullet("Pruebas de integración con Spring Boot Test contra un MySQL real, incluida la de aislamiento entre dos empresas ficticias."),
-  p("Ejecuto todas las pruebas con la zona horaria del PC puesta en Europe/Madrid, para asegurarme de que lo que se guarda y se calcula no depende de ella. Las pruebas que fijan una hora (una medianoche, un cambio de hora, las 16 horas de un tramo olvidado) no esperan: le paso a la aplicación un reloj fijo. A 30/11/2026 llevo 188 pruebas, y todas pasan:"),
+  p("Ejecuto todas las pruebas con la zona horaria del PC puesta en Europe/Madrid, para asegurarme de que lo que se guarda y se calcula no depende de ella. Las pruebas que fijan una hora (una medianoche, un cambio de hora, las 16 horas de un tramo olvidado) no esperan: le paso a la aplicación un reloj fijo. A 30/11/2026 llevo 198 pruebas, y todas pasan:"),
   table(["Prueba", "Qué comprueba", "Casos", "Resultado"], [
     ["FichajeAppApplicationIT", "La aplicación arranca con el perfil de pruebas, se conecta a MySQL y aplica las migraciones, sin necesitar el token de Telegram.", "1", "Supera"],
     ["PermisosBaseDatosIT", "El usuario de MySQL de la aplicación no puede modificar fichajes ni correcciones, no puede borrar en ninguna de las 11 tablas y no puede crear empresas ni cambiar la estructura de las tablas.", "16", "Supera"],
@@ -410,6 +410,8 @@ const contenido = [
     ["FichajesControladorIT", "El listado abre en la semana actual con el total de cada empleado; filtra por empleado y fechas; un turno de noche sale en el día de entrada; un tramo pendiente sale destacado, y si es de otras fechas, en el aviso de arriba.", "8", "Supera"],
     ["HoraLocalAdminTest y ValidadorCorreccionTest", "Al corregir, las 02:30 del 29/03 no existen y se rechazan, y las del 25/10 se toman como la primera con un aviso; una corrección sin motivo, en el futuro o que deja una salida sin entrada o dos tramos solapados se rechaza.", "12", "Supera"],
     ["CorreccionServicioIT y CorreccionesControladorIT", "Añadir la salida a un tramo pendiente, cambiar una hora y anular una entrada, con su historial (autor, antes, después y motivo); el fichaje original no cambia; el empleado recibe el aviso; el bot ya tiene en cuenta las correcciones.", "13", "Supera"],
+    ["ExportacionServicioTest y ExportacionControladorIT", "El CSV lleva una fila por tramo con empleado, fecha, entrada, salida, duración, estado y si está corregido; va en UTF-8 con BOM y separado por punto y coma; un valor que empieza por = se exporta con un apóstrofo delante para que la hoja de cálculo no lo ejecute.", "7", "Supera"],
+    ["AislamientoIT", "Con dos empresas, el administrador de una no ve nada de la otra en ninguna pantalla ni en el CSV, y las 15 rutas del panel con identificadores de la otra empresa dan 404 sin cambiar nada.", "3", "Supera"],
   ], [2300, CONTENT_W - 2300 - 900 - 1100, 900, 1100]),
   tcap("Pruebas ejecutadas a 30/11/2026."),
   p("El 26/11 tenía en la planificación un punto de control: si los fichajes no se guardaban ya en la base de datos con sus pruebas, recortaba el panel. Lo alcancé ese mismo día, así que mantengo el alcance previsto."),
@@ -590,6 +592,7 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   p("Cada administrador lleva su empresa en la sesión, y todas las consultas la usan para filtrar. Si alguien cambia a mano el número de un empleado en la dirección y ese empleado es de otra empresa, la respuesta es la misma que si no existiera: un 404."),
   p("El código de vinculación solo se ve una vez, en la página que sale justo después de generarlo, porque en la base de datos solo guardo su hash. Junto al código sale un enlace directo al bot que lo lleva incluido, así el empleado solo tiene que pulsar «Iniciar»."),
   p("Las correcciones no tocan el fichaje original: se guardan aparte, con su autor, su motivo y el valor anterior y el nuevo, y la hora que cuenta se calcula a partir de ellas. Antes de guardar compruebo cómo quedarían los fichajes del empleado: si una corrección deja una salida sin entrada o dos tramos solapados, la rechazo y explico por qué. Solo rechazo la que añade un problema, no la que deja uno que ya estaba, porque del bot pueden venir varios tramos sin salida seguidos y hay que poder arreglarlos de uno en uno. Cuando la corrección se ha guardado, el bot avisa al empleado con la hora anterior, la nueva y el motivo."),
+  p("La exportación a CSV sale de la misma consulta que el listado, así que los totales coinciden. La genero en UTF-8 con BOM y separada por punto y coma, porque es lo que necesitan Excel y LibreOffice en español para abrirla bien a la primera. Si un nombre empieza por =, +, - o @, le pongo un apóstrofo delante: si no, la hoja de cálculo podría tomarlo como una fórmula y ejecutarla."),
   pending("Añadir capturas del panel: listado de fichajes con el aviso de tramos pendientes, ficha del empleado con el código y la corrección de un tramo."),
 
   // 11-12

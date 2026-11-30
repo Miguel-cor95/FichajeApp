@@ -20,6 +20,7 @@
     <nav class="menu">
         <a th:href="@{/fichajes}" th:classappend="${seccion == 'fichajes'} ? 'activo'">Fichajes</a>
         <a th:href="@{/empleados}" th:classappend="${seccion == 'empleados'} ? 'activo'">Empleados</a>
+        <a th:href="@{/exportar}" th:classappend="${seccion == 'exportar'} ? 'activo'">Exportar</a>
     </nav>
     <p class="aviso-ok" th:if="${mensaje}" th:text="${mensaje}" role="status">Empleado dado de alta.</p>
     <p class="aviso-error" th:if="${error}" th:text="${error}" role="alert">No se ha podido hacer.</p>
