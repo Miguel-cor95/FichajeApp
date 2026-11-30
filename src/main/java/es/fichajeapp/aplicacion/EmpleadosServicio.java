@@ -26,13 +26,15 @@ public class EmpleadosServicio {
     private final EmpleadoRepositorio empleados;
     private final VinculacionRepositorio vinculaciones;
     private final CodigoVinculacionRepositorio codigos;
+    private final RegistroAccionesServicio registro;
     private final Clock reloj;
 
     public EmpleadosServicio(EmpleadoRepositorio empleados, VinculacionRepositorio vinculaciones,
-            CodigoVinculacionRepositorio codigos, Clock reloj) {
+            CodigoVinculacionRepositorio codigos, RegistroAccionesServicio registro, Clock reloj) {
         this.empleados = empleados;
         this.vinculaciones = vinculaciones;
         this.codigos = codigos;
+        this.registro = registro;
         this.reloj = reloj;
     }
 
@@ -50,20 +52,23 @@ public class EmpleadosServicio {
 
     /** HU-04.2: el empleado nuevo queda activo y sin vincular. */
     @Transactional
-    public long alta(long empresaId, DatosEmpleado datos) {
+    public long alta(long empresaId, long administradorId, DatosEmpleado datos) {
         comprobarIdentificador(empresaId, null, datos.identificadorInterno());
-        return empleados.save(new EmpleadoEntidad(empresaId, datos.nombre(), datos.apellidos(),
+        long id = empleados.save(new EmpleadoEntidad(empresaId, datos.nombre(), datos.apellidos(),
                 datos.identificadorInterno(), reloj.instant())).getId();
+        registro.sobreEmpleado(administradorId, RegistroAccionesServicio.Accion.ALTA, id);
+        return id;
     }
 
     @Transactional
-    public boolean editar(long empresaId, long empleadoId, DatosEmpleado datos) {
+    public boolean editar(long empresaId, long administradorId, long empleadoId, DatosEmpleado datos) {
         Optional<EmpleadoEntidad> empleado = empleados.findByIdAndEmpresaId(empleadoId, empresaId);
         if (empleado.isEmpty()) {
             return false;
         }
         comprobarIdentificador(empresaId, empleadoId, datos.identificadorInterno());
         empleado.get().editar(datos.nombre(), datos.apellidos(), datos.identificadorInterno());
+        registro.sobreEmpleado(administradorId, RegistroAccionesServicio.Accion.EDICION, empleadoId);
         return true;
     }
 
@@ -72,7 +77,7 @@ public class EmpleadosServicio {
      * deja de valer. La cuenta sigue vinculada para que pueda consultar sus horas (P-16).
      */
     @Transactional
-    public boolean darDeBaja(long empresaId, long empleadoId) {
+    public boolean darDeBaja(long empresaId, long administradorId, long empleadoId) {
         Optional<EmpleadoEntidad> empleado = empleados.findByIdAndEmpresaId(empleadoId, empresaId);
         if (empleado.isEmpty()) {
             return false;
@@ -83,6 +88,7 @@ public class EmpleadosServicio {
         Instant ahora = reloj.instant();
         empleado.get().darDeBaja(ahora);
         codigos.findByEmpleadoIdAndUsadoEnIsNullAndAnuladoEnIsNull(empleadoId).forEach(c -> c.anular(ahora));
+        registro.sobreEmpleado(administradorId, RegistroAccionesServicio.Accion.BAJA, empleadoId);
         return true;
     }
 

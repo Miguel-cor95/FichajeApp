@@ -76,9 +76,9 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | ✅ T-31 | `HoraLocalAdmin` y `ValidadorCorreccion`. | RN-06, RN-10 | `HoraLocalAdminTest` (29/03 02:30 no existe; 25/10 02:30 se toma la primera) y `ValidadorCorreccionTest`. Hecho el 30/11 (12 casos). | P2 |
 | ✅ T-32 | `CorreccionServicio` + pantallas de corrección e historial del tramo, y añadir fichaje omitido. | RF-16, RF-17, RN-09 | `CorreccionServicioIT`: el fichaje original no cambia. Hecho el 30/11 (9 casos, más 4 de `CorreccionesControladorIT` para las pantallas). Completa T-11: `FichajesVigentes` ya aplica las correcciones, también a las reglas del bot. | P2 |
 | ✅ T-33 | `CanalMensajeria` / `CanalTelegram`: aviso de corrección al empleado. | RF-18 | `CorreccionServicioIT` con el canal simulado y `CanalTelegramTest` (textos). El aviso sale solo si la corrección se ha guardado y un fallo al enviarlo no la deshace. Hecho el 30/11. | P2 |
-| T-34 | `/historial` (30 días, jornadas corregidas marcadas). | RF-19 | `BotTelegramTest`. | P2 |
-| T-35 | `AvisosTramosTarea`: aviso de tramo pendiente, una sola vez. | RF-20 | `AvisosTramosTareaIT`. | P2 |
-| T-36 | Registro de acciones del administrador y su pantalla. | RF-22 | `RegistroAccionesIT`. | P2 |
+| ✅ T-34 | `/historial` (30 días, jornadas corregidas marcadas). | RF-19 | `BotTelegramIT` (2 casos) e `InterpreteMensajesTest`. Hecho el 30/11, adelantado. Solo salen los días con fichajes, para que no sea una lista de guiones. | P2 |
+| ✅ T-35 | `AvisosTramosTarea`: aviso de tramo pendiente, una sola vez. | RF-20 | `AvisosTramosTareaIT` (5 casos) y `CanalTelegramTest`. Hecho el 30/11, adelantado. Cada 5 minutos, solo con el bot encendido, y solo de tramos con la entrada en las últimas 48 horas (D-26). | P2 |
+| ✅ T-36 | Registro de acciones del administrador y su pantalla. | RF-22 | `RegistroAccionesIT` (3 casos). Hecho el 30/11, adelantado. Se anota en la misma transacción que la acción; las correcciones ya llevan su autor y no se repiten aquí. | P2 |
 | — | **Congelación del código 01/12:** a partir de aquí solo se corrigen errores. | — | — | — |
 
 ## Bloque 5 · Pruebas finales y entrega (02/12 – 03/12)
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 30/11/2026 | T-34 a T-36 adelantadas: bloque 4 terminado, código completo antes de la congelación del 01/12. `mvn verify` pasa con 81 pruebas unitarias y 128 de integración. |
 | 30/11/2026 | T-29 y T-30 adelantadas (eran del 01/12): exportación CSV y prueba de aislamiento. Bloque 4 terminado salvo las P2 T-34 a T-36. `mvn verify` pasa con 80 pruebas unitarias y 118 de integración. |
 | 30/11/2026 | T-31 a T-33 hechas: correcciones con motivo e historial y aviso al empleado. RN-10 se comprueba sobre cómo quedarían los fichajes y se rechaza la corrección que añade un problema (D-25 del plan). `mvn verify` pasa con 77 pruebas unitarias y 111 de integración. |
 | 30/11/2026 | T-28 hecha: listado con filtros, totales, pendientes destacados y aviso de los pendientes fuera de las fechas (D-24). Un empleado de baja solo sale si tiene fichajes en esas fechas. |

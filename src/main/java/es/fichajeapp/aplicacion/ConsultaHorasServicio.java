@@ -12,6 +12,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -39,6 +40,9 @@ public class ConsultaHorasServicio {
     private final Clock reloj;
     private final CalculadoraJornadas calculadora = new CalculadoraJornadas();
 
+    /** Lo que alcanza /historial (P-09). */
+    static final int DIAS_HISTORIAL = 30;
+
     public ConsultaHorasServicio(EmpleadoRepositorio empleados, EmpresaRepositorio empresas,
             FichajesVigentes vigentes, Clock reloj) {
         this.empleados = empleados;
@@ -53,7 +57,7 @@ public class ConsultaHorasServicio {
         Instant ahora = reloj.instant();
         ZoneId zona = zonaDe(empleadoId);
         LocalDate hoy = ahora.atZone(zona).toLocalDate();
-        return new Consulta(jornadas(empleadoId, hoy, hoy, zona, ahora), ahora, zona);
+        return new Consulta(jornadas(empleadoId, hoy, hoy, zona, ahora), ahora, zona, Set.of());
     }
 
     /** Las siete jornadas de la semana actual, de lunes a domingo. */
@@ -62,7 +66,23 @@ public class ConsultaHorasServicio {
         Instant ahora = reloj.instant();
         ZoneId zona = zonaDe(empleadoId);
         LocalDate lunes = ahora.atZone(zona).toLocalDate().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-        return new Consulta(jornadas(empleadoId, lunes, lunes.plusDays(6), zona, ahora), ahora, zona);
+        return new Consulta(jornadas(empleadoId, lunes, lunes.plusDays(6), zona, ahora), ahora, zona, Set.of());
+    }
+
+    /**
+     * Las jornadas de los últimos 30 días, hoy incluido (RF-19, P-09), con los fichajes
+     * corregidos para marcarlas (HU-08.2).
+     */
+    @Transactional(readOnly = true)
+    public Consulta historial(long empleadoId) {
+        Instant ahora = reloj.instant();
+        ZoneId zona = zonaDe(empleadoId);
+        LocalDate hoy = ahora.atZone(zona).toLocalDate();
+        List<Jornada> dias = jornadas(empleadoId, hoy.minusDays(DIAS_HISTORIAL - 1), hoy, zona, ahora);
+        List<Long> ids = dias.stream().flatMap(j -> j.tramos().stream())
+                .flatMap(t -> Stream.concat(Stream.of(t.entrada().id()), t.salida().map(s -> s.id()).stream()))
+                .toList();
+        return new Consulta(dias, ahora, zona, vigentes.corregidos(ids));
     }
 
     /** Lunes de la semana actual en la zona de la empresa: el listado abre en esa semana (HU-05.1). */
@@ -140,8 +160,15 @@ public class ConsultaHorasServicio {
      * Resultado de una consulta: una jornada por día, aunque esté vacía.
      *
      * @param referencia hasta dónde suma un tramo en curso («provisional, hasta las 16:12»)
+     * @param corregidos fichajes con alguna corrección (solo en /historial)
      */
-    public record Consulta(List<Jornada> jornadas, Instant referencia, ZoneId zonaEmpresa) {
+    public record Consulta(List<Jornada> jornadas, Instant referencia, ZoneId zonaEmpresa, Set<Long> corregidos) {
+
+        /** Si algún fichaje de la jornada se ha corregido (HU-08.2). */
+        public boolean corregida(Jornada jornada) {
+            return jornada.tramos().stream().anyMatch(t -> corregidos.contains(t.entrada().id())
+                    || t.salida().map(s -> corregidos.contains(s.id())).orElse(false));
+        }
 
         public Duration total() {
             return jornadas.stream().map(Jornada::total).reduce(Duration.ZERO, Duration::plus);

@@ -61,7 +61,7 @@ public class EmpleadosControlador {
             return "empleados/formulario";
         }
         try {
-            long id = empleados.alta(admin.empresaId(), formulario.datos());
+            long id = empleados.alta(admin.empresaId(), admin.id(), formulario.datos());
             redireccion.addFlashAttribute("mensaje", "Empleado dado de alta.");
             return "redirect:/empleados/" + id;
         } catch (OperacionNoPermitida e) {
@@ -94,7 +94,7 @@ public class EmpleadosControlador {
             return "empleados/formulario";
         }
         try {
-            empleados.editar(admin.empresaId(), id, formulario.datos());
+            empleados.editar(admin.empresaId(), admin.id(), id, formulario.datos());
         } catch (OperacionNoPermitida e) {
             errores.rejectValue("identificadorInterno", "repetido", e.getMessage());
             model.addAttribute("ficha", ficha);
@@ -168,7 +168,7 @@ public class EmpleadosControlador {
     public String baja(@AuthenticationPrincipal AdministradorDetalles admin, @PathVariable long id,
             RedirectAttributes redireccion) {
         try {
-            if (!empleados.darDeBaja(admin.empresaId(), id)) {
+            if (!empleados.darDeBaja(admin.empresaId(), admin.id(), id)) {
                 throw new NoEncontrado();
             }
             redireccion.addFlashAttribute("mensaje", "Empleado dado de baja. Ya no puede fichar y sus datos se conservan.");

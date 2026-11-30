@@ -21,6 +21,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 
 import es.fichajeapp.aplicacion.puertos.AvisoCorreccion;
+import es.fichajeapp.aplicacion.puertos.AvisoTramoPendiente;
 import es.fichajeapp.aplicacion.puertos.CanalMensajeria;
 import es.fichajeapp.dominio.correccion.TipoCorreccion;
 import es.fichajeapp.dominio.fichaje.EstadoTramo;
@@ -57,7 +58,16 @@ class CorreccionServicioIT {
 
         @Bean
         CanalMensajeria canalSimulado() {
-            return AVISOS::add;
+            return new CanalMensajeria() {
+                @Override
+                public void avisarCorreccion(AvisoCorreccion aviso) {
+                    AVISOS.add(aviso);
+                }
+
+                @Override
+                public void avisarTramoPendiente(AvisoTramoPendiente aviso) {
+                }
+            };
         }
     }
 

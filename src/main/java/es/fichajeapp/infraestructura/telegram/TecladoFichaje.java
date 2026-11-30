@@ -15,12 +15,12 @@ public final class TecladoFichaje {
 
     public static final Teclado QUITAR = new Teclado.Quitar(true);
 
-    /** /historial se añade con T-34 (P2). */
     public static final List<Comando> COMANDOS = List.of(
             new Comando("entrada", "Fichar la entrada"),
             new Comando("salida", "Fichar la salida"),
             new Comando("hoy", "Tus horas de hoy"),
             new Comando("semana", "Tus horas de esta semana"),
+            new Comando("historial", "Tus jornadas de los últimos 30 días"),
             new Comando("ayuda", "Qué puedo hacer"));
 
     private TecladoFichaje() {

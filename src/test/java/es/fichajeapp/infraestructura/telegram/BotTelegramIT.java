@@ -47,6 +47,7 @@ class BotTelegramIT {
     @Autowired VinculacionRepositorio vinculaciones;
     @Autowired CodigoVinculacionRepositorio codigos;
     @Autowired FichajeRepositorio fichajes;
+    @Autowired es.fichajeapp.aplicacion.CorreccionServicio correcciones;
 
     long adminId;
     EmpleadoEntidad ana;
@@ -308,6 +309,32 @@ class BotTelegramIT {
     void unaPegatinaNoSeEntiende() {
         vincularAna();
         assertThat(respuesta(privado(ANA, null)).texto()).isEqualTo(BotTelegram.NO_ENTENDIDO);
+    }
+
+    @Test
+    void historialConLosDiasConFichajesYLosCorregidosMarcados() { // HU-08.2, RF-19
+        vincularAna();
+        respuesta(privado(ANA, "Entrada", "2026-10-20T07:00:00Z"));   // hace más de 30 días: no sale
+        respuesta(privado(ANA, "Salida", "2026-10-20T15:00:00Z"));
+        respuesta(privado(ANA, "Entrada", "2026-11-23T07:05:00Z"));   // lun 08:05, pendiente
+        respuesta(privado(ANA, "Entrada", "2026-11-24T07:00:00Z"));   // mar 08:00
+        respuesta(privado(ANA, "Salida", "2026-11-24T14:10:00Z"));    // mar 15:10
+        long salidaMartes = fichajes.findAll().stream().mapToLong(f -> f.getId()).max().orElseThrow();
+        correcciones.cambiarHora(ana.getEmpresaId(), adminId, salidaMartes, java.time.LocalDate.parse("2026-11-24"),
+                java.time.LocalTime.parse("16:10"), "Salió más tarde");
+
+        assertThat(respuesta(privado(ANA, "/historial")).texto()).isEqualTo("""
+                Últimos 30 días, del lun 26/10 al mar 24/11
+                lun 23/11   0 h 00 min (pendiente de salida)
+                mar 24/11   8 h 10 min (corregido)
+                Total: 8 h 10 min""");
+    }
+
+    @Test
+    void historialSinFichajes() {
+        vincularAna();
+        assertThat(respuesta(privado(ANA, "/historial")).texto())
+                .isEqualTo("Últimos 30 días, del lun 26/10 al mar 24/11\nNo tienes fichajes en estos días.");
     }
 
     // --- Ayudas de la prueba ---

@@ -27,6 +27,7 @@ class InterpreteMensajesTest {
         assertThat(interprete.interpretar("Semana")).isEqualTo(new Orden.Semana());
         assertThat(interprete.interpretar("/semana@FichajeAppBot")).isEqualTo(new Orden.Semana());
         assertThat(interprete.interpretar("/ayuda")).isEqualTo(new Orden.Ayuda());
+        assertThat(interprete.interpretar("/historial")).isEqualTo(new Orden.Historial());
     }
 
     @Test
@@ -43,7 +44,7 @@ class InterpreteMensajesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"hola", "quiero fichar", "entrada ya", "/historial", "/borrar",
+    @ValueSource(strings = {"hola", "quiero fichar", "entrada ya", "historial", "/borrar",
             "/entrada@OtroBot", "K7M2QX0P", " "})
     void loDemasNoSeEntiende(String texto) { // sin lenguaje natural (P-13)
         assertThat(interprete.interpretar(texto)).isEqualTo(new Orden.Desconocida());

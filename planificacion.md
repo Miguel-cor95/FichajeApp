@@ -108,6 +108,7 @@ la parte de la memoria que se redacta.
 |---|---|
 | ✅ Exportación a CSV por fechas — T-29, adelantado al 30/11 | 10. Módulos |
 | ✅ Aislamiento por empresa en todas las consultas — T-30, adelantado al 30/11 | 10. Seguridad |
+| ✅ P2 que quedaban: `/historial`, aviso de tramo pendiente y registro de acciones — T-34 a T-36, adelantado al 30/11 | 10. Módulos |
 | **Fin del código nuevo: a partir de aquí solo se corrigen errores** | — |
 
 ### Miércoles 02/12 — Fase 4: Pruebas · Fase 6: Despliegue

@@ -37,10 +37,11 @@ public class VinculacionServicio {
     private final Clock reloj;
     private final ReglasCodigo reglas;
     private final GeneradorCodigo generador = new GeneradorCodigo();
+    private final RegistroAccionesServicio registro;
 
     public VinculacionServicio(MensajesDuplicados mensajes, VinculacionRepositorio vinculaciones,
             CodigoVinculacionRepositorio codigos, IntentoVinculacionFallidoRepositorio intentos,
-            EmpleadoRepositorio empleados, EmpresaRepositorio empresas, Clock reloj,
+            EmpleadoRepositorio empleados, EmpresaRepositorio empresas, RegistroAccionesServicio registro, Clock reloj,
             @Value("${fichajeapp.codigo-vinculacion.validez}") Duration validez,
             @Value("${fichajeapp.codigo-vinculacion.intentos-max}") int intentosMax,
             @Value("${fichajeapp.codigo-vinculacion.ventana-intentos}") Duration ventanaIntentos) {
@@ -50,6 +51,7 @@ public class VinculacionServicio {
         this.intentos = intentos;
         this.empleados = empleados;
         this.empresas = empresas;
+        this.registro = registro;
         this.reloj = reloj;
         this.reglas = new ReglasCodigo(validez, intentosMax, ventanaIntentos);
     }
@@ -154,6 +156,7 @@ public class VinculacionServicio {
         Instant caduca = reglas.caducidad(ahora);
         codigos.save(new CodigoVinculacionEntidad(empleadoId, GeneradorCodigo.hash(codigo), administradorId,
                 ahora, caduca));
+        registro.sobreEmpleado(administradorId, RegistroAccionesServicio.Accion.CODIGO, empleadoId);
         return Optional.of(new CodigoGenerado(codigo, caduca));
     }
 
@@ -169,6 +172,7 @@ public class VinculacionServicio {
         VinculacionEntidad vinculacion = vinculaciones.findByEmpleadoIdAndDesvinculadaEnIsNull(empleadoId)
                 .orElseThrow(() -> new OperacionNoPermitida("Este empleado no tiene ninguna cuenta vinculada."));
         vinculacion.desvincular(administradorId, reloj.instant());
+        registro.sobreEmpleado(administradorId, RegistroAccionesServicio.Accion.DESVINCULACION, empleadoId);
         return true;
     }
 }

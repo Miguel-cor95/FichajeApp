@@ -8,15 +8,18 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.client.RestClient;
 
 import es.fichajeapp.infraestructura.persistencia.VinculacionRepositorio;
 
 /**
  * El bot solo arranca con {@code fichajeapp.telegram.habilitado=true} (D-03): en las
- * pruebas y en la nube no hace falta el token.
+ * pruebas y en la nube no hace falta el token. Las tareas programadas (el aviso de tramo
+ * pendiente, RF-20) solo se activan con el bot: sin él no habría a quién avisar.
  */
 @Configuration
+@EnableScheduling
 @ConditionalOnProperty(name = "fichajeapp.telegram.habilitado", havingValue = "true")
 public class TelegramConfig {
 

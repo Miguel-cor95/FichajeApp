@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import es.fichajeapp.aplicacion.ConsultaHorasServicio;
 import es.fichajeapp.aplicacion.EmpleadosServicio;
 import es.fichajeapp.aplicacion.ExportacionServicio;
+import es.fichajeapp.aplicacion.RegistroAccionesServicio;
 import es.fichajeapp.infraestructura.seguridad.AdministradorDetalles;
 
 /** Formulario de exportación y descarga del CSV (RF-14, plan 8.2). */
@@ -27,12 +28,14 @@ public class ExportacionControlador {
     private final ExportacionServicio exportacion;
     private final EmpleadosServicio empleados;
     private final ConsultaHorasServicio consultas;
+    private final RegistroAccionesServicio registro;
 
     public ExportacionControlador(ExportacionServicio exportacion, EmpleadosServicio empleados,
-            ConsultaHorasServicio consultas) {
+            ConsultaHorasServicio consultas, RegistroAccionesServicio registro) {
         this.exportacion = exportacion;
         this.empleados = empleados;
         this.consultas = consultas;
+        this.registro = registro;
     }
 
     @GetMapping("/exportar")
@@ -57,6 +60,8 @@ public class ExportacionControlador {
             return "exportar";
         }
         byte[] csv = exportacion.csv(admin.empresaId(), empleado, desde, hasta).orElseThrow(NoEncontrado::new);
+        // Se anota después de generarlo: un CSV de otra empresa da 404 y no deja registro (RF-22).
+        registro.exportacion(admin.id(), desde + "/" + hasta + empleado.map(id -> "/" + id).orElse(""));
         String nombre = "fichajes_" + desde + "_" + hasta + ".csv";
         return ResponseEntity.ok()
                 .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))

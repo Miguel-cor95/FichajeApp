@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Registro de acciones')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('acciones')}"></header>
+<main class="contenido">
+    <h1>Registro de acciones</h1>
+    <p class="suave">Quién ha hecho cada cambio en el panel y cuándo (las 200 más recientes). Las correcciones de
+        fichajes tienen su propio historial en cada tramo.</p>
+    <p class="suave" th:if="${acciones.isEmpty()}">Todavía no hay ninguna acción.</p>
+    <div class="tabla-envoltorio" th:unless="${acciones.isEmpty()}">
+        <table class="tabla">
+            <thead><tr><th>Fecha</th><th>Administrador</th><th>Acción</th><th>Sobre</th></tr></thead>
+            <tbody>
+            <tr th:each="l : ${acciones}">
+                <td th:text="${@fmt.fechaHora(l.accion.realizadaEn, admin.zona)}">30/11/2026 a las 10:00</td>
+                <td th:text="${l.autor}">Marta Gil</td>
+                <td th:text="${l.descripcion}">Alta de empleado</td>
+                <td>
+                    <a th:if="${l.empleadoId}" th:href="@{/empleados/{id}(id=${l.empleadoId})}" th:text="${l.detalle}">Ana López</a>
+                    <span th:unless="${l.empleadoId}" th:text="${l.detalle}">del 23/11/2026 al 29/11/2026</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

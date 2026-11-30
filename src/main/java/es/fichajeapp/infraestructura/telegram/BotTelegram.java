@@ -59,6 +59,7 @@ public class BotTelegram {
             /salida – fichar la salida
             /hoy – tus horas de hoy
             /semana – tus horas de esta semana
+            /historial – tus jornadas de los últimos 30 días
             Si te equivocas al fichar, pide a tu responsable que lo corrija.""";
     static final String NO_ENTENDIDO = "No te he entendido.\n\n" + AYUDA;
 
@@ -152,6 +153,7 @@ public class BotTelegram {
             case Orden.Inicio i -> "Hola, " + empleado.nombre() + ". Usa los botones para fichar la entrada y la salida.";
             case Orden.Hoy h -> textoHoy(consultas.hoy(empleado.empleadoId()));
             case Orden.Semana s -> textoSemana(consultas.semana(empleado.empleadoId()));
+            case Orden.Historial h -> textoHistorial(consultas.historial(empleado.empleadoId()));
             case Orden.Ayuda a -> AYUDA;
             case Orden.Desconocida d -> NO_ENTENDIDO;
             case Orden.FicharEntrada f -> throw new IllegalStateException("Ya atendido arriba");
@@ -234,6 +236,39 @@ public class BotTelegram {
                 if (dia.tramos().stream().anyMatch(t -> t.estado() == EstadoTramo.PENDIENTE_DE_SALIDA)) {
                     linea += " (pendiente de salida)";
                 }
+            }
+            lineas.add(linea);
+        }
+        lineas.add("Total: " + Formato.duracion(consulta.total())
+                + (consulta.totalProvisional() ? " (provisional)" : ""));
+        return String.join("\n", lineas);
+    }
+
+    /**
+     * Respuesta de /historial (plan 7.6): el formato de /semana con los últimos 30 días.
+     * Solo salen los días con fichajes, para que el mensaje no sea una lista de guiones, y
+     * las jornadas con alguna corrección llevan «(corregido)» (HU-08.2).
+     */
+    static String textoHistorial(ConsultaHorasServicio.Consulta consulta) {
+        List<Jornada> dias = consulta.jornadas();
+        List<String> lineas = new ArrayList<>();
+        lineas.add("Últimos 30 días, del " + Formato.fecha(dias.getFirst().fecha()) + " al "
+                + Formato.fecha(dias.getLast().fecha()));
+        List<Jornada> conFichajes = dias.stream().filter(d -> !d.tramos().isEmpty()).toList();
+        if (conFichajes.isEmpty()) {
+            lineas.add("No tienes fichajes en estos días.");
+            return String.join("\n", lineas);
+        }
+        for (Jornada dia : conFichajes) {
+            String linea = Formato.fecha(dia.fecha()) + "   " + Formato.duracion(dia.total());
+            if (dia.totalProvisional()) {
+                linea += " (provisional)";
+            }
+            if (dia.tramos().stream().anyMatch(t -> t.estado() == EstadoTramo.PENDIENTE_DE_SALIDA)) {
+                linea += " (pendiente de salida)";
+            }
+            if (consulta.corregida(dia)) {
+                linea += " (corregido)";
             }
             lineas.add(linea);
         }

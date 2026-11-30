@@ -60,6 +60,7 @@ public class InterpreteMensajes {
             case "salida" -> new Orden.FicharSalida();
             case "hoy" -> new Orden.Hoy();
             case "semana" -> new Orden.Semana();
+            case "historial" -> new Orden.Historial();
             case "ayuda" -> new Orden.Ayuda();
             default -> new Orden.Desconocida();
         };

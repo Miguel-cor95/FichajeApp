@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 
 import es.fichajeapp.aplicacion.puertos.AvisoCorreccion;
+import es.fichajeapp.aplicacion.puertos.AvisoTramoPendiente;
 import es.fichajeapp.aplicacion.puertos.CanalMensajeria;
 import es.fichajeapp.dominio.fichaje.TipoFichaje;
 import es.fichajeapp.infraestructura.persistencia.VinculacionRepositorio;
@@ -27,6 +28,19 @@ public class CanalTelegram implements CanalMensajeria {
     public void avisarCorreccion(AvisoCorreccion aviso) {
         vinculaciones.findByEmpleadoIdAndDesvinculadaEnIsNull(aviso.empleadoId()).ifPresent(vinculacion ->
                 cliente.enviarMensaje(Long.parseLong(vinculacion.getChatExterno()), texto(aviso), null));
+    }
+
+    @Override
+    public void avisarTramoPendiente(AvisoTramoPendiente aviso) {
+        vinculaciones.findByEmpleadoIdAndDesvinculadaEnIsNull(aviso.empleadoId()).ifPresent(vinculacion ->
+                cliente.enviarMensaje(Long.parseLong(vinculacion.getChatExterno()), texto(aviso), null));
+    }
+
+    /** «Tu entrada del lun 23/11 a las 08:05 lleva más de 16 horas sin salida. Pide a tu responsable que la corrija.» */
+    static String texto(AvisoTramoPendiente aviso) {
+        return "Tu entrada del " + Formato.fecha(aviso.entrada(), aviso.zona()) + " a las "
+                + Formato.hora(aviso.entrada(), aviso.zona())
+                + " lleva más de 16 horas sin salida. Pide a tu responsable que la corrija.";
     }
 
     /** Textos del plan 7.7: el valor anterior, el nuevo y el motivo (HU-08.1). */

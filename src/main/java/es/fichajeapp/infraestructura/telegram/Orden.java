@@ -23,6 +23,10 @@ public sealed interface Orden {
     record Semana() implements Orden {
     }
 
+    /** Las jornadas de los últimos 30 días (RF-19). */
+    record Historial() implements Orden {
+    }
+
     record Ayuda() implements Orden {
     }
 
