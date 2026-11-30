@@ -65,11 +65,11 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | ID | Tarea | Cumple | Prueba | Prio. |
 |---|---|---|---|---|
-| T-23 | `SeguridadConfig`: login, logout `POST`, CSRF, sesión de 30 min, todo cerrado salvo `/login` y `/css/**`. | RF-09, RNF-04 | `InicioSesionIT`. | P1 |
-| T-24 | `BloqueoInicioSesion`: 5 fallos seguidos → 15 min; mensaje genérico. | RN-16 | `InicioSesionIT`. | P1 |
-| T-25 | Plantilla común (cabecera, menú, mensajes) y `static/css`. Páginas de error sin detalles técnicos. | D-18, D-21 | Revisión visual. | P1 |
-| T-26 | Empleados: lista, alta, edición, ficha, baja con confirmación. | RF-10, RN-14, HU-04 | `EmpleadosControladorIT`. | P1 |
-| T-27 | Generar código (página de un solo uso con el enlace directo) y desvincular con confirmación; la ficha muestra la cuenta vinculada. | RF-11, RF-21, D-20 | `VinculacionServicioIT` y `EmpleadosControladorIT`. | P1 |
+| ✅ T-23 | `SeguridadConfig`: login, logout `POST`, CSRF, sesión de 30 min, todo cerrado salvo `/login` y `/css/**`. | RF-09, RNF-04 | `InicioSesionIT` (7 casos con T-24). Hecho el 30/11. | P1 |
+| ✅ T-24 | `BloqueoInicioSesion`: 5 fallos seguidos → 15 min; mensaje genérico. | RN-16 | `InicioSesionIT`. Hecho el 30/11. | P1 |
+| ✅ T-25 | Plantilla común (cabecera, menú, mensajes) y `static/css`. Páginas de error sin detalles técnicos. | D-18, D-21 | Revisión visual. Hecho el 30/11 (`fragmentos.html`, `error.html`, `panel.css`). | P1 |
+| ✅ T-26 | Empleados: lista, alta, edición, ficha, baja con confirmación. | RF-10, RN-14, HU-04 | `EmpleadosControladorIT`. Hecho el 30/11. | P1 |
+| ✅ T-27 | Generar código (página de un solo uso con el enlace directo) y desvincular con confirmación; la ficha muestra la cuenta vinculada. | RF-11, RF-21, D-20 | `EmpleadosControladorIT` (9 casos con T-26). Hecho el 30/11. El botón de generar código solo sale si el empleado no tiene cuenta vinculada: con una cuenta activa el código no serviría (RN-13). | P1 |
 | T-28 | Listado de fichajes: filtros, semana actual por defecto, totales, pendientes destacados y aviso de los pendientes fuera de las fechas (HU-05.4, D-24). | RF-12, RF-13, HU-05 | `FichajesControladorIT`: un tramo pendiente de hace meses sale en el aviso; al filtrar su día sale en el listado y no en el aviso; sin pendientes no hay aviso; los de otra empresa no salen (RN-11). | P1 |
 | T-29 | Exportación CSV: UTF-8 con BOM, `;`, columnas de P-10, apóstrofo ante `= + - @`. | RF-14, RN-17, RNF-11 | `ExportacionServicioTest` y abrirlo en Excel y LibreOffice (CE-05). | P1 |
 | T-30 | `AislamientoIT`: con las dos empresas, cada ruta del panel con identificadores de la otra da 404. | RN-11, RNF-01 | La propia prueba. | P1 |
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 30/11/2026 | T-23 a T-27 (eran del 29/11, que no se trabajó): inicio de sesión, bloqueo, plantilla, empleados y código de vinculación. Al darse de baja, se anula el código pendiente del empleado. |
 | 26/11/2026 | T-22 en el PC con dos cuentas de Telegram: pasan las nueve pruebas de `pendiente.md`; el bloque 3 (bot) queda terminado. Corregido el doble punto del saludo cuando el nombre de la empresa acaba en punto, con una prueba nueva. MySQL 8.4 en podman, puerto 3307. `mvn verify` pasa con 136 pruebas. |
 | 26/11/2026 | T-16 adelantada: bloque 3 terminado salvo la prueba con el móvil (T-22), que hace el alumno en su PC con el token. Para vincularse antes de T-27 hay un código de prueba en `pendiente.md`. `mvn verify` pasa con 62 pruebas unitarias y 73 de integración. |
 | 26/11/2026 | T-14, T-15, T-17, T-20 y T-21 adelantadas. `BotTelegramTest` pasa a `BotTelegramIT` (con MySQL real) y `setMyCommands` al arrancar pasa a T-16. `mvn verify` pasa con 51 pruebas unitarias y 73 de integración. Del bot quedan T-16 (bucle) y T-22 (prueba con el móvil). |

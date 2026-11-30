@@ -91,8 +91,8 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Login de administrador con Spring Security | 10. Seguridad |
-| Gestión de empleados y generación del código de vinculación | 10. Interfaces |
+| ✅ Login de administrador con Spring Security — T-23 a T-25, hecho el 30/11 | 10. Seguridad |
+| ✅ Gestión de empleados y generación del código de vinculación — T-26 y T-27, hecho el 30/11 | 10. Interfaces |
 
 ### Lunes 30/11 — Fase 3: Panel (2/3)
 

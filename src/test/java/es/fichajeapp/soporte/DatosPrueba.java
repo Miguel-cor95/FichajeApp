@@ -55,6 +55,12 @@ public class DatosPrueba {
                 + "VALUES (?, ?, '{noop}x', ?)", empresaId, usuario, usuario);
     }
 
+    /** Administrador con una contraseña conocida, para las pruebas de inicio de sesión. */
+    public long crearAdministrador(long empresaId, String usuario, String contrasenaEnClaro) {
+        return insertar("INSERT INTO administrador (empresa_id, usuario, hash_contrasena, nombre) "
+                + "VALUES (?, ?, ?, ?)", empresaId, usuario, "{noop}" + contrasenaEnClaro, usuario);
+    }
+
     /** Para leer columnas tal como las guarda MySQL. */
     public JdbcTemplate jdbc() {
         return jdbc;

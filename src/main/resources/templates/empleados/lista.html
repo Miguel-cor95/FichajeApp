@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Empleados')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('empleados')}"></header>
+<main class="contenido">
+    <h1>Empleados</h1>
+    <p><a class="boton" th:href="@{/empleados/nuevo}">+ Nuevo empleado</a></p>
+    <p th:if="${empleados.isEmpty()}" class="suave">Todavía no hay empleados.</p>
+    <div class="tabla-envoltorio" th:unless="${empleados.isEmpty()}">
+        <table class="tabla">
+            <thead>
+            <tr><th>Nombre</th><th>Id. interno</th><th>Estado</th><th>Telegram</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="f : ${empleados}">
+                <td><a th:href="@{/empleados/{id}(id=${f.empleado.id})}" th:text="${f.nombreCompleto()}">Ana López</a></td>
+                <td th:text="${f.empleado.identificadorInterno} ?: '—'">E-014</td>
+                <td th:text="${f.empleado.activo} ? 'Activo' : 'Baja'">Activo</td>
+                <td>
+                    <span th:if="${f.vinculado()}"
+                          th:text="'Vinculado: «' + ${f.vinculacion.nombreVisible} + '» (' + ${@fmt.fechaHora(f.vinculacion.vinculadaEn, admin.zona)} + ')'">Vinculado</span>
+                    <span th:if="${!f.vinculado() and f.codigoPendiente()}"
+                          th:text="'Código pendiente (caduca el ' + ${@fmt.fechaHora(f.codigoCaducaEn, admin.zona)} + ')'">Código pendiente</span>
+                    <span th:if="${!f.vinculado() and !f.codigoPendiente()}" class="suave">Sin vincular</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

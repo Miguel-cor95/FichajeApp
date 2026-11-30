@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabeza(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · FichajeApp'">FichajeApp</title>
+    <link rel="stylesheet" th:href="@{/css/panel.css}">
+</head>
+<body>
+
+<!-- Cabecera con la empresa, el administrador y «Cerrar sesión»; menú; mensaje de la última acción (plan 8.3). -->
+<header th:fragment="cabecera(seccion)" class="cabecera">
+    <div class="cabecera-fila">
+        <strong class="empresa" th:text="${admin.empresa}">Talleres Norte</strong>
+        <form class="salir" th:action="@{/logout}" method="post">
+            <span th:text="'Admin: ' + ${admin.nombre}">Admin: Marta</span>
+            <button type="submit" class="enlace">Cerrar sesión</button>
+        </form>
+    </div>
+    <nav class="menu">
+        <a th:href="@{/fichajes}" th:classappend="${seccion == 'fichajes'} ? 'activo'">Fichajes</a>
+        <a th:href="@{/empleados}" th:classappend="${seccion == 'empleados'} ? 'activo'">Empleados</a>
+    </nav>
+    <p class="aviso-ok" th:if="${mensaje}" th:text="${mensaje}" role="status">Empleado dado de alta.</p>
+    <p class="aviso-error" th:if="${error}" th:text="${error}" role="alert">No se ha podido hacer.</p>
+</header>
+
+</body>
+</html>

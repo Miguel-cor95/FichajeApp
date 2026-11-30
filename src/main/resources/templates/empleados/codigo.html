@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Código de vinculación')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('empleados')}"></header>
+<main class="contenido">
+    <h1 th:text="'Código para ' + ${ficha.nombreCompleto()}">Código para Luis Pérez</h1>
+    <p class="codigo" th:text="${@fmt.codigo(codigo.codigo)}">K7M2-QX9P</p>
+    <p th:text="'Caduca el ' + ${@fmt.fechaHora(codigo.caducaEn, admin.zona)} + '.'">Caduca el 25/11/2026 a las 10:30.</p>
+    <p th:if="${enlace}">Enlace directo (el empleado solo tiene que pulsar «Iniciar»):
+        <a th:href="${enlace}" th:text="${enlace}">https://t.me/FichajeAppBot?start=K7M2QX9P</a></p>
+    <p class="aviso-pendiente">Este código solo se muestra ahora. Si lo pierdes, genera otro.
+        El código anterior, si lo había, ya no vale.</p>
+    <p><a th:href="@{/empleados/{id}(id=${ficha.empleado.id})}">← Volver a la ficha</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${ficha.nombreCompleto()})}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('empleados')}"></header>
+<main class="contenido" th:with="e=${ficha.empleado}">
+    <h1>
+        <span th:text="${ficha.nombreCompleto()}">Ana López</span>
+        <span class="suave" th:if="${e.identificadorInterno}" th:text="' · ' + ${e.identificadorInterno}"> · E-014</span>
+        <span class="suave" th:text="' · ' + (${e.activo} ? 'Activo' : 'Baja')"> · Activo</span>
+    </h1>
+    <p th:unless="${e.activo}" class="suave"
+       th:text="'Dado de baja el ' + ${@fmt.fechaHora(e.dadoDeBajaEn, admin.zona)} + '. Sus datos y fichajes se conservan.'"></p>
+
+    <h2>Telegram</h2>
+    <p th:if="${ficha.vinculado()}"
+       th:text="'Vinculado a «' + ${ficha.vinculacion.nombreVisible} + '» el ' + ${@fmt.fechaHora(ficha.vinculacion.vinculadaEn, admin.zona)}">
+        Vinculado a «Ana L.» el 23/11/2026 a las 09:12</p>
+    <p th:if="${!ficha.vinculado() and ficha.codigoPendiente()}"
+       th:text="'Código pendiente, caduca el ' + ${@fmt.fechaHora(ficha.codigoCaducaEn, admin.zona)} + '.'">Código pendiente</p>
+    <p th:if="${!ficha.vinculado() and !ficha.codigoPendiente()}">Sin vincular.</p>
+
+    <div class="acciones">
+        <a class="boton secundario" th:if="${ficha.vinculado()}"
+           th:href="@{/empleados/{id}/desvincular(id=${e.id})}">Desvincular</a>
+        <!-- Un empleado de baja no tiene botones de código ni de baja (HU-04.5). -->
+        <form th:if="${e.activo and !ficha.vinculado()}" method="post" th:action="@{/empleados/{id}/codigo(id=${e.id})}">
+            <button type="submit" th:text="${ficha.codigoPendiente()} ? 'Generar un código nuevo' : 'Generar código de vinculación'">
+                Generar código de vinculación</button>
+        </form>
+    </div>
+
+    <h2>Datos</h2>
+    <div class="acciones">
+        <a class="boton secundario" th:href="@{/empleados/{id}/editar(id=${e.id})}">Editar</a>
+        <a class="boton secundario" th:if="${e.activo}" th:href="@{/empleados/{id}/baja(id=${e.id})}">Dar de baja</a>
+        <a th:href="@{/fichajes(empleado=${e.id})}">Ver sus fichajes</a>
+    </div>
+    <p><a th:href="@{/empleados}">← Volver a empleados</a></p>
+</main>
+</body>
+</html>

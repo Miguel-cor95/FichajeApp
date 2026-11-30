@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Confirmar')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('empleados')}"></header>
+<!-- Confirmación en una página propia, sin JavaScript (D-18). -->
+<main class="contenido" th:with="e=${ficha.empleado}">
+    <th:block th:if="${accion == 'desvincular'}">
+        <h1 th:text="'¿Desvincular la cuenta de ' + ${ficha.nombreCompleto()} + '?'">¿Desvincular?</h1>
+        <p th:text="'La cuenta «' + ${ficha.vinculacion?.nombreVisible} + '» ya no podrá fichar. Sus fichajes se conservan y podrás generarle un código nuevo.'"></p>
+    </th:block>
+    <th:block th:if="${accion == 'baja'}">
+        <h1 th:text="'¿Dar de baja a ' + ${ficha.nombreCompleto()} + '?'">¿Dar de baja?</h1>
+        <p>Ya no podrá fichar. Sus datos y sus fichajes se conservan: no se borra nada. Si su cuenta sigue vinculada, podrá consultar sus horas.</p>
+    </th:block>
+    <form method="post" th:action="@{/empleados/{id}/{accion}(id=${e.id},accion=${accion})}" class="acciones">
+        <button type="submit" class="peligro" th:text="${accion == 'baja'} ? 'Sí, dar de baja' : 'Sí, desvincular'">Sí</button>
+        <a th:href="@{/empleados/{id}(id=${e.id})}">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>

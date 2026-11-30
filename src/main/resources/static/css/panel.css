@@ -1,0 +1,86 @@
+/* Estilos del panel de FichajeApp. Sin JavaScript (D-18). */
+:root {
+    --texto: #1f2328;
+    --suave: #59636e;
+    --borde: #d0d7de;
+    --fondo: #ffffff;
+    --fondo-suave: #f6f8fa;
+    --principal: #1f5fa8;
+    --ok-fondo: #e7f5ec;
+    --ok-texto: #155724;
+    --error-fondo: #fdecea;
+    --error-texto: #8a1f17;
+    --pendiente-fondo: #fff4d6;
+    --pendiente-texto: #7a4b00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+a { color: var(--principal); }
+
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+
+.cabecera { border-bottom: 1px solid var(--borde); background: var(--fondo-suave); padding: 0.75rem 1rem 0; }
+.cabecera-fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; }
+.empresa { font-size: 1.1rem; }
+.salir { display: flex; gap: 0.75rem; align-items: center; margin: 0; }
+.menu { display: flex; gap: 1.25rem; margin-top: 0.5rem; }
+.menu a { padding: 0.4rem 0; text-decoration: none; border-bottom: 3px solid transparent; }
+.menu a.activo { border-bottom-color: var(--principal); font-weight: 600; color: var(--texto); }
+
+.contenido { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+
+.aviso-ok, .aviso-error, .aviso-pendiente {
+    padding: 0.6rem 0.8rem; border-radius: 6px; margin: 0.75rem 0;
+}
+.aviso-ok { background: var(--ok-fondo); color: var(--ok-texto); }
+.aviso-error { background: var(--error-fondo); color: var(--error-texto); }
+.aviso-pendiente { background: var(--pendiente-fondo); color: var(--pendiente-texto); border: 1px solid #e6c36a; }
+.aviso-pendiente ul { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+
+form.filtros, form.ficha { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin: 1rem 0; }
+form.ficha { flex-direction: column; align-items: stretch; max-width: 28rem; }
+label { display: block; font-weight: 600; font-size: 0.9rem; }
+input, select {
+    font: inherit; padding: 0.4rem 0.5rem; border: 1px solid var(--borde); border-radius: 6px; width: 100%;
+}
+.campo-error { color: var(--error-texto); font-size: 0.9rem; margin: 0.2rem 0 0; }
+
+button, .boton {
+    font: inherit; display: inline-block; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--principal);
+    background: var(--principal); color: #fff; cursor: pointer; text-decoration: none;
+}
+button.secundario, .boton.secundario { background: var(--fondo); color: var(--principal); }
+button.peligro { background: var(--error-texto); border-color: var(--error-texto); }
+button.enlace { background: none; border: none; color: var(--principal); padding: 0; text-decoration: underline; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+.acciones form { margin: 0; }
+
+.tabla { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; }
+.tabla th, .tabla td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+.tabla th { background: var(--fondo-suave); font-size: 0.9rem; }
+.tabla-envoltorio { overflow-x: auto; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.suave { color: var(--suave); }
+
+/* Tramos pendientes de salida: color e icono, no solo color (HU-05.3). */
+tr.pendiente td { background: var(--pendiente-fondo); color: var(--pendiente-texto); font-weight: 600; }
+
+.empleado-bloque { border: 1px solid var(--borde); border-radius: 8px; padding: 0.5rem 0.75rem; margin: 1rem 0; }
+.empleado-bloque h2 { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+
+.codigo { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 2rem; letter-spacing: 0.1em; }
+
+.caja-login { max-width: 22rem; margin: 4rem auto; padding: 1.5rem; border: 1px solid var(--borde); border-radius: 8px; }
+.caja-login form { display: flex; flex-direction: column; gap: 0.5rem; }
+.caja-login button { margin-top: 0.5rem; }

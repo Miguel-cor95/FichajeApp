@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Error')}"></head>
+<body>
+<!-- Sin detalles técnicos (D-21). Un identificador de otra empresa da el mismo 404 que uno que no existe. -->
+<main class="contenido">
+    <h1 th:text="${status == 404} ? 'No encontrado' : 'Algo ha fallado'">Algo ha fallado</h1>
+    <p th:if="${status == 404}">La página que buscas no existe o no es de tu empresa.</p>
+    <p th:if="${status == 403}">No se ha podido completar la acción. Vuelve a la página anterior y repítela.</p>
+    <p th:unless="${status == 404 or status == 403}">Se ha producido un error. Vuelve a intentarlo dentro de un momento.</p>
+    <p><a th:href="@{/fichajes}">Volver al panel</a></p>
+</main>
+</body>
+</html>

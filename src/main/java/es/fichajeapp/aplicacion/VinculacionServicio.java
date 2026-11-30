@@ -23,7 +23,7 @@ import es.fichajeapp.infraestructura.persistencia.VinculacionRepositorio;
 
 /**
  * Vincular una cuenta de mensajería con un empleado mediante un código (RF-01, RN-12,
- * RN-13). La generación del código y la desvinculación desde el panel llegan con T-27.
+ * RN-13), y desde el panel, generar el código y desvincular (RF-11).
  */
 @Service
 public class VinculacionServicio {
@@ -36,6 +36,7 @@ public class VinculacionServicio {
     private final EmpresaRepositorio empresas;
     private final Clock reloj;
     private final ReglasCodigo reglas;
+    private final GeneradorCodigo generador = new GeneradorCodigo();
 
     public VinculacionServicio(MensajesDuplicados mensajes, VinculacionRepositorio vinculaciones,
             CodigoVinculacionRepositorio codigos, IntentoVinculacionFallidoRepositorio intentos,
@@ -124,5 +125,50 @@ public class VinculacionServicio {
 
     private static String recortar(String texto, int maximo) {
         return texto.length() <= maximo ? texto : texto.substring(0, maximo);
+    }
+
+    /** Código recién generado. Se muestra una sola vez: solo se guarda su hash (D-09, D-20). */
+    public record CodigoGenerado(String codigo, Instant caducaEn) implements java.io.Serializable {
+    }
+
+    /**
+     * Genera un código para un empleado activo y sin cuenta vinculada, y anula el anterior
+     * (RN-12, HU-04.3). Vacío si el empleado no existe o es de otra empresa.
+     */
+    @Transactional
+    public Optional<CodigoGenerado> generarCodigo(long empresaId, long empleadoId, long administradorId) {
+        Optional<EmpleadoEntidad> empleado = empleados.findByIdAndEmpresaId(empleadoId, empresaId);
+        if (empleado.isEmpty()) {
+            return Optional.empty();
+        }
+        if (!empleado.get().isActivo()) {
+            throw new OperacionNoPermitida("Este empleado está de baja: no se le puede generar un código.");
+        }
+        if (vinculaciones.findByEmpleadoIdAndDesvinculadaEnIsNull(empleadoId).isPresent()) {
+            throw new OperacionNoPermitida("Este empleado ya tiene una cuenta vinculada. Desvincúlala antes "
+                    + "de generar un código nuevo.");
+        }
+        Instant ahora = reloj.instant();
+        codigos.findByEmpleadoIdAndUsadoEnIsNullAndAnuladoEnIsNull(empleadoId).forEach(c -> c.anular(ahora));
+        String codigo = generador.generar();
+        Instant caduca = reglas.caducidad(ahora);
+        codigos.save(new CodigoVinculacionEntidad(empleadoId, GeneradorCodigo.hash(codigo), administradorId,
+                ahora, caduca));
+        return Optional.of(new CodigoGenerado(codigo, caduca));
+    }
+
+    /**
+     * Desvincula la cuenta del empleado (HU-04.4): ya no puede fichar y sus fichajes se
+     * conservan. Devuelve {@code false} si el empleado no existe o es de otra empresa.
+     */
+    @Transactional
+    public boolean desvincular(long empresaId, long empleadoId, long administradorId) {
+        if (empleados.findByIdAndEmpresaId(empleadoId, empresaId).isEmpty()) {
+            return false;
+        }
+        VinculacionEntidad vinculacion = vinculaciones.findByEmpleadoIdAndDesvinculadaEnIsNull(empleadoId)
+                .orElseThrow(() -> new OperacionNoPermitida("Este empleado no tiene ninguna cuenta vinculada."));
+        vinculacion.desvincular(administradorId, reloj.instant());
+        return true;
     }
 }

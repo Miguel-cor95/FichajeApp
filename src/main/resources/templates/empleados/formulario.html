@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${ficha} ? 'Editar empleado' : 'Nuevo empleado')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera('empleados')}"></header>
+<main class="contenido">
+    <h1 th:text="${ficha} ? 'Editar a ' + ${ficha.nombreCompleto()} : 'Nuevo empleado'">Nuevo empleado</h1>
+    <form class="ficha" method="post" th:object="${formulario}"
+          th:action="${ficha} ? @{/empleados/{id}(id=${ficha.empleado.id})} : @{/empleados}">
+        <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" th:field="*{nombre}" maxlength="100" required>
+            <p class="campo-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+        </div>
+        <div>
+            <label for="apellidos">Apellidos</label>
+            <input id="apellidos" type="text" th:field="*{apellidos}" maxlength="150" required>
+            <p class="campo-error" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></p>
+        </div>
+        <div>
+            <label for="identificadorInterno">Identificador interno (opcional)</label>
+            <input id="identificadorInterno" type="text" th:field="*{identificadorInterno}" maxlength="50">
+            <p class="campo-error" th:if="${#fields.hasErrors('identificadorInterno')}" th:errors="*{identificadorInterno}"></p>
+        </div>
+        <div class="acciones">
+            <button type="submit">Guardar</button>
+            <a th:href="${ficha} ? @{/empleados/{id}(id=${ficha.empleado.id})} : @{/empleados}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
