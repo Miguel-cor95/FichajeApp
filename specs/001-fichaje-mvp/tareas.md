@@ -79,7 +79,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | ✅ T-34 | `/historial` (30 días, jornadas corregidas marcadas). | RF-19 | `BotTelegramIT` (2 casos) e `InterpreteMensajesTest`. Hecho el 30/11, adelantado. Solo salen los días con fichajes, para que no sea una lista de guiones. | P2 |
 | ✅ T-35 | `AvisosTramosTarea`: aviso de tramo pendiente, una sola vez. | RF-20 | `AvisosTramosTareaIT` (5 casos) y `CanalTelegramTest`. Hecho el 30/11, adelantado. Cada 5 minutos, solo con el bot encendido, y solo de tramos con la entrada en las últimas 48 horas (D-26). | P2 |
 | ✅ T-36 | Registro de acciones del administrador y su pantalla. | RF-22 | `RegistroAccionesIT` (3 casos). Hecho el 30/11, adelantado. Se anota en la misma transacción que la acción; las correcciones ya llevan su autor y no se repiten aquí. | P2 |
-| — | **Congelación del código 01/12:** a partir de aquí solo se corrigen errores. | — | — | — |
+| ✅ — | **Congelación del código 01/12:** a partir de aquí solo se corrigen errores. Hecha el 01/12. | — | `mvn verify` en verde: 81 pruebas unitarias y 128 de integración. | — |
 
 ## Bloque 5 · Pruebas finales y entrega (02/12 – 03/12)
 
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 01/12/2026 | Código congelado: desde hoy solo se corrigen errores. `mvn verify` pasa con 81 pruebas unitarias y 128 de integración, sin fallos ni pruebas omitidas, y no queda ningún TODO en `src/`. Siguen T-37 a T-39 (02/12 – 03/12). |
 | 30/11/2026 | T-34 a T-36 adelantadas: bloque 4 terminado, código completo antes de la congelación del 01/12. `mvn verify` pasa con 81 pruebas unitarias y 128 de integración. |
 | 30/11/2026 | T-29 y T-30 adelantadas (eran del 01/12): exportación CSV y prueba de aislamiento. Bloque 4 terminado salvo las P2 T-34 a T-36. `mvn verify` pasa con 80 pruebas unitarias y 118 de integración. |
 | 30/11/2026 | T-31 a T-33 hechas: correcciones con motivo e historial y aviso al empleado. RN-10 se comprueba sobre cómo quedarían los fichajes y se rechaza la corrección que añade un problema (D-25 del plan). `mvn verify` pasa con 77 pruebas unitarias y 111 de integración. |

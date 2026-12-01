@@ -2,12 +2,12 @@
 
 Cosas abiertas del proyecto FichajeApp a fecha 21/11/2026. Se irán tachando o borrando según se resuelvan.
 
-## Para la próxima sesión (martes 01/12/2026)
+## Para la próxima sesión (miércoles 02/12/2026)
 
-Estado al cerrar el 30/11: el 29/11 no se trabajó, así que el 30/11 se hizo lo de los dos días: panel con inicio de sesión, empleados, código de vinculación, listado de fichajes y correcciones con aviso por el bot (T-23 a T-28 y T-31 a T-33). Vamos **al día**. `mvn verify` pasa con 188 pruebas.
+Estado al cerrar el 30/11: el 29/11 no se trabajó, así que el 30/11 se hizo lo de los dos días: panel con inicio de sesión, empleados, código de vinculación, listado de fichajes y correcciones con aviso por el bot (T-23 a T-28 y T-31 a T-33). Vamos **al día**. El 01/12 se congeló el código con `mvn verify` en verde (81 pruebas unitarias y 128 de integración). El 02/12 tocan las pruebas finales y el despliegue: tabla de casos de prueba (T-37), prueba de aislamiento, capturas y ensayo de la demo (T-38).
 
 1. **Arrancar en el PC:** `podman start fichajeapp-mysql` (MySQL 8.4, puerto 3307) y, para usar el bot, `mvn spring-boot:run -Dspring-boot.run.profiles=demo`. Las pruebas en el PC: `SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3307/fichajeapp_test mvn verify`. En la nube no hace falta nada de esto (MySQL va instalado en el contenedor, en el 3306).
-2. **El código está terminado (30/11):** T-01 a T-36, también las P2. Desde el 01/12 solo se corrigen errores. Abrir un CSV exportado en Excel (CE-05): en la nube solo se pudo comprobar con LibreOffice. Probar en el PC `/historial` y el aviso de tramo pendiente (sale a los 5 minutos de pasar las 16 horas).
+2. **El código está terminado (30/11) y congelado (01/12):** T-01 a T-36, también las P2. Ya solo se corrigen errores. Abrir un CSV exportado en Excel (CE-05): en la nube solo se pudo comprobar con LibreOffice. Probar en el PC `/historial` y el aviso de tramo pendiente (sale a los 5 minutos de pasar las 16 horas).
 3. **Probar el panel en el PC con el bot:** generar el código desde la ficha de un empleado (ya no hace falta crearlo en MySQL), vincularse con el enlace, fichar, corregir un tramo desde el panel y comprobar que llega el aviso al móvil. Capturas para la memoria (apartado 10 y 11).
 4. **GitHub Projects:** las incidencias #23 a #31 (T-23 a T-36) ya están creadas y cerradas, y la Fase 3 #5 cerrada. Desde el PC, ponerles Fase y fechas (ver el apartado GitHub Projects). A partir de ahora, al cerrar cada tarea: crear su incidencia, colgarla de su fase y ponerle Fase y fechas.
 5. **Memoria, cuando haya un hueco:** sintetizar y reordenar a la vez (ver el apartado Memoria: recortes propuestos, pendientes de aprobar). Al regenerar, comprobar si el PDF sale bien en el PC con LibreOffice 26.2.6 (ya no es la *alpha*) y, si es así, cerrar ese punto.
