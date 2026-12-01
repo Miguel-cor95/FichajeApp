@@ -73,10 +73,15 @@ public class ExportacionServicio {
                 duracion(tramo.duracion()), estado, corregido ? "sí" : "no");
     }
 
-    /** Horas y minutos, «8:05». Un tramo pendiente de salida no suma (RN-04): «0:00». */
+    /**
+     * Horas, minutos y segundos, «8:05:00» (P-10). Con los segundos, la suma de la columna en
+     * la hoja de cálculo coincide con el total del panel (CE-05); truncando cada tramo a
+     * minutos salía hasta un minuto menos por tramo. Un tramo pendiente de salida no suma
+     * (RN-04): «0:00:00».
+     */
     static String duracion(Duration duracion) {
-        long minutos = duracion.toMinutes();
-        return "%d:%02d".formatted(minutos / 60, minutos % 60);
+        long segundos = duracion.toSeconds();
+        return "%d:%02d:%02d".formatted(segundos / 3600, segundos / 60 % 60, segundos % 60);
     }
 
     private static void linea(StringBuilder csv, List<String> valores) {

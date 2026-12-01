@@ -91,9 +91,9 @@ class ExportacionControladorIT {
         String csv = new String(cuerpo, StandardCharsets.UTF_8).substring(1);
         assertThat(csv.split("\r\n")).containsExactly(
                 "Empleado;Fecha;Entrada;Salida;Duración;Estado;Corregido",
-                "Ana López;23/11/2026;08:00;16:10;8:10;cerrado;sí",
-                "Ana López;23/11/2026;22:00;24/11/2026 06:00;8:00;cerrado;no",
-                "'=Luis Pérez;23/11/2026;09:00;;0:00;pendiente de salida;no");   // RN-17
+                "Ana López;23/11/2026;08:00;16:10;8:10:00;cerrado;sí",
+                "Ana López;23/11/2026;22:00;24/11/2026 06:00;8:00:00;cerrado;no",
+                "'=Luis Pérez;23/11/2026;09:00;;0:00:00;pendiente de salida;no");   // RN-17
     }
 
     @Test

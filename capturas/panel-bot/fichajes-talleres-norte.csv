@@ -1,7 +1,7 @@
 ﻿Empleado;Fecha;Entrada;Salida;Duración;Estado;Corregido
-Ana López Martín;26/11/2026;19:22;19:23;0:00;cerrado;no
-Ana López Martín;26/11/2026;19:41;19:42;0:00;cerrado;no
-Ana López Martín;26/11/2026;19:43;20:15;0:31;cerrado;sí
-Luis Pérez Gómez;26/11/2026;19:36;19:38;0:01;cerrado;no
-Luis Pérez Gómez;26/11/2026;19:41;19:42;0:00;cerrado;no
-Luis Pérez Gómez;01/12/2026;02:00;;0:00;pendiente de salida;sí
+Ana López Martín;26/11/2026;19:22;19:23;0:00:18;cerrado;no
+Ana López Martín;26/11/2026;19:41;19:42;0:00:39;cerrado;no
+Ana López Martín;26/11/2026;19:43;20:15;0:31:54;cerrado;sí
+Luis Pérez Gómez;26/11/2026;19:36;19:38;0:01:28;cerrado;no
+Luis Pérez Gómez;26/11/2026;19:41;19:42;0:00:59;cerrado;no
+Luis Pérez Gómez;01/12/2026;02:00;10:00;8:00:00;cerrado;sí

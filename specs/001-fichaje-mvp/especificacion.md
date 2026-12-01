@@ -3,7 +3,7 @@
 - **Estado:** ✅ aprobada el 21/11/2026. Siguiente paso: `plan.md` (22/11/2026).
 - **Fecha:** 21/11/2026
 - **Fuentes:** `notas.md`, `planificacion.md`, borrador de la memoria y decisiones del 20/11/2026.
-- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1. 22/11/2026, tras diseñar el plan: excepción en RN-08, HU-02.4 y P-14. 24/11/2026, al diseñar el bot: P-15 y P-16. 26/11/2026, al implementar el fichaje: HU-05.4, RF-13 y P-17.
+- **Cambios:** 21/11/2026, revisión de seguridad: RF-21, RF-22, RN-16, RN-17, cambios en RN-13, RNF-04 y RNF-06, y apartado 10.1. 22/11/2026, tras diseñar el plan: excepción en RN-08, HU-02.4 y P-14. 24/11/2026, al diseñar el bot: P-15 y P-16. 26/11/2026, al implementar el fichaje: HU-05.4, RF-13 y P-17. 01/12/2026, al probar CE-05 en Excel: duración del CSV en h:mm:ss (P-10).
 
 > Este documento dice **qué** hace la aplicación y **por qué**. El **cómo** (clases,
 > tablas, librerías) irá en `plan.md`. Las decisiones que se tomaron al pulirla están
@@ -374,7 +374,7 @@ texto afectado.
 | P-07 | ¿Quién crea las empresas y los administradores? | Nadie desde la aplicación: se cargan como **datos iniciales** (dos empresas ficticias, que además sirven para la prueba de aislamiento). El modelo admite varios administradores por empresa. | RF-15 | ✅ |
 | P-08 | ¿Cómo es el código de vinculación? | **8 caracteres** sin los que se confunden entre sí (0 y O, 1 e I), válido **24 h**. El panel muestra también un **enlace directo** al bot que lleva el código incluido, para que el empleado solo tenga que pulsar «Iniciar». | RN-12, HU-01, HU-04 | ✅ |
 | P-09 | ¿Cuánto alcanza `/historial`? | Los **últimos 30 días**. Para periodos más largos, el empleado pide la exportación al administrador. | HU-08 | ✅ |
-| P-10 | ¿Qué columnas lleva el CSV? | Una fila por tramo: empleado, fecha, entrada, salida, duración, estado (cerrado, pendiente de salida) y corregido (sí/no). | HU-06 | ✅ |
+| P-10 | ¿Qué columnas lleva el CSV? | Una fila por tramo: empleado, fecha, entrada, salida, duración, estado (cerrado, pendiente de salida) y corregido (sí/no). La duración va en h:mm:ss (cambio del 01/12/2026): si se trunca cada tramo a minutos, la suma en la hoja de cálculo sale hasta un minuto por tramo por debajo del total del panel, que suma los segundos (CE-05). | HU-06 | ✅ |
 | P-11 | ¿Qué datos se piden del empleado? | Nombre y apellidos. Opcionalmente, un identificador interno de la empresa. Sin DNI ni teléfono (minimización de datos). | HU-04, RNF-06 | ✅ |
 | P-12 | ¿Se recuerda al empleado que fiche la salida? | Solo el aviso cuando el tramo pasa a pendiente de salida (P2). Los recordatorios a hora fija quedan fuera. | HU-09, RF-20 | ✅ |
 | P-13 | ¿Se puede fichar escribiendo? | Sí, con `/entrada` y `/salida` y con las palabras «entrada» y «salida» escritas tal cual, sin distinguir mayúsculas. Nada de lenguaje natural. | HU-02 | ✅ |

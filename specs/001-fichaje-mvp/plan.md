@@ -690,7 +690,8 @@ El guion es solo para leerlo mejor; el bot lo acepta con o sin él (7.3).
 
 **Exportar.** Desde y hasta (obligatorios) y empleado (opcional, «Todos» por defecto),
 y el botón «Descargar CSV». El CSV va en UTF-8 con BOM y separador `;` para que Excel y
-LibreOffice en español lo abran bien (RNF-11), con las columnas de P-10.
+LibreOffice en español lo abran bien (RNF-11), con las columnas de P-10. La duración va en
+h:mm:ss, para que su suma en la hoja de cálculo coincida con el total del panel (CE-05).
 
 **Corrección de un tramo** *(P2)*. Arriba, el tramo y su historial (fecha, autor, tipo,
 valor anterior, valor nuevo y motivo). Debajo, las acciones posibles: añadir la salida,
@@ -713,6 +714,7 @@ primera 02:30 del 25/10») salen junto al campo.
 | 24/11/2026 | Apartados 7 (flujo del bot) y 8 (pantallas del panel), con las decisiones D-14 a D-21. Aprobados el mismo día. Dos de ellas se anotan en la especificación (P-15 y P-16). |
 | 24/11/2026 | Al implementar T-03 y T-04: los permisos de D-07 se reparten entre `db/crear-usuarios.sql` y la migración `V2__permisos_aplicacion.sql`. |
 | 24/11/2026 | D-22: entidades relacionadas por id e inmutables donde corresponde (T-05). |
+| 01/12/2026 | Al probar CE-05 en Excel: la duración del CSV pasa de h:mm a h:mm:ss, porque truncar cada tramo a minutos hacía que la suma no cuadrara con el total del panel (P-10 de la especificación). |
 | 30/11/2026 | Al implementar T-34 a T-36: D-26; `/historial` muestra solo los días con fichajes; `CanalMensajeria` gana `avisarTramoPendiente`; el menú del panel lleva «Exportar» y «Registro». |
 | 30/11/2026 | Al implementar T-23 a T-33: `AdministradorDetalles` lleva la empresa y su zona horaria; el puerto `CanalMensajeria` recibe un `AvisoCorreccion` y el texto lo redacta `CanalTelegram`; D-25. |
 | 26/11/2026 | Al implementar T-14 a T-21: `BotTelegram.procesar` guarda en una transacción y devuelve la respuesta (`MensajeSaliente`); `BucleSondeo` la envía, de modo que un fallo al enviar no deshace lo guardado (2.5). |
