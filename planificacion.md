@@ -115,11 +115,11 @@ la parte de la memoria que se redacta.
 
 | Tarea | Memoria |
 |---|---|
-| Tabla de casos de prueba (como la memoria de ejemplo) | 11. Casos de prueba |
-| Pruebas funcionales del bot y del panel | 11. Pruebas funcionales |
-| Prueba de aislamiento con dos empresas ficticias | 11. Pruebas funcionales |
-| Capturas de evidencias | 11. Evidencias |
-| Errores encontrados y soluciones aplicadas | 11. Errores y soluciones |
+| ✅ Tabla de casos de prueba (como la memoria de ejemplo) — T-37: 26 casos, uno por RN y por HU, en el apartado 7.2 del borrador | 11. Casos de prueba |
+| ✅ Pruebas funcionales del bot y del panel — bot el 26/11, panel con bot el 01/12 y caducidad de la sesión (HU-04.7, la única sin prueba automática) el 02/12 | 11. Pruebas funcionales |
+| ✅ Prueba de aislamiento con dos empresas ficticias — `AislamientoIT` y a mano el 02/12 con `jorge` y `marta` (`capturas/aislamiento/`) | 11. Pruebas funcionales |
+| ✅ Capturas de evidencias — tres figuras en el apartado 7.3 del borrador (bot, panel con bot y aislamiento) | 11. Evidencias |
+| ✅ Errores encontrados y soluciones aplicadas — siete, en el apartado 7.4 del borrador | 11. Errores y soluciones |
 | Ensayar la demo completa (bot en el móvil + panel en el PC) | 8.1 Fase 6 |
 
 ### Jueves 03/12 — Fase 5: Documentación · Fase 6: Evaluación
