@@ -120,7 +120,7 @@ la parte de la memoria que se redacta.
 | ✅ Prueba de aislamiento con dos empresas ficticias — `AislamientoIT` y a mano el 02/12 con `jorge` y `marta` (`capturas/aislamiento/`) | 11. Pruebas funcionales |
 | ✅ Capturas de evidencias — tres figuras en el apartado 5.3 de la memoria (bot, panel con bot y aislamiento) | 11. Evidencias |
 | ✅ Errores encontrados y soluciones aplicadas — seis, en el apartado 5.5 de la memoria | 11. Errores y soluciones |
-| Ensayar la demo completa (bot en el móvil + panel en el PC) | 8.1 Fase 6 |
+| ✅ Ensayar la demo completa (bot en el móvil + panel en el PC) | 8.1 Fase 6 |
 
 ### Jueves 03/12 — Fase 5: Documentación · Fase 6: Evaluación
 

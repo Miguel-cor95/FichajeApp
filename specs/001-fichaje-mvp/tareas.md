@@ -86,7 +86,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 | ID | Tarea | Cumple | Prueba | Prio. |
 |---|---|---|---|---|
 | ✅ T-37 | Tabla de casos de prueba de la memoria (una fila por RN y por historia). | RNF-09, CE-03 | `mvn verify` en verde. Hecho el 02/12: 26 casos (CP-01 a CP-26) en el apartado 5.2 de la memoria. | P1 |
-| T-38 | Ensayo de la demo completa de CE-01 con el móvil y el PC, con capturas. | CE-01 | Capturas en la memoria. | P1 |
+| ✅ T-38 | Ensayo de la demo completa de CE-01 con el móvil y el PC, con capturas. | CE-01 | Capturas en la memoria. Ensayo hecho el 02/12, completo y sin fallos (`capturas/demo/`); contado en la Fase 6 de la memoria, con una figura. | P1 |
 | T-39 | Comprobar que no hay secretos en el historial de git. | CE-06, RNF-05 | Búsqueda del token y las contraseñas en `git log -p`. | P1 |
 
 ---

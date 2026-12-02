@@ -261,7 +261,11 @@ const contenido = [
   h3("Fase 5. Documentación (21/11/2026 – 03/12/2026)"),
   p("La documentación la he hecho a la vez que el resto. La especificación, el plan y la lista de tareas los iba actualizando con cada decisión, y esta memoria la he ido escribiendo apartado a apartado conforme terminaba cada fase."),
   h3("Fase 6. Despliegue y evaluación (02/12/2026 – 03/12/2026)"),
-  pending("Contar el ensayo de la demostración completa (el bot en el móvil y el panel en el PC) y la evaluación final frente a los objetivos."),
+  p("El 02/12 ensayé la demostración completa, con MySQL y la aplicación en mi PC y una cuenta real de Telegram. Como mis dos cuentas ya estaban vinculadas de las pruebas anteriores, empecé desvinculando en el panel la de Luis: al escribir /hoy, el bot contestó que esa cuenta ya no estaba vinculada. Después generé un código para Carmen y vinculé la cuenta con el enlace, que era lo que me faltaba por probar."),
+  p("Con la cuenta ya como Carmen fiché la entrada a las 18:37, consulté las horas de hoy y fiché la salida a las 18:40. Exporté el CSV y la duración coincidía con la del panel: 2 minutos y 43 segundos en el CSV y 2 minutos en el panel, que no muestra los segundos. Por último corregí la salida a las 18:41 desde el panel, con su motivo. Al empleado le llegó el aviso, y /historial ya daba 3 minutos y marcaba el día como corregido. Todo salió bien a la primera y sin tocar la base de datos a mano, que es lo que pedía la especificación."),
+  img("ensayo_demo.png", 600),
+  fcap("Ensayo de la demostración (02/12): la conversación de Carmen con el bot y, a la derecha, la corrección de su salida en el panel."),
+  pending("Contar la evaluación final frente a los objetivos."),
   h2("2.2. Planificación"),
   p("Para planificar y seguir las tareas uso GitHub Projects, el tablero que viene integrado en el propio repositorio. Con él organizo las tareas por estado (pendiente, en curso, terminada) y las veo como un cronograma. En esta tabla resumo las fechas de cada fase:"),
   table(

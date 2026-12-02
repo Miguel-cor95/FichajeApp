@@ -40,6 +40,33 @@ def conectar():
     sys.exit("No se pudo conectar con LibreOffice.")
 
 
+def arreglar_formato(doc):
+    """Corrige dos fallos de LibreOffice 26 al abrir el .docx (solo afecta al PDF).
+
+    - El número de página hereda el amarillo y la cursiva de los recuadros.
+    - Sin Consolas instalada, el código sale con una letra que no es monoespaciada.
+    """
+    campos = doc.getTextFields().createEnumeration()
+    while campos.hasMoreElements():
+        campo = campos.nextElement()
+        if campo.supportsService("com.sun.star.text.TextField.PageNumber"):
+            ancla = campo.getAnchor()
+            ancla.CharBackColor = -1
+            ancla.CharPosture = uno.Enum("com.sun.star.awt.FontSlant", "NONE")
+            ancla.CharColor = 0x808080
+            ancla.CharHeight = 9
+    parrafos = doc.getText().createEnumeration()
+    while parrafos.hasMoreElements():
+        parrafo = parrafos.nextElement()
+        if not parrafo.supportsService("com.sun.star.text.Paragraph"):
+            continue
+        trozos = parrafo.createEnumeration()
+        while trozos.hasMoreElements():
+            trozo = trozos.nextElement()
+            if trozo.CharFontName == "Consolas":
+                trozo.CharFontName = "Liberation Mono"
+
+
 def main():
     oficina = subprocess.Popen([
         "soffice", "--headless", "--invisible", "--norestore",
@@ -50,6 +77,7 @@ def main():
             "com.sun.star.frame.Desktop", ctx)
         doc = escritorio.loadComponentFromURL(
             uno.systemPathToFileUrl(DOCX), "_blank", 0, (propiedad("Hidden", True),))
+        arreglar_formato(doc)
         # Dos pasadas: la primera crea las entradas y la segunda ajusta los números
         # de página, que pueden moverse al ocupar el índice más espacio.
         for _ in range(2):
