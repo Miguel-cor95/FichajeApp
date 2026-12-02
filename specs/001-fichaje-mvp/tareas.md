@@ -85,7 +85,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | ID | Tarea | Cumple | Prueba | Prio. |
 |---|---|---|---|---|
-| T-37 | Tabla de casos de prueba de la memoria (una fila por RN y por historia). | RNF-09, CE-03 | `mvn verify` en verde. | P1 |
+| ✅ T-37 | Tabla de casos de prueba de la memoria (una fila por RN y por historia). | RNF-09, CE-03 | `mvn verify` en verde. Hecho el 02/12: 26 casos (CP-01 a CP-26) en el apartado 5.2 de la memoria. | P1 |
 | T-38 | Ensayo de la demo completa de CE-01 con el móvil y el PC, con capturas. | CE-01 | Capturas en la memoria. | P1 |
 | T-39 | Comprobar que no hay secretos en el historial de git. | CE-06, RNF-05 | Búsqueda del token y las contraseñas en `git log -p`. | P1 |
 
@@ -95,6 +95,7 @@ Antes del 27/11: el bot creado en @BotFather y el token en `.env` (lo hace el al
 
 | Fecha | Cambio |
 |---|---|
+| 02/12/2026 | T-37 hecha: 26 casos de prueba, uno por RN y por HU. Todos los escenarios de aceptación tenían prueba automática salvo HU-04.7 (la sesión se cierra a los 30 minutos), que se probó a mano: tras 31 minutos sin actividad, el panel lleva al inicio de sesión. Aislamiento probado también a mano con `jorge` y `marta` (`capturas/aislamiento/`). `mvn verify` pasa con 82 pruebas unitarias y 128 de integración (210). |
 | 01/12/2026 | Código congelado: desde hoy solo se corrigen errores. `mvn verify` pasa con 81 pruebas unitarias y 128 de integración, sin fallos ni pruebas omitidas, y no queda ningún TODO en `src/`. Siguen T-37 a T-39 (02/12 – 03/12). |
 | 30/11/2026 | T-34 a T-36 adelantadas: bloque 4 terminado, código completo antes de la congelación del 01/12. `mvn verify` pasa con 81 pruebas unitarias y 128 de integración. |
 | 30/11/2026 | T-29 y T-30 adelantadas (eran del 01/12): exportación CSV y prueba de aislamiento. Bloque 4 terminado salvo las P2 T-34 a T-36. `mvn verify` pasa con 80 pruebas unitarias y 118 de integración. |
