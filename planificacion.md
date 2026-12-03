@@ -133,7 +133,7 @@ la parte de la memoria que se redacta.
 | Captura final del roadmap de GitHub Projects | 8.2 |
 | ✅ Resumen y abstract (se escriben al final) — 03/12 | 2 |
 | Portada y agradecimientos — portada ✅; agradecimientos, del alumno | 1 y 3 |
-| ✅ Revisión: que no quede texto rojo de la plantilla — sin texto rojo (03/12); quedan 4 recuadros amarillos, ver `pendiente.md` | — |
+| ✅ Revisión: que no quede texto rojo de la plantilla — sin texto rojo (03/12); quedan 2 recuadros amarillos, ver `pendiente.md` | — |
 
 ### Viernes 04/12 – domingo 06/12 — Margen
 
