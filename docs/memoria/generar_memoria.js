@@ -40,7 +40,7 @@ const h1 = (text, { salto = false } = {}) => new Paragraph({ heading: HeadingLev
 const h2 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(text)] });
 const h3 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun(text)] });
 const h4 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_4, children: [new TextRun(text)] });
-// Título sin número y fuera del índice (Resumen, Abstract, Agradecimientos, Bibliografía y anexos).
+// Título sin número y fuera del índice (Resumen, Abstract, Bibliografía y anexos).
 const titulo = (text, { salto = false } = {}) => new Paragraph({
   pageBreakBefore: salto, keepNext: true, spacing: { before: salto ? 0 : 480, after: 240 },
   children: [new TextRun({ text, bold: true, size: 32, color: ACCENT })],
@@ -132,7 +132,7 @@ const portada = [
   centrado("Curso: 2026/2027", { size: 24 }),
 ];
 
-// ---------- Resumen, abstract y agradecimientos (sin número, antes del índice) ----------
+// ---------- Resumen y abstract (sin número, antes del índice) ----------
 
 const preliminares = [
   titulo("Resumen", { salto: true }),
@@ -143,8 +143,6 @@ const preliminares = [
   p("FichajeApp is a working time recording application for small and medium-sized businesses. Employees clock in and out from a Telegram bot, with a single tap and without installing anything, and each company's administrator manages staff and records from a web panel. The idea comes from remote work: if the working day already starts with a message to the team, clocking in can be just as easy."),
   p("The goal was to meet the requirements of article 34.9 of the Spanish Workers' Statute: recording the start and end time of each working day, keeping the records and making them available. I developed it with Java 21, Spring Boot and MySQL, following Spec-Driven Development: first the specification, then the technical plan and finally the code. The application is multi-tenant, and each administrator can only see their own company's data. Clock-in records are never modified: corrections are stored separately with their reason, and the database itself prevents the records from being deleted or rewritten."),
   p("All the objectives have been met, including the optional features: corrections with a notice to the employee, history and an administrator activity log. All 210 automated tests pass, and the full demonstration, from the phone to the panel and the CSV export, works without editing the database by hand. As future work, I recommend adding other messaging channels, such as Slack, Teams or WhatsApp, and moving the application to the cloud with the data protection guarantees required by the GDPR."),
-  titulo("Agradecimientos", { salto: true }),
-  pending("Opcional: a quién quiero agradecer la ayuda (la tutora, profesores, compañeros, familia)."),
 ];
 
 // ---------- Índice ----------
@@ -498,7 +496,7 @@ public ResultadoFichar fichar(String canal, String idExterno, TipoFichaje tipo,
   p("Al final me dio tiempo a hacer también las tres funciones que había dejado como opcionales. Con /historial el empleado ve sus jornadas de los últimos 30 días, con las corregidas marcadas. Cuando un tramo pasa a pendiente de salida, el bot se lo avisa una sola vez, y solo si la entrada es de los dos últimos días, para que al poner el aviso en marcha no le lleguen de golpe los de tramos olvidados hace meses. Y el panel tiene un registro con cada acción del administrador (altas, ediciones, bajas, códigos, desvinculaciones y exportaciones), quién la hizo y cuándo."),
   p("En la figura siguiente se ve la página del código de vinculación tal como sale justo después de generarlo, con el aviso de que solo se muestra esa vez. La corrección de un tramo, con su historial, se ve a la derecha de la figura del ensayo de la demostración (apartado 2.1, fase 6)."),
   img("panel_codigo.png", 520),
-  fcap("Código de vinculación de Carmen recién generado (el código y el enlace están tapados en la captura)."),
+  fcap("Código de vinculación de Carmen recién generado (01/12), con el enlace directo al bot. Ese código ya no vale."),
   h2("4.7. Seguridad y protección de datos"),
   p("Para entrar al panel hay que iniciar sesión, y cada administrador solo puede ver su empresa. Este aislamiento lo compruebo con una prueba de integración con dos empresas ficticias, y también lo he probado a mano (apartado 5.3)."),
   p("Estas son las medidas de seguridad:"),
