@@ -136,9 +136,13 @@ const portada = [
 
 const preliminares = [
   titulo("Resumen", { salto: true }),
-  pending("Se escribe al final del proyecto: qué he desarrollado, los objetivos, los resultados y las conclusiones, y lo que recomendaría para el futuro."),
+  p("FichajeApp es una aplicación de registro de jornada para pequeñas y medianas empresas. Los empleados fichan la entrada y la salida desde un bot de Telegram, con un solo toque y sin instalar nada, y el administrador de cada empresa gestiona la plantilla y los registros desde un panel web. La idea nace del teletrabajo: si la jornada ya empieza con un mensaje al equipo, fichar puede ser igual de fácil."),
+  p("El objetivo era cumplir lo que pide el artículo 34.9 del Estatuto de los Trabajadores: registrar cada día la hora de inicio y de fin, conservar los registros y tenerlos disponibles. La he desarrollado con Java 21, Spring Boot y MySQL, siguiendo Spec-Driven Development: primero la especificación, después el plan técnico y por último el código. La aplicación es multiempresa y cada administrador solo ve los datos de la suya. Los fichajes no se modifican nunca: las correcciones se guardan aparte con su motivo, y es la propia base de datos la que impide borrar o reescribir el registro."),
+  p("Se han cumplido todos los objetivos, también las funciones opcionales: correcciones con aviso al empleado, historial y registro de acciones. Las 210 pruebas automáticas pasan, y la demostración completa, del móvil al panel y a la exportación en CSV, funciona sin tocar la base de datos a mano. Como continuación, recomiendo añadir otros canales de mensajería, como Slack, Teams o WhatsApp, y llevar la aplicación a la nube con las garantías de protección de datos que exige el RGPD."),
   titulo("Abstract"),
-  pending("El mismo resumen, en inglés."),
+  p("FichajeApp is a working time recording application for small and medium-sized businesses. Employees clock in and out from a Telegram bot, with a single tap and without installing anything, and each company's administrator manages staff and records from a web panel. The idea comes from remote work: if the working day already starts with a message to the team, clocking in can be just as easy."),
+  p("The goal was to meet the requirements of article 34.9 of the Spanish Workers' Statute: recording the start and end time of each working day, keeping the records and making them available. I developed it with Java 21, Spring Boot and MySQL, following Spec-Driven Development: first the specification, then the technical plan and finally the code. The application is multi-tenant, and each administrator can only see their own company's data. Clock-in records are never modified: corrections are stored separately with their reason, and the database itself prevents the records from being deleted or rewritten."),
+  p("All the objectives have been met, including the optional features: corrections with a notice to the employee, history and an administrator activity log. All 210 automated tests pass, and the full demonstration, from the phone to the panel and the CSV export, works without editing the database by hand. As future work, I recommend adding other messaging channels, such as Slack, Teams or WhatsApp, and moving the application to the cloud with the data protection guarantees required by the GDPR."),
   titulo("Agradecimientos", { salto: true }),
   pending("Opcional: a quién quiero agradecer la ayuda (la tutora, profesores, compañeros, familia)."),
 ];
@@ -176,7 +180,10 @@ const contenido = [
   p("El teletrabajo no es algo minoritario. Según la VI Radiografía del Teletrabajo de InfoJobs (2026), uno de cada cuatro ocupados en España teletrabaja: un 19 % de forma híbrida y un 6 % en remoto total."),
   p("En cuanto a las aplicaciones de mensajería, WhatsApp es la más usada: según el Estudio de Redes Sociales 2026 de IAB Spain, la usa cada mes el 94 % de los internautas. En las empresas también se usa mucho Microsoft Teams, que viene con Microsoft 365, y en menor medida Telegram y Slack."),
   pending("Si encuentro un dato fiable sobre el uso de Teams y Slack en empresas españolas, lo añado aquí con su fuente."),
-  pending("Completar con lo que pide la plantilla: tipo de organización y sector (pymes de cualquier sector, también con teletrabajo), usuarios (los empleados y el administrador de cada empresa), infraestructura que necesitan (un móvil con Telegram y un PC para el panel) y limitaciones."),
+  p("FichajeApp va dirigida a pequeñas y medianas empresas de cualquier sector que tienen que llevar el registro de jornada y no quieren comprar un terminal de fichaje: un taller, una panadería, una gestoría o un equipo que teletrabaja. Las dos empresas de demostración que he usado en las pruebas, Talleres Norte y Panadería Atlántica, son de este tipo."),
+  p("Tiene dos tipos de usuarios. Los empleados solo usan el bot de Telegram, para fichar y consultar sus horas. El administrador de cada empresa, normalmente quien lleva el personal, usa el panel web. Los representantes de los trabajadores y la Inspección de Trabajo no usan la aplicación: reciben el CSV que les entrega el administrador."),
+  p("La empresa necesita muy poca infraestructura: cada empleado, un móvil con Telegram, y el administrador, un ordenador con navegador. La aplicación y la base de datos van en un solo equipo, que en esta versión es mi PC."),
+  p("También tiene limitaciones: todos los empleados necesitan una cuenta de Telegram, el panel funciona en local y no está publicado en Internet, y la aplicación no comprueba desde dónde ficha cada uno (apartado 4.7)."),
   h2("1.3. Justificación"),
   p("Desde mayo de 2019, el artículo 34.9 del Estatuto de los Trabajadores obliga a todas las empresas a llevar un registro diario de la jornada de sus trabajadores. De esa norma, lo que más ha influido en cómo he diseñado la aplicación es lo siguiente:"),
   bullet("El registro tiene que recoger la hora concreta de inicio y de fin de la jornada de cada trabajador."),
@@ -265,7 +272,7 @@ const contenido = [
   p("Con la cuenta ya como Carmen fiché la entrada a las 18:37, consulté las horas de hoy y fiché la salida a las 18:40. Exporté el CSV y la duración coincidía con la del panel: 2 minutos y 43 segundos en el CSV y 2 minutos en el panel, que no muestra los segundos. Por último corregí la salida a las 18:41 desde el panel, con su motivo. Al empleado le llegó el aviso, y /historial ya daba 3 minutos y marcaba el día como corregido. Todo salió bien a la primera y sin tocar la base de datos a mano, que es lo que pedía la especificación."),
   img("ensayo_demo.png", 600),
   fcap("Ensayo de la demostración (02/12): la conversación de Carmen con el bot y, a la derecha, la corrección de su salida en el panel."),
-  pending("Contar la evaluación final frente a los objetivos."),
+  p("Para cerrar el proyecto comparé lo que había hecho con los objetivos del apartado 1.1 y con los seis criterios de éxito que me puse en la especificación. Los criterios los cuento en el apartado 5.4 y los objetivos, en las conclusiones (apartado 6.1)."),
   h2("2.2. Planificación"),
   p("Para planificar y seguir las tareas uso GitHub Projects, el tablero que viene integrado en el propio repositorio. Con él organizo las tareas por estado (pendiente, en curso, terminada) y las veo como un cronograma. En esta tabla resumo las fechas de cada fase:"),
   table(
@@ -420,7 +427,39 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   p("FicharServicio une todo esto con la base de datos, y lo hace en una sola transacción. Primero mira si el mensaje ya se había atendido, porque Telegram puede entregar el mismo dos veces. Después comprueba que la cuenta está vinculada y que el empleado no está de baja, y bloquea su fila en MySQL para que un fichaje y una corrección del panel no se crucen. Con los fichajes del último medio año aplica las reglas y, si las supera, guarda el fichaje. Al final anota el mensaje como atendido. Si algo falla por el camino, no se guarda nada."),
   p("Lo de medio año lo decidí pensando en el registro de jornada. Un tramo sin salida es un día con el registro incompleto, así que prefiero que el bot se lo recuerde al empleado durante mucho tiempo, también después de unas vacaciones o una baja larga. Pasado ese plazo no se pierde nada: el fichaje sigue en la base de datos y el administrador lo ve en el panel."),
   p("Para anotar el mensaje no uso el save de Spring Data. Con una clave que ya existe, save no da error: intenta actualizar la fila. Uso persist, que sí falla, y así la clave primaria de la tabla es la última barrera contra un mensaje repetido."),
-  pending("Añadir las capturas del código de esta sección y explicar el panel cuando lo termine."),
+  p("Así decide ReglasFichaje qué pasa con una entrada. Es Java sin dependencias, así que la pruebo con JUnit sin base de datos:"),
+  ...code(`public ResultadoFichaje decidir(TipoFichaje tipo, Instant instante,
+        List<FichajeVigente> fichajes) {
+    // Las reglas se aplican a la hora de envío del mensaje (RN-07)
+    List<Tramo> tramos = CalculadoraJornadas.calcularTramos(fichajes, instante);
+    Optional<Instant> entradaAbierta = ultimaEntrada(tramos, EstadoTramo.EN_CURSO);
+    Optional<Instant> entradaPendiente =
+            ultimaEntrada(tramos, EstadoTramo.PENDIENTE_DE_SALIDA);
+    if (tipo == TipoFichaje.ENTRADA) {
+        if (entradaAbierta.isPresent()) {             // RN-01: doble entrada
+            return new ResultadoFichaje(Motivo.DOBLE_ENTRADA, entradaAbierta);
+        }
+        if (entradaPendiente.isPresent()) {           // RN-04: se acepta con aviso
+            return new ResultadoFichaje(Motivo.ENTRADA_CON_TRAMO_PENDIENTE,
+                    entradaPendiente);
+        }
+        return new ResultadoFichaje(Motivo.ENTRADA_ACEPTADA, Optional.empty());
+    }
+    ...                                               // la salida, igual
+}`),
+  p("El resultado no es un simple sí o no, sino un motivo junto con la hora de la entrada que afecta. Con eso el bot sabe qué contestar, y en un rechazo le puede recordar al empleado a qué hora fichó la entrada que tiene abierta."),
+  p("Y este es el método de FicharServicio que atiende cada mensaje. Con @Transactional, el fichaje y la marca de mensaje atendido se guardan juntos o no se guarda ninguno:"),
+  ...code(`@Transactional
+public ResultadoFichar fichar(String canal, String idExterno, TipoFichaje tipo,
+        Instant instante, String idMensaje) {
+    if (mensajes.yaProcesado(canal, idMensaje)) {     // RN-03: mensaje repetido
+        return new ResultadoFichar.Duplicado();
+    }
+    ResultadoFichar resultado = atender(canal, idExterno, tipo, instante);
+    mensajes.anotar(canal, idMensaje);                // persist: falla si ya existe
+    return resultado;
+}`),
+  p("El canal le llega como un texto («telegram») y no como algo de Telegram. Es la separación del apartado 4.1: si un día añado otro canal, este servicio no cambia."),
   h2("4.5. Bot de Telegram"),
   p("Para mí lo importante era que fichar costara un solo toque. Por eso el bot muestra un teclado fijo con cuatro botones debajo del campo de texto: Entrada, Salida, Hoy y Semana. Elegí este tipo de teclado, y no los botones que salen dentro de un mensaje, por un motivo técnico: al pulsarlo se envía un mensaje normal, y ese mensaje llega con la hora a la que el empleado lo mandó. Esa es la hora que guardo (regla RN-07), así que si la aplicación tarda en procesarlo la hora no cambia, y el empleado tampoco la puede manipular."),
   table(["Comando", "Qué hace"], [
@@ -458,7 +497,9 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   p("Las correcciones no tocan el fichaje original: se guardan aparte, con su autor, su motivo y el valor anterior y el nuevo, y la hora que cuenta se calcula a partir de ellas. Antes de guardar compruebo cómo quedarían los fichajes del empleado: si una corrección deja una salida sin entrada o dos tramos solapados, la rechazo y explico por qué. Solo rechazo la que añade un problema, no la que deja uno que ya estaba, porque del bot pueden venir varios tramos sin salida seguidos y hay que poder arreglarlos de uno en uno. Cuando la corrección se ha guardado, el bot avisa al empleado con la hora anterior, la nueva y el motivo."),
   p("La exportación a CSV sale de la misma consulta que el listado, así que los totales coinciden. La genero en UTF-8 con BOM y separada por punto y coma, porque es lo que necesitan Excel de escritorio y LibreOffice en español para abrirla bien a la primera (en Excel en la web hay que separar las columnas a mano, ver el apartado 5.5). La duración de cada tramo va en horas, minutos y segundos, para que al sumarla en la hoja de cálculo dé lo mismo que el panel. Si un nombre empieza por =, +, - o @, le pongo un apóstrofo delante: si no, la hoja de cálculo podría tomarlo como una fórmula y ejecutarla."),
   p("Al final me dio tiempo a hacer también las tres funciones que había dejado como opcionales. Con /historial el empleado ve sus jornadas de los últimos 30 días, con las corregidas marcadas. Cuando un tramo pasa a pendiente de salida, el bot se lo avisa una sola vez, y solo si la entrada es de los dos últimos días, para que al poner el aviso en marcha no le lleguen de golpe los de tramos olvidados hace meses. Y el panel tiene un registro con cada acción del administrador (altas, ediciones, bajas, códigos, desvinculaciones y exportaciones), quién la hizo y cuándo."),
-  pending("Añadir capturas del panel: listado de fichajes con el aviso de tramos pendientes, ficha del empleado con el código y la corrección de un tramo."),
+  p("En la figura siguiente se ve la página del código de vinculación tal como sale justo después de generarlo, con el aviso de que solo se muestra esa vez. La corrección de un tramo, con su historial, se ve a la derecha de la figura del ensayo de la demostración (apartado 2.1, fase 6)."),
+  img("panel_codigo.png", 520),
+  fcap("Código de vinculación de Carmen recién generado (el código y el enlace están tapados en la captura)."),
   h2("4.7. Seguridad y protección de datos"),
   p("Para entrar al panel hay que iniciar sesión, y cada administrador solo puede ver su empresa. Este aislamiento lo compruebo con una prueba de integración con dos empresas ficticias, y también lo he probado a mano (apartado 5.3)."),
   p("Estas son las medidas de seguridad:"),
@@ -472,7 +513,11 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   bullet("Sin HTTPS en la demostración: el panel funciona en local. Si lo publicara en Internet, tendría que usar HTTPS."),
   bullet("Telegram es un tercero: los chats con bots no tienen cifrado de extremo a extremo, así que Telegram puede leer los mensajes. Por eso el bot solo envía horas y totales."),
   bullet("Fichar por otro: un compañero podría fichar desde el móvil de otra persona. Evitarlo pediría geolocalización o biometría, que se salen del alcance de esta versión."),
-  pending("Escribir aquí cómo trato los datos personales (RGPD): qué datos guardo, para qué y qué se le explica al empleado al vincularse."),
+  h3("Protección de datos personales"),
+  p("Los fichajes son datos personales, así que he seguido el principio de minimización del RGPD: guardo solo lo necesario para llevar el registro de jornada. Del empleado guardo el nombre y los apellidos, el identificador numérico de su cuenta de Telegram, el nombre visible de esa cuenta en el momento de vincularse, para que el administrador la reconozca, y, si la empresa lo usa, un identificador interno. No pido DNI, teléfono ni ubicación. De cada fichaje guardo solo si es entrada o salida y la hora."),
+  p("La responsable de estos datos es la empresa, que es quien tiene la obligación legal de llevar el registro, y la aplicación es la herramienta con la que lo hace. Por eso, al vincularse, el bot le explica al empleado qué se guarda con este mensaje:"),
+  p("«Para registrar tu jornada, FichajeApp guarda tu nombre, el identificador de esta cuenta de Telegram y su nombre visible, y la hora de cada fichaje. No guarda tu teléfono ni tu ubicación. Tu empresa es la responsable de estos datos.»", { indent: { left: 567, right: 567 } }),
+  p("Como el artículo 34.9 del Estatuto de los Trabajadores obliga a conservar los registros cuatro años, en esta versión no se borra nada (RN-15): un empleado que se va se da de baja, no se elimina. Si cambia de móvil o deja la empresa, el administrador desvincula su cuenta y desde ese momento el bot ya no lo reconoce. Además, el empleado puede consultar sus propios registros en cualquier momento con /hoy, /semana y /historial, también estando de baja mientras su cuenta siga vinculada."),
 
   // 5
   h1("5. Pruebas y resultados"),
@@ -532,7 +577,17 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   fcap("Panel de Jorge (Panadería Atlántica): no aparece nadie de Talleres Norte."),
   p("Ese mismo día probé que la sesión del panel se cierra sola: entré como Marta, dejé el navegador 31 minutos sin tocarlo y, al volver a abrir la lista de empleados, el panel me llevó a la página de inicio de sesión: la sesión se había cerrado sola, como pide la especificación."),
   h2("5.4. Resultados obtenidos"),
-  pending("Poner capturas de la aplicación funcionando: el bot en el móvil y el panel de administración."),
+  p("Al terminar, pasan las 210 pruebas automáticas (82 unitarias y 128 de integración) y los 26 casos de prueba del apartado 5.2. Para saber si el proyecto estaba terminado, en la especificación me había puesto seis criterios de éxito, y este es el resultado:"),
+  table(["Criterio de éxito", "Resultado"], [
+    ["CE-01. La demostración completa funciona sin tocar la base de datos a mano.", "Cumplido. Lo comprobé en el ensayo del 02/12 (apartado 2.1, fase 6), incluida la parte P2: corrección, aviso al empleado y /historial."],
+    ["CE-02. Fichar cuesta un toque y la confirmación llega en menos de 3 segundos.", "Cumplido. Los botones del teclado fijo fichan con un toque, y en las pruebas con el móvil la confirmación llegó siempre al momento."],
+    ["CE-03. Todas las reglas de negocio tienen pruebas automáticas y pasan, incluida la de aislamiento.", "Cumplido. Cada regla tiene su caso de prueba (CP-01 a CP-17) y AislamientoIT pasa."],
+    ["CE-04. Los ejemplos de medianoche y de cambio de hora dan exactamente las horas indicadas.", "Cumplido. El turno de 22:00 a 06:00 da 8 horas en el lunes, y 7 y 9 horas en los cambios de hora de marzo y octubre (CP-05 y CP-06)."],
+    ["CE-05. El CSV se abre en Excel y en LibreOffice y sus totales coinciden con los del panel.", "Cumplido, con una limitación. En LibreOffice se abre bien a la primera. En Excel en la web hay que separar las columnas a mano (apartado 5.5), y no lo he podido probar en Excel de escritorio porque no lo tengo. Los totales coinciden desde que la duración va en h:mm:ss."],
+    ["CE-06. Ningún secreto aparece en el historial de git.", "Cumplido. El 03/12 revisé todo el historial: el archivo .env nunca se ha subido, y no aparece ni el token del bot ni ninguna contraseña."],
+  ], [3600, CONTENT_W - 3600]),
+  tcap("Criterios de éxito de la especificación y su resultado."),
+  p("Las capturas de la aplicación funcionando están en el apartado 5.3, para el bot y el panel juntos, y en el 2.1, con el ensayo de la demostración."),
   h2("5.5. Errores encontrados y soluciones aplicadas"),
   p("Estos son los problemas que me encontré durante el desarrollo y las pruebas, y cómo los resolví:"),
   table(["Fecha", "Qué pasó", "Solución"], [
@@ -548,7 +603,23 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   // 6
   h1("6. Conclusiones y trabajos futuros"),
   h2("6.1. Conclusiones"),
-  pending("Escribir mi valoración final: si he cumplido los objetivos, qué me ha costado más y qué he aprendido."),
+  p("Estoy contento con el resultado. He cumplido el objetivo general: los empleados de varias empresas registran su jornada desde Telegram y cada empresa la gestiona desde su panel, con lo que pide el artículo 34.9 del Estatuto de los Trabajadores. En la tabla siguiente repaso los objetivos específicos del apartado 1.1:"),
+  table(["Objetivo", "Cómo ha quedado"], [
+    ["Vincular la cuenta de Telegram con un código de un solo uso", "Hecho, con caducidad a las 24 horas, límite de intentos y enlace directo al bot."],
+    ["Fichar con un solo toque, con la hora del mensaje", "Hecho, con el teclado fijo del bot. La hora es la del envío, aunque la aplicación esté parada."],
+    ["Consultar las horas desde el bot", "Hecho, con /hoy y /semana, y además /historial, que era opcional."],
+    ["Panel web con inicio de sesión", "Hecho, con bloqueo tras cinco intentos y cierre de sesión a los 30 minutos."],
+    ["Exportar a CSV", "Hecho. Se abre bien en LibreOffice; en Excel en la web hay que separar las columnas."],
+    ["Cada administrador solo ve su empresa", "Hecho y comprobado con una prueba automática y a mano."],
+    ["Corregir sin borrar el original, con motivo y aviso", "Hecho, con el historial de cada tramo. Era opcional y me dio tiempo."],
+    ["Tratar los casos difíciles del registro", "Hecho: doble entrada, mensajes repetidos, salidas olvidadas, medianoche y cambios de hora, cada uno con sus pruebas."],
+    ["Esquema versionado y una prueba por regla", "Hecho, con Flyway y 210 pruebas automáticas."],
+  ], [3600, CONTENT_W - 3600]),
+  tcap("Objetivos específicos y cómo han quedado."),
+  p("Lo que más me ha costado ha sido todo lo relacionado con las horas. Parece fácil restar una salida menos una entrada, pero hay que decidir a qué día cuenta un turno que pasa de la medianoche, qué pasa la noche del cambio de hora y qué hacer cuando alguien se olvida de fichar la salida. Lo resolví guardando siempre las horas en UTC y pasándolas a la zona de la empresa solo para mostrarlas, y probando cada caso con un reloj fijo."),
+  p("También me costó decidir cómo conectar con Telegram. Lo cómodo era usar la librería más conocida, pero al leer su código vi que podía perder un fichaje si la aplicación fallaba en el peor momento, así que hice yo las llamadas a la API. Me llevó más trabajo, pero aprendí que hay que entender bien lo que hace una librería antes de usarla."),
+  p("El calendario era muy ajustado, unas dos semanas, y además perdí un día, el 29/11. Lo que me ha permitido terminar a tiempo ha sido Spec-Driven Development. Al principio me parecía que escribir la especificación y el plan antes de programar me iba a retrasar, pero fue al revés: cuando me puse a programar ya tenía resueltas las dudas importantes y cada tarea tenía su prueba, así que sabía exactamente cuándo estaba terminada. Los dos puntos de control, el del 26/11 y la congelación del código el 01/12, me ayudaron a no perder el rumbo."),
+  p("Por último, he aprendido que las pruebas a mano siguen haciendo falta aunque haya muchas automáticas. Los dos problemas del CSV, las columnas en Excel en la web y los totales que no cuadraban por el redondeo, solo aparecieron al abrir el archivo en una hoja de cálculo de verdad."),
   h2("6.2. Trabajos futuros"),
   h3("Nuevos canales de fichaje"),
   p("Como ampliación, me gustaría que los empleados pudieran fichar también desde Slack, Microsoft Teams y WhatsApp, para que cada empresa use la aplicación de mensajería con la que ya trabaja. Como el canal está separado del resto (apartado 4.1), cada canal nuevo sería solo otra implementación, sin cambiar las reglas de negocio."),
@@ -570,7 +641,8 @@ porFecha.computeIfAbsent(fecha, clave -> new ArrayList<>()).add(tramo);`),
   h3("Otras mejoras"),
   p("Mientras desarrollaba también apunté estas mejoras:"),
   bullet("Reenviar una confirmación que no llegó: si la aplicación se para justo entre guardar un fichaje y contestar al empleado, ahora mismo el fichaje queda guardado pero sin confirmación. Si guardara la respuesta junto al mensaje atendido, podría enviarla cuando Telegram volviera a entregar ese mensaje."),
-  pending("Añadir otras mejoras que se me ocurran durante el desarrollo."),
+  bullet("Borrar los registros pasados los cuatro años: ahora no se borra nada (RN-15). Habría que hacerlo con una tarea automática que solo pudiera borrar lo que ya no hay obligación de conservar."),
+  bullet("Exportar también a Excel (.xlsx), para que el archivo se abra bien en cualquier versión de Excel, también en la web, sin separar las columnas a mano."),
 
   // Bibliografía (sin número y fuera del índice, como pide la plantilla)
   titulo("Bibliografía", { salto: true }),
