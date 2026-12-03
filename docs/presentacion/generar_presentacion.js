@@ -232,12 +232,12 @@ s = nueva("CLARA", "Introducción", "He usado IA, y sé explicar lo que entrego"
 
 He usado Claude Code durante todo el proyecto: para debatir la arquitectura y las alternativas, y para escribir gran parte del código, de las pruebas y de la documentación a partir de la especificación. Se ve en el historial de GitHub, donde sus commits salen con su nombre.
 
-Lo que hice yo: la idea, los requisitos y las decisiones; revisar y aprobar la especificación, el plan y las tareas antes de programar; y probar la aplicación con cuentas reales. Así encontré el doble punto del saludo y que los totales del CSV no cuadraban con el panel.
+Lo que hice yo: la idea, los requisitos y las decisiones; revisar y aprobar la especificación, el plan y las tareas antes de programar; y probar la aplicación con cuentas reales. Así encontré el doble punto del saludo y que Excel en la web no separaba las columnas del CSV. Que los totales del CSV no cuadraban con el panel salió después, al comparar los dos con ayuda de Claude Code.
 
 Ahora voy a enseñar seis partes del código y por qué están hechas así.`);
 caja(s, 0.6, 1.6, 5.85, 3.75, CLARO);
 texto(s, "Con ayuda de la IA (Claude Code)", { x: 0.9, y: 1.78, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: AZUL });
-["Debatir la arquitectura y las alternativas", "Gran parte del código y de las pruebas", "Borradores de la documentación"].forEach((t, i) => {
+["Debatir la arquitectura y las alternativas", "Gran parte del código y de las pruebas", "Gran parte de la documentación"].forEach((t, i) => {
   circulo(s, String(i + 1), 0.9, 2.6 + i * 0.88, 0.5, AZUL);
   texto(s, t, { x: 1.6, y: 2.5 + i * 0.88, w: 4.6, h: 0.7, fontSize: 20, valign: "middle" });
 });

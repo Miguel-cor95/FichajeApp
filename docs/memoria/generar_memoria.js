@@ -315,7 +315,7 @@ const contenido = [
   table(["Herramienta", "Para qué la uso"], [
     ["Git y GitHub", "Control de versiones del código y de la documentación, en un repositorio público."],
     ["GitHub Projects", "Tablero y cronograma de las fases y las tareas (apartado 2.2)."],
-    ["Claude Code (Anthropic)", "Asistente de inteligencia artificial para debatir la arquitectura, comparar alternativas y configurar el entorno de desarrollo en la nube (un contenedor con Ubuntu 24.04)."],
+    ["Claude Code (Anthropic)", "Asistente de inteligencia artificial. Lo he usado como apoyo durante todo el proyecto: para debatir la arquitectura y las alternativas, para hacer gran parte del código, de las pruebas y de la documentación, y para configurar el entorno de desarrollo en la nube (un contenedor con Ubuntu 24.04)."],
     ["Visual Studio Code", "Editor, con las extensiones de Java y Spring Boot."],
     ["Java 21 y Maven 3.9", "Lenguaje de toda la aplicación y construcción del proyecto con sus dependencias."],
     ["Spring Boot 4.1.3", "Framework base: configuración, inyección de dependencias y servidor web. Elegí la 4.1.3, estable, y no la 4.2.0, recién publicada."],
