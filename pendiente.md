@@ -11,8 +11,8 @@ Estado al cerrar el 03/12: todas las tareas (T-01 a T-39) hechas y `mvn verify` 
 El alumno lo termina en el PC. Al acabar cada punto, marcarlo aquí y en `planificacion.md`, regenerar el PDF si cambia la memoria, y hacer commit, push y fusión en `main`.
 
 - [ ] **Revisar lo escrito en la nube el 03/12** (punto 3 de abajo), sobre todo las conclusiones (6.1, valoración personal). El 03/12, en el PC, se corrigieron en la memoria: CE-02 (dice que no se midió con cronómetro), «uno o dos minutos» (fue un minuto), Excel de escritorio (no probado), CP-23 y el repositorio (es público). Fin del Diseño: 25/11, como en el tablero (decidido por el alumno el 03/12). Ojo: el texto de #12 dice «Hecho el 24/11/2026» y el de #9 «Hecho el 22/11/2026», aunque en el tablero los dos tienen fecha 25/11.
-- [ ] **Recuadros amarillos (quedan 2):** agradecimientos y anexo A, cuando conteste la tutora. El 03/12, a petición del alumno, se buscaron fuentes: en el 1.2 no hay dato fiable de Teams y Slack en España y se dice así; en el 1.3 hay una comparativa con Sesame HR y Control Laboral, con sus webs oficiales en la bibliografía (Control Laboral ya ofrece fichar por Telegram: tenerlo presente en la defensa). **El alumno tiene que revisarla.**
-- [ ] **VS Code:** (03/12: en el PC está como Flatpak y su lista de extensiones está vacía, así que hoy no hay ninguna instalada) confirmar qué extensiones se usan de verdad y corregir la fila de la tabla de herramientas (apartado 3) y `notas.md`.
+- [ ] **Recuadros amarillos (quedan 2):** agradecimientos y anexo A, cuando conteste la tutora. El 03/12, a petición del alumno, se buscaron fuentes: en el 1.2, dos estudios que encontró el alumno (IDC 2024 y ECIC 2024), comprobados en el original y con su limitación; en el 1.3 hay una comparativa con Sesame HR y Control Laboral, con sus webs oficiales en la bibliografía (Control Laboral ya ofrece fichar por Telegram: tenerlo presente en la defensa). **El alumno tiene que revisarla.**
+- [x] **VS Code:** el alumno confirma el 03/12 que usa las extensiones de Java y Spring Boot; la memoria y `notas.md` ya lo decían. (En el PC, ese día, la lista de extensiones salía vacía.)
 - [ ] **GitHub Projects:** captura final del roadmap con todo en «Done» y sustituir con ella `docs/memoria/img/planificacion_tabla.png` y `planificacion_cronograma.png` (2.2). T-39 ya tiene su incidencia (#36). Antes, crear y cerrar la incidencia de la memoria del 03/12 en su fase, con Fase y fechas, y cerrar las fases 5 (#7) y 6 (#8) al terminar la memoria. Opcional: quitar las vistas *Quarterly roadmap* y *View 4*, los campos *Iteration* y *Quarter* y los «untitled project» vacíos.
 - [ ] **Preguntar a la tutora:** formato de entrega del código (de eso depende el anexo A), la fecha límite (¿14/01/2027?) y lo del CSV en Excel en la web.
 - [ ] **Defensa** (margen del 04/12 al 06/12): no está en el plan día a día. Si hay presentación, preparar las diapositivas a partir de la memoria y ensayar otra vez la demo (bot en el móvil y panel en el PC).
@@ -82,7 +82,7 @@ El alumno lo termina en el PC. Al acabar cada punto, marcarlo aquí y en `planif
 
 ## Herramientas
 
-- [ ] Confirmar qué extensiones de VS Code se usan de verdad (en `notas.md` pone «extensiones de Java y Spring Boot»).
+- [x] Confirmar qué extensiones de VS Code se usan de verdad (en `notas.md` pone «extensiones de Java y Spring Boot»).
 
 ## Prueba del bot con el móvil (T-22, en el PC)
 

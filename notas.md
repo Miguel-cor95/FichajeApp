@@ -16,7 +16,7 @@ Estados: ✅ usada · 📌 decidida (aún sin usar) · ❓ por confirmar
   - WhatsApp: 94 % de penetración mensual entre internautas (IAB Spain, Estudio de Redes Sociales 2026).
   - Teletrabajo: 1 de cada 4 ocupados teletrabaja, 19 % híbrido y 6 % remoto (VI Radiografía del Teletrabajo de InfoJobs, 2026, vía MuyPymes).
   - Ley 10/2021 de trabajo a distancia, art. 14: el registro horario también es obligatorio en teletrabajo (inicio y fin de jornada).
-- Buscado el 03/12/2026: sin dato fiable y actual sobre el uso de Teams y Slack en empresas españolas (solo estudios globales de 2018 o sin fuente). Se dice así en el 1.2.
+- Teams y Slack en España (03/12/2026, fuentes que encontró el alumno, comprobadas en el original): IDC, Telefónica Empresas y Microsoft, 2024, 79 % de 800 empresas medianas y grandes usa plataformas como Teams o Zoom (Servimedia); ECIC 2024, p. 39, Teams 58,8 % y Slack 11,7 % en España, con muestra muy pequeña (3,8 % de 626; los porcentajes encajan con unas 17 respuestas a esa pregunta).
 
 ---
 
