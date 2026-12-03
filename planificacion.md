@@ -127,13 +127,13 @@ la parte de la memoria que se redacta.
 | Tarea | Memoria |
 |---|---|
 | ✅ Capturas del código más relevante con su explicación — `ReglasFichaje` y `FicharServicio` en el 4.4, página del código de vinculación en el 4.6 (03/12) | 10. Desarrollo |
-| Preparar el anexo con el código fuente (o archivo aparte) | Anexo |
+| ✅ Preparar el anexo con el código fuente (o archivo aparte) — anexo A escrito (03/12); falta el ZIP final | Anexo |
 | ✅ Conclusiones (cumplimiento de objetivos, dificultades) y trabajos futuros — 6.1 con tabla de objetivos y 6.2 con dos mejoras más (03/12); resultados frente a los criterios de éxito en el 5.4 | 12 |
 | ✅ Bibliografía (a partir de `notas.md`) — ya estaba completa: 15 referencias | 13 |
 | Captura final del roadmap de GitHub Projects | 8.2 |
 | ✅ Resumen y abstract (se escriben al final) — 03/12 | 2 |
 | ✅ Portada — sin agradecimientos, por decisión del alumno (03/12) | 1 y 3 |
-| ✅ Revisión: que no quede texto rojo de la plantilla — sin texto rojo (03/12); queda 1 recuadro amarillo, ver `pendiente.md` | — |
+| ✅ Revisión: que no quede texto rojo de la plantilla — sin texto rojo (03/12); no queda ningún recuadro amarillo, ver `pendiente.md` | — |
 
 ### Viernes 04/12 – domingo 06/12 — Margen
 

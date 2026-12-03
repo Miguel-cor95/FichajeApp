@@ -332,7 +332,7 @@ const contenido = [
 
   // 4
   h1("4. Desarrollo del proyecto"),
-  p("En este apartado enseño las partes más importantes del código y explico cómo funcionan. El código completo va en el anexo A."),
+  p("En este apartado enseño las partes más importantes del código y explico cómo funcionan. El código completo lo entrego aparte, como explico en el anexo A."),
   p("La aplicación tiene dos interfaces, una para cada tipo de usuario: el bot de Telegram, con el que el empleado ficha y consulta sus horas, y el panel web, con el que el administrador gestiona a los empleados y consulta, corrige y exporta los registros. El diseño completo, con el texto exacto de cada respuesta del bot y todas las pantallas, está en los apartados 7 y 8 del plan técnico (carpeta specs/)."),
   h2("4.1. Arquitectura"),
   p("FichajeApp es una sola aplicación Spring Boot que contiene tanto el bot como el panel web. Lo hice así por simplicidad: un único proyecto que construyo, pruebo y ejecuto en mi PC. Dentro, he organizado el código en tres capas, cada una en su paquete:"),
@@ -668,8 +668,23 @@ public ResultadoFichar fichar(String canal, String idExterno, TipoFichaje tipo,
 
   // Anexos
   titulo("Anexo A. Código fuente", { salto: true }),
-  p("No incluyo todo el código en el cuerpo de la memoria; lo entrego como anexo o como archivo aparte."),
-  pending("Poner aquí cómo entrego el código cuando me lo confirme la tutora: ZIP, enlace al repositorio de GitHub o anexo dentro del PDF."),
+  p("El código completo está en el repositorio público de GitHub, https://github.com/Miguel-cor95/FichajeApp, con todo su historial, y también lo entrego en un archivo ZIP. El archivo .env, con las contraseñas y el token del bot, no se incluye. Estas son las partes principales (los paquetes están en src/main/java/es/fichajeapp):", { alignment: AlignmentType.LEFT }),
+  table(["Dónde", "Qué contiene"], [
+    ["dominio", "Las reglas, sin base de datos ni Telegram: CalculadoraJornadas, ReglasFichaje, ValidadorCorreccion y ReglasCodigo."],
+    ["aplicacion", "Los casos de uso: FicharServicio, ConsultaHorasServicio, VinculacionServicio, EmpleadosServicio, CorreccionServicio, ExportacionServicio y AvisosTramosTarea."],
+    ["infraestructura", "Telegram (BucleSondeo, BotTelegram y ClienteTelegram), el panel (controladores web), la seguridad y la persistencia."],
+    ["src/main/resources", "La configuración, las plantillas del panel y las migraciones de la base de datos."],
+    ["src/test", "Las 210 pruebas automáticas."],
+    ["db, specs y docs", "La preparación de MySQL, la especificación con su plan y sus tareas, y esta memoria."],
+  ], [2400, CONTENT_W - 2400]),
+  tcap("Partes principales del código."),
+  p("Para ejecutarlo hacen falta un JDK 21 o superior, Maven y MySQL 8:"),
+  numbered("Copiar .env.ejemplo como .env y poner las contraseñas, el token y el nombre del bot.", "pasos-anexo"),
+  numbered("Crear las bases de datos y los usuarios con db/crear-usuarios.sql, como explica su cabecera.", "pasos-anexo"),
+  numbered("Arrancar con los datos de demostración y el bot:", "pasos-anexo"),
+  ...code("mvn spring-boot:run -Dspring-boot.run.profiles=demo"),
+  numbered("Entrar en http://localhost:8080. El usuario de demostración está en el archivo V1000__datos_demo.sql.", "pasos-anexo"),
+  p("Las pruebas se lanzan con mvn verify y usan la base de datos fichajeapp_test.", { spacing: { before: 120, after: 120, line: 300 } }),
 ];
 
 // ---------- Documento ----------
@@ -701,6 +716,10 @@ const doc = new Document({
         style: { paragraph: { indent: { left: 720, hanging: 360 } } } }],
     }, {
       reference: "pasos",
+      levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT,
+        style: { paragraph: { indent: { left: 720, hanging: 360 } } } }],
+    }, {
+      reference: "pasos-anexo",
       levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT,
         style: { paragraph: { indent: { left: 720, hanging: 360 } } } }],
     }],
