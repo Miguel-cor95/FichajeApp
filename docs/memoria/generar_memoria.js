@@ -255,7 +255,7 @@ const contenido = [
   ], [1000, 2200, 5870]),
   tcap("Reglas de negocio principales."),
   p("Las demás tratan la salida sin entrada (RN-02), los mensajes que no se llegan a confirmar (RN-08), la coherencia de las correcciones (RN-10), el código de vinculación (RN-12), que una cuenta sea de un solo empleado (RN-13), las bajas (RN-14), la conservación de los registros (RN-15), el bloqueo del inicio de sesión (RN-16) y las fórmulas en el CSV (RN-17)."),
-  h3("Fase 2. Diseño de la solución (22/11/2026 – 25/11/2026)"),
+  h3("Fase 2. Diseño de la solución (22/11/2026 – 24/11/2026)"),
   p("Escribí el plan técnico, con 22 decisiones razonadas: la arquitectura y el modelo de datos (apartados 4.1 y 4.3), dónde se cumple cada regla y con qué prueba, qué hacer ante fallos, y el bot y el panel (apartados 4.5 y 4.6). La que más me costó fue cómo hablar con Telegram. Descarté la librería TelegramBots, la más conocida para Java, porque confirma a Telegram que ha recibido un mensaje antes de que mi aplicación lo guarde, y si fallara justo entonces se perdería el fichaje; además añade tres dependencias y su integración con Spring está preparada para la versión 3.5.5, no para la 4.1.3 que uso. Llamando yo a la API solo confirmo cada mensaje después de guardarlo."),
   p("Terminé la fase con la lista de tareas: 39 pasos pequeños, cada uno con el requisito que cumple y la prueba con la que lo doy por terminado. El diseño del bot y del panel me llevó más de lo previsto, pero el 24/11 recuperé el retraso terminando también la base del proyecto."),
   h3("Fase 3. Implementación y configuración (24/11/2026 – 01/12/2026)"),
@@ -276,7 +276,7 @@ const contenido = [
     ["Fase", "Inicio", "Fin"],
     [
       ["1. Análisis", "21/11/2026", "21/11/2026"],
-      ["2. Diseño", "22/11/2026", "25/11/2026"],
+      ["2. Diseño", "22/11/2026", "24/11/2026"],
       ["3. Implementación", "24/11/2026", "01/12/2026"],
       ["4. Pruebas", "26/11/2026", "02/12/2026"],
       ["5. Documentación", "21/11/2026", "03/12/2026"],
@@ -302,7 +302,7 @@ const contenido = [
     { keep: true }
   ),
   tcap("Hitos del proyecto."),
-  p("En la siguiente figura se ve la vista de tabla del proyecto en GitHub Projects al terminar, el 03/12, con las seis fases cerradas, sus fechas y sus subtareas hechas."),
+  p("En la siguiente figura se ve la vista de tabla del proyecto en GitHub Projects al terminar, con las seis fases cerradas, sus fechas y sus subtareas hechas."),
   img("planificacion_tabla.png", 600),
   fcap("Vista de tabla de las fases en GitHub Projects, todas terminadas."),
   p("Y este es el cronograma (vista Roadmap), donde se ve lo que dura cada fase y cómo se solapan la implementación, las pruebas y la documentación."),
