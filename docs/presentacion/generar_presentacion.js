@@ -250,22 +250,20 @@ etiquetas.forEach((d, i) => texto(s, d, { x: x0 + i * dia, y: 3.4, w: dia, h: 0.
 // ---------- IA ----------
 
 s = nueva("CLARA", "Cómo está hecho", "He usado IA, y sé explicar lo que entrego",
-`[0:45] BORRADOR: Miguel, confirma que cada punto es cierto y cámbialo si no lo es. Cuéntalo con tus palabras.
+`[0:45] He usado Claude Code durante todo el proyecto. Me sirvió para debatir la arquitectura y ver qué alternativas había, para generar el código y para guiarme en las pruebas. En el historial de GitHub se ve, porque sus commits salen con su nombre.
 
-He usado Claude Code durante todo el proyecto: para debatir la arquitectura y las alternativas, y para escribir gran parte del código, de las pruebas y de la documentación a partir de la especificación. Se ve en el historial de GitHub, donde sus commits salen con su nombre.
+Lo que he hecho yo: la idea y los requisitos; guiar la especificación y tomar las decisiones, y probar la aplicación con cuentas reales de Telegram buscando fallos. Así salieron, por ejemplo, el doble punto del saludo («S.L..») y que Excel en la web no separaba las columnas del CSV.
 
-Lo que hice yo: la idea, los requisitos y las decisiones; revisar y aprobar la especificación, el plan y las tareas antes de programar; y probar la aplicación con cuentas reales. Así encontré el doble punto del saludo y que Excel en la web no separaba las columnas del CSV. Que los totales del CSV no cuadraban con el panel salió después, al comparar los dos con ayuda de Claude Code.
-
-Ahora voy a enseñar seis partes del código y por qué están hechas así.`);
+Mi criterio ha sido no entregar nada que no sepa explicar. Ahora os enseño cómo está hecho y por qué.`);
 caja(s, 0.6, 1.6, 5.85, 3.75, CLARO);
 texto(s, "Con ayuda de la IA (Claude Code)", { x: 0.9, y: 1.78, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: AZUL });
-["Debatir la arquitectura y las alternativas", "Gran parte del código y de las pruebas", "Gran parte de la documentación"].forEach((t, i) => {
+["Debatir la arquitectura y las alternativas", "Generar el código", "Guiarme en las pruebas"].forEach((t, i) => {
   circulo(s, String(i + 1), 0.9, 2.6 + i * 0.88, 0.5, AZUL);
   texto(s, t, { x: 1.6, y: 2.5 + i * 0.88, w: 4.6, h: 0.7, fontSize: 20, valign: "middle" });
 });
 caja(s, 6.85, 1.6, 5.85, 3.75, CLARO);
 texto(s, "Lo que he hecho yo", { x: 7.15, y: 1.78, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: VERDE });
-["La idea, los requisitos y las decisiones", "Aprobar especificación, plan y tareas", "Probar con cuentas reales y hallar fallos"].forEach((t, i) => {
+["La idea y los requisitos", "Guiar la especificación y decidir", "Probar con cuentas reales y buscar fallos"].forEach((t, i) => {
   circulo(s, String(i + 1), 7.15, 2.6 + i * 0.88, 0.5, VERDE);
   texto(s, t, { x: 7.85, y: 2.5 + i * 0.88, w: 4.6, h: 0.7, fontSize: 20, valign: "middle" });
 });
