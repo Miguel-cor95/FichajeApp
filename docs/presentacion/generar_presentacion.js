@@ -147,11 +147,11 @@ burbuja(s, "Salida registrada a las 14:00. Tramo: 5\u00a0h\u00a058\u00a0min. Tot
 // ---------- 2. Problema ----------
 
 s = nueva("CLARA", "Introducción", "Un «buenos días, empiezo» no es un registro",
-`[0:30] La idea me surgió pensando en el teletrabajo. Cuando trabajas desde casa, empiezas el día con un mensaje al equipo. Ese mensaje marca de hecho el inicio de la jornada, pero no queda en ningún registro.
+`[0:45] La idea me surgió pensando en el teletrabajo. Cuando trabajas desde casa, empiezas el día con un mensaje al equipo. Ese mensaje marca de hecho el inicio de la jornada, pero no queda en ningún registro.
 
 Y el registro es obligatorio: desde mayo de 2019, el artículo 34.9 del Estatuto de los Trabajadores pide tres cosas: la hora de inicio y de fin, conservarlo cuatro años y tenerlo a disposición de los trabajadores, de sus representantes y de la Inspección. La ley de trabajo a distancia lo aplica también al teletrabajo.
 
-Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo: se olvida y se puede cambiar sin dejar rastro.
+Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo: se olvida y se puede cambiar sin dejar rastro. Mi idea fue aprovechar ese mensaje de buenos días: que fichar sea tan fácil como escribir en el chat, y que lo que quede guardado no se pueda reescribir.
 
 Dato: InfoJobs, VI Radiografía del Teletrabajo, 2026: 19 % híbrido y 6 % en remoto total.`);
 caja(s, 0.6, 1.65, 5.6, 4.95, NOCHE);
@@ -170,6 +170,28 @@ texto(s, "Lo que pide el artículo 34.9", { x: 6.9, y: 1.65, w: 5.8, h: 0.5, fon
   texto(s, a, { x: 7.95, y: y - 0.05, w: 4.75, h: 0.42, fontSize: 22, bold: true });
   texto(s, b, { x: 7.95, y: y + 0.4, w: 4.75, h: 0.75, fontSize: 18, color: GRIS });
 });
+
+// ---------- Comparativa ----------
+
+s = nueva("CLARA", "Introducción", "Otras aplicaciones de fichaje",
+`[0:45] Antes de empezar miré lo que ya existe. Ya hay aplicaciones de fichaje. Sesame HR es mucho más completa, pero pide contratar un mínimo de 15 empleados. Control Laboral también deja fichar por WhatsApp y por Telegram, así que la idea del chat no es nueva y no la presento como tal.
+
+Mi proyecto no compite con ellas en funciones. Es más pequeño y se centra en dos cosas: guardar siempre el fichaje original junto con cada corrección y su motivo, y poder añadir otros canales sin cambiar las reglas.
+
+(Precios consultados en sus webs el 03/12/2026. Revisarlos antes de la defensa.)`);
+const cab = (t) => ({ text: t, options: { bold: true, color: BLANCO, fill: { color: NAVY }, fontSize: 18 } });
+const cel = (t, o = {}) => ({ text: t, options: { fontSize: 18, color: NAVY, ...o } });
+const mia = { fill: { color: CLARO }, bold: true };
+s.addTable([
+  [cab(""), cab("Sesame HR"), cab("Control Laboral"), cab("FichajeApp")],
+  [cel("Cómo se ficha", { bold: true }), cel("Web, móvil, QR; WhatsApp en planes superiores"), cel("Entre otros, WhatsApp y Telegram"), cel("Telegram, con un toque", mia)],
+  [cel("Precio", { bold: true }), cel("71,25 €/mes (básico, mínimo 15 empleados)"), cel("Desde 19,90 €/mes el primer año"), cel("Proyecto académico, sin coste", mia)],
+  [cel("Alcance", { bold: true }), cel("Más completo"), cel("Producto comercial"), cel("Más pequeño, solo registro de jornada", mia)],
+], { x: 0.6, y: 1.6, w: 12.1, colW: [2.2, 3.5, 3.1, 3.3], rowH: [0.5, 0.8, 0.8, 0.8], border: { type: "solid", pt: 1, color: LINEA },
+  valign: "middle", margin: [0.06, 0.12, 0.06, 0.12], objectName: "Comparativa" });
+burbuja(s, "El fichaje original se guarda siempre, junto con cada corrección y su motivo", 0.6, 5.15, 5.85, 1.35, { size: 22, bold: true });
+burbuja(s, "Se pueden añadir otros canales sin cambiar las reglas", 6.85, 5.15, 5.85, 1.35, { size: 22, bold: true });
+
 
 // ---------- 3. Qué es ----------
 
@@ -227,7 +249,7 @@ etiquetas.forEach((d, i) => texto(s, d, { x: x0 + i * dia, y: 3.4, w: dia, h: 0.
 
 // ---------- IA ----------
 
-s = nueva("CLARA", "Introducción", "He usado IA, y sé explicar lo que entrego",
+s = nueva("CLARA", "Cómo está hecho", "He usado IA, y sé explicar lo que entrego",
 `[0:45] BORRADOR: Miguel, confirma que cada punto es cierto y cámbialo si no lo es. Cuéntalo con tus palabras.
 
 He usado Claude Code durante todo el proyecto: para debatir la arquitectura y las alternativas, y para escribir gran parte del código, de las pruebas y de la documentación a partir de la especificación. Se ve en el historial de GitHub, donde sus commits salen con su nombre.
@@ -283,6 +305,19 @@ texto(s, "Un mensaje no se pierde", { x: 9.1, y: 1.6, w: 3.7, h: 0.45, fontSize:
   circulo(s, String(i + 1), 9.1, y, 0.5, i === 4 ? AMBAR : AZUL, i === 4 ? NAVY : BLANCO, 18);
   texto(s, t, { x: 9.8, y: y - 0.1, w: 3.0, h: 0.7, fontSize: 18, valign: "middle", bold: i === 4 });
 });
+
+s = nueva("CLARA", "Cómo está hecho", "Modelo de datos",
+`[1:00] Este es el modelo de datos. Todo cuelga de la empresa: sus empleados y sus administradores. Así es como se aísla cada empresa: cada consulta del panel lleva la empresa del administrador que ha iniciado sesión.
+
+El empleado se vincula a una cuenta de Telegram con un código de un solo uso. Una vinculación no se borra: al desvincular se marca la fecha, y así se sabe qué cuenta fichó en cada momento.
+
+El fichaje solo guarda si es entrada o salida, la hora en UTC y de quién es. El fichaje no guarda la empresa: se saca a través del empleado. Las correcciones van en su propia tabla, apuntando al fichaje, con quién la hizo, la hora de antes y la de después y el motivo. Eso lo enseño con el código más adelante.
+
+Además hay dos tablas técnicas que no salen en el diagrama: mensaje_procesado, para no fichar dos veces el mismo mensaje, e intento_vinculacion_fallido, para limitar los intentos con códigos falsos.
+
+Las tablas las crea Flyway con migraciones SQL versionadas.`);
+s.addImage({ path: imgMemoria("modelo_datos.png"), x: 2.95, y: 1.3, w: 7.43, h: 5.57, altText: "Diagrama entidad-relación", objectName: "Modelo de datos" });
+
 
 // ---------- Código: reglas ----------
 
@@ -451,9 +486,7 @@ s = nueva("CLARA", "El código", "Un fichaje no se puede reescribir",
 1. No depende solo de mi código: el usuario de MySQL con el que trabaja la aplicación solo puede insertar en fichaje y en correccion, y no puede borrar en ninguna tabla. PermisosBaseDatosIT comprueba que MySQL rechaza cualquier intento. Además, la entidad lleva @Immutable.
 2. La hora que vale se calcula al leer: se parte del instante original y se aplican las correcciones en orden. Si hay una anulación, el fichaje deja de contar.
 
-Pregunta típica: ¿quién crea las tablas entonces? Otro usuario, fichajeapp_migra, que solo usa Flyway.
-
-(Si piden el modelo completo: diapositiva 21.)`);
+Pregunta típica: ¿quién crea las tablas entonces? Otro usuario, fichajeapp_migra, que solo usa Flyway.`);
 caja(s, 0.6, 1.65, 3.3, 2.0, CLARO);
 texto(s, "fichaje", { x: 0.85, y: 1.78, w: 2.8, h: 0.4, fontSize: 20, bold: true, color: AZUL });
 texto(s, "Salida · 18:40", { x: 0.85, y: 2.3, w: 2.8, h: 0.5, fontSize: 24, bold: true });
@@ -487,16 +520,18 @@ codigo(s, "FichajesVigentes.java (resumido)", [
 // ---------- 9. Demo ----------
 
 s = nueva("OSCURA", "Demo", "Demo en directo",
-`[2:30] Cambiar con Alt+Tab al panel y a Telegram en el PC. Orden:
-1. Panel (Marta): Empleados, ficha, generar código.
+`[3:30] Cambiar con Alt+Tab al panel y a Telegram en el PC. Ir despacio y contar lo que pasa en cada paso. Orden:
+1. Panel (Marta): Empleados, ficha, generar código. Enseñar que el código solo se ve una vez y caduca a las 24 horas.
 2. Telegram: abrir el enlace y pulsar Iniciar. Enseñar el mensaje de protección de datos.
-3. Entrada. Enseñar la respuesta. Pulsar Entrada otra vez: se rechaza.
-4. Hoy.
-5. Salida.
-6. Panel: ver el tramo y exportar el CSV.
-7. Corregir la salida con un motivo: llega el aviso al empleado. /historial lo marca como corregido.
+3. Entrada. Enseñar la respuesta. Pulsar Entrada otra vez: se rechaza (doble entrada).
+4. Hoy y Semana: el total sale provisional mientras el tramo está abierto.
+5. Salida, con el tramo y el total del día.
+6. Panel: Fichajes, filtrar por Carmen y hoy, ver el tramo. Exportar el CSV y abrirlo en LibreOffice: las tildes y las columnas salen bien.
+7. Corregir la salida con un motivo: llega el aviso al empleado. En el panel, el historial del tramo enseña el original y la corrección. En el bot, /historial lo marca como corregido.
+Si sobra tiempo: Registro del panel, donde queda anotado lo que ha hecho la administradora (código generado y corrección).
+Y, también si sobra: en una ventana privada, entrar como Jorge (Panadería Atlántica) y abrir la dirección de la ficha de Carmen: «No encontrado».
 
-Si algo falla: no más de 20 segundos intentándolo. Pulsar «Plan B» y seguir con las capturas del ensayo del 02/12 (diapositivas 17 a 19).
+Si algo falla: no más de 20 segundos intentándolo. Pulsar «Plan B» y seguir con las capturas del ensayo del 02/12 (diapositivas 19 a 21).
 
 Antes: la cuenta de Telegram tiene que estar desvinculada para poder enseñar el paso 2.`);
 const pasos = [["Vincular", "código de un solo uso"], ["Entrada", "un toque"], ["Hoy", "consulta sus horas"], ["Salida", "con el total"], ["Exportar", "CSV del periodo"], ["Corregir", "con motivo y aviso"]];
@@ -509,7 +544,7 @@ pasos.forEach(([a, b], i) => {
   texto(s, b, { x: x + 1.1, y: y + 0.9, w: 2.6, h: 0.5, fontSize: 18, color: BLANCO });
 });
 texto(s, "Azul claro: bot de Telegram. Azul oscuro: panel web.", { x: 0.6, y: 6.15, w: 7.5, h: 0.45, fontSize: 18, color: LINEA, valign: "middle" });
-s.addText([{ text: "Plan B: capturas", options: { hyperlink: { slide: 17, tooltip: "Ir a las capturas del ensayo" }, color: BLANCO } }], { shape: S.roundRect, rectRadius: 0.15, x: 9.9, y: 6.1, w: 2.8, h: 0.6,
+s.addText([{ text: "Plan B: capturas", options: { hyperlink: { slide: 19, tooltip: "Ir a las capturas del ensayo" }, color: BLANCO } }], { shape: S.roundRect, rectRadius: 0.15, x: 9.9, y: 6.1, w: 2.8, h: 0.6,
   fill: { color: GRIS }, color: BLANCO, fontSize: 18, align: "center", valign: "middle", margin: 0, objectName: "Plan B" });
 
 // ---------- 10. Pruebas ----------
@@ -521,7 +556,7 @@ Además hay 26 casos de prueba y tres rondas a mano con Telegram de verdad. El a
 
 Las pruebas a mano siguen haciendo falta: los dos problemas del CSV solo aparecieron al abrirlo en una hoja de cálculo.
 
-(Captura del aislamiento: diapositiva 22.)`);
+(Captura del aislamiento: diapositiva 22. Seguridad y RGPD: 23. Errores encontrados: 24.)`);
 s.addChart(pres.charts.BAR, [{ name: "Pruebas", labels: ["Reglas del dominio", "Bot (unitarias)", "Base de datos", "Servicios con MySQL", "Bot con MySQL", "Panel web"], values: [39, 43, 21, 45, 24, 38] }], {
   x: 0.5, y: 1.45, w: 7.3, h: 5.3, barDir: "bar", catAxisOrientation: "maxMin", barGapWidthPct: 45, chartColors: [TEMA.colores.accent1],
   showTitle: true, title: "Pruebas por nivel", titleFontSize: 18, titleColor: C.text1, titleFontFace: "+mn-lt",
@@ -566,11 +601,12 @@ s = nueva("OSCURA", "Resultados", "Lo siguiente: más canales y la nube",
 PREGUNTAS PROBABLES
 - ¿En qué se diferencia de Control Laboral, que ya ficha por Telegram? No compito en funciones. Guardo siempre el original con cada corrección y su motivo, lo garantiza la base de datos, y el canal está separado de las reglas.
 - ¿Qué pasa si se cae la aplicación? Telegram guarda los mensajes y los vuelve a entregar; se registra la hora de envío. (Plazo exacto de Telegram: hasta 24 horas.)
+- ¿Qué problemas has tenido? Diapositiva 24.
 - ¿Y si ficha un compañero? Es una limitación conocida; pediría geolocalización o biometría.
-- ¿RGPD? Solo lo necesario, sin teléfono ni ubicación. La empresa es la responsable y el bot lo explica al vincularse.
+- ¿Seguridad o RGPD? Diapositiva 23. Solo lo necesario, sin teléfono ni ubicación. La empresa es la responsable y el bot lo explica al vincularse.
 - ¿Por qué no una hexagonal completa? Duplicaría clases sin ganar nada; lo que puede cambiar es el canal.
 - ¿Por qué long polling y no webhook? Sin URL pública y nadie puede mandarme mensajes falsos. Para varias copias haría falta webhook.
-- ¿Cómo has usado la IA? Diapositiva 5. Decir la verdad, tal como fue: en el historial público de GitHub se ve qué commits son de Claude.`);
+- ¿Cómo has usado la IA? Diapositiva 6. Decir la verdad, tal como fue: en el historial público de GitHub se ve qué commits son de Claude.`);
 [["Slack", "API gratuita y sin URL pública: el más sencillo"], ["Teams", "Sin coste de API, pero pide una organización de Microsoft 365"], ["WhatsApp", "Los mensajes se cobran por unidad"]].forEach(([a, b], i) => {
   const x = 0.6 + i * 4.15;
   caja(s, x, 1.6, 3.8, 1.75, NAVY, { borde: AZUL });
@@ -602,42 +638,65 @@ texto(s, [
 ], { x: 0.9, y: 5.4, w: 11.6, h: 1.1, fontSize: 18, bold: true, color: BLANCO, fontFace: "Courier New", valign: "middle" });
 
 s = nueva("CLARA", "Reserva", "Plan B (3/3): corregir y avisar",
-"Reserva de la demo. La salida pasa de 18:40 a 18:41 con su motivo. El original sigue en el historial y al empleado le llega el aviso. Al terminar, pulsar «Volver» para seguir en la diapositiva 14.");
+"Reserva de la demo. La salida pasa de 18:40 a 18:41 con su motivo. El original sigue en el historial y al empleado le llega el aviso. Al terminar, pulsar «Volver» para seguir en la diapositiva 16.");
 foto(s, img("panel_correccion.png"), "Historial del tramo en el panel, con la corrección", 0.6, 1.6, 7.4, 3.641);
 foto(s, img("bot_corregir.png"), "Aviso de la corrección y /historial en el bot", 8.35, 1.6, 4.35, 1.951);
 texto(s, "El original sigue ahí, con quién lo cambió, cuándo y por qué", { x: 8.35, y: 3.85, w: 4.35, h: 1.1, fontSize: 22, bold: true });
-s.addText([{ text: "Volver", options: { hyperlink: { slide: 14, tooltip: "Seguir con las pruebas" }, color: BLANCO } }], { shape: S.roundRect, rectRadius: 0.15, x: 0.6, y: 5.75, w: 2.2, h: 0.6,
+s.addText([{ text: "Volver", options: { hyperlink: { slide: 16, tooltip: "Seguir con las pruebas" }, color: BLANCO } }], { shape: S.roundRect, rectRadius: 0.15, x: 0.6, y: 5.75, w: 2.2, h: 0.6,
   fill: { color: GRIS }, color: BLANCO, fontSize: 18, align: "center", valign: "middle", margin: 0, objectName: "Volver" });
-
-// ---------- 4. Comparativa ----------
-
-s = nueva("CLARA", "Reserva", "Otras aplicaciones de fichaje",
-`Solo por si preguntan en qué se diferencia. Ya hay aplicaciones de fichaje. Sesame HR es mucho más completa, pero pide contratar un mínimo de 15 empleados. Control Laboral también deja fichar por WhatsApp y por Telegram, así que la idea del chat no es nueva y no la presento como tal.
-
-Mi proyecto no compite con ellas en funciones. Es más pequeño y se centra en dos cosas: guardar siempre el fichaje original junto con cada corrección y su motivo, y poder añadir otros canales sin cambiar las reglas.
-
-(Precios consultados en sus webs el 03/12/2026. Revisarlos antes de la defensa.)`);
-const cab = (t) => ({ text: t, options: { bold: true, color: BLANCO, fill: { color: NAVY }, fontSize: 18 } });
-const cel = (t, o = {}) => ({ text: t, options: { fontSize: 18, color: NAVY, ...o } });
-const mia = { fill: { color: CLARO }, bold: true };
-s.addTable([
-  [cab(""), cab("Sesame HR"), cab("Control Laboral"), cab("FichajeApp")],
-  [cel("Cómo se ficha", { bold: true }), cel("Web, móvil, QR; WhatsApp en planes superiores"), cel("Entre otros, WhatsApp y Telegram"), cel("Telegram, con un toque", mia)],
-  [cel("Precio", { bold: true }), cel("71,25 €/mes (básico, mínimo 15 empleados)"), cel("Desde 19,90 €/mes el primer año"), cel("Proyecto académico, sin coste", mia)],
-  [cel("Alcance", { bold: true }), cel("Más completo"), cel("Producto comercial"), cel("Más pequeño, solo registro de jornada", mia)],
-], { x: 0.6, y: 1.6, w: 12.1, colW: [2.2, 3.5, 3.1, 3.3], rowH: [0.5, 0.8, 0.8, 0.8], border: { type: "solid", pt: 1, color: LINEA },
-  valign: "middle", margin: [0.06, 0.12, 0.06, 0.12], objectName: "Comparativa" });
-burbuja(s, "El fichaje original se guarda siempre, junto con cada corrección y su motivo", 0.6, 5.15, 5.85, 1.35, { size: 22, bold: true });
-burbuja(s, "Se pueden añadir otros canales sin cambiar las reglas", 6.85, 5.15, 5.85, 1.35, { size: 22, bold: true });
-
-s = nueva("CLARA", "Reserva", "Modelo de datos completo",
-"Solo por si preguntan. Nueve tablas principales y dos técnicas (mensaje_procesado e intento_vinculacion_fallido). El fichaje no guarda la empresa: se saca a través del empleado.");
-s.addImage({ path: imgMemoria("modelo_datos.png"), x: 2.95, y: 1.3, w: 7.43, h: 5.57, altText: "Diagrama entidad-relación", objectName: "Modelo de datos" });
 
 s = nueva("CLARA", "Reserva", "Aislamiento entre empresas",
 "Solo por si preguntan. Jorge, de Panadería Atlántica, intenta abrir un empleado de Talleres Norte cambiando el número en la dirección. También lo comprueba AislamientoIT.");
 foto(s, img("aislamiento_404.png"), "Página No encontrado", 0.6, 1.6, 12.1, 2.593);
 texto(s, "Jorge administra Panadería Atlántica y pide un empleado de Talleres Norte: la respuesta es la misma que si no existiera.", { x: 0.6, y: 4.6, w: 12.1, h: 1.0, fontSize: 24, bold: true });
+
+// ---------- Reserva: seguridad y RGPD ----------
+
+s = nueva("CLARA", "Reserva", "Seguridad y protección de datos",
+`Solo por si preguntan (apartado 4.7 de la memoria).
+
+Panel: las contraseñas se guardan con un hash, la cuenta se bloquea 15 minutos tras 5 intentos fallidos, la sesión se cierra a los 30 minutos sin actividad y los formularios llevan protección CSRF, que Spring Security trae activa.
+
+Bot: el empleado se identifica por el número de su cuenta de Telegram, no por el alias, que se puede cambiar. El código de vinculación es de un solo uso, caduca a las 24 horas, tiene límite de intentos y solo se guarda su hash. Con long polling nadie puede mandarme mensajes haciéndose pasar por Telegram.
+
+Código: las plantillas escapan el texto, las consultas van con parámetros, la empresa sale de la sesión, el token no sale en los logs y MySQL tiene un usuario con los permisos justos. En el CSV, un valor que empieza por =, +, - o @ lleva un apóstrofo delante para que la hoja de cálculo no lo ejecute como fórmula.
+
+RGPD: minimización. Guardo el nombre, el identificador de Telegram, el nombre visible de la cuenta y la hora de cada fichaje. Ni DNI, ni teléfono, ni ubicación. La responsable es la empresa, porque es quien tiene la obligación de llevar el registro, y el bot lo explica al vincularse. No se borra nada porque la ley obliga a conservarlo cuatro años: un empleado que se va se da de baja.`);
+[["Panel web", ["Contraseñas con hash", "Bloqueo de 15 min tras 5 intentos", "Sesión de 30 min y CSRF"]],
+ ["Bot de Telegram", ["Se identifica por el número de cuenta", "Código de un solo uso, 24 h, solo su hash", "Long polling: nadie se hace pasar por Telegram"]],
+ ["Código", ["Consultas con parámetros", "Empresa de la sesión, token fuera de los logs", "CSV sin fórmulas ejecutables"]]].forEach(([a, lista], i) => {
+  const y = 1.5 + i * 1.75;
+  caja(s, 0.6, y, 6.6, 1.55, CLARO);
+  texto(s, a, { x: 0.85, y: y + 0.12, w: 6.1, h: 0.4, fontSize: 20, bold: true, color: AZUL });
+  texto(s, lista.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < lista.length - 1 } })),
+    { x: 0.85, y: y + 0.55, w: 6.1, h: 0.95, fontSize: 16, paraSpaceAfter: 2 });
+});
+texto(s, "Datos personales (RGPD)", { x: 7.6, y: 1.5, w: 5.1, h: 0.45, fontSize: 22, bold: true });
+[["✓", VERDE, "Nombre, número de cuenta de Telegram y su nombre visible"], ["✓", VERDE, "Si es entrada o salida, y la hora"], ["✕", AMBAR, "Ni DNI, ni teléfono, ni ubicación"]].forEach(([m, c, t], i) => {
+  const y = 2.15 + i * 0.7;
+  circulo(s, m, 7.6, y, 0.42, c, BLANCO, 16);
+  texto(s, t, { x: 8.2, y: y - 0.08, w: 4.5, h: 0.6, fontSize: 17, valign: "middle" });
+});
+burbuja(s, "Para registrar tu jornada, FichajeApp guarda tu nombre, el identificador de esta cuenta de Telegram y su nombre visible, y la hora de cada fichaje. No guarda tu teléfono ni tu ubicación. Tu empresa es la responsable de estos datos.",
+  7.6, 4.4, 5.1, 2.3, { fill: GRIS, size: 15 });
+
+// ---------- Reserva: errores encontrados ----------
+
+s = nueva("CLARA", "Reserva", "Errores encontrados y cómo los resolví",
+`Solo por si preguntan qué problemas he tenido (apartado 5.5 de la memoria). Los dos del CSV son los que más me enseñaron: solo salieron al abrir el archivo en una hoja de cálculo, no en las pruebas automáticas.`);
+const filas = [
+  ["25/11", "El PDF de la memoria salía con otra fuente en el código", "Usar una versión estable de LibreOffice"],
+  ["26/11", "El Java 25 del PC no traía el compilador", "Instalar el JDK completo; compila para Java 21"],
+  ["26/11", "MariaDB ya ocupaba el puerto 3306", "MySQL 8.4 en un contenedor de podman, en el 3307"],
+  ["26/11", "El bot decía «Talleres Norte S.L..»", "No añadir el punto si ya lo lleva, con su prueba"],
+  ["01/12", "En Excel en la web el CSV salía en una columna", "Se deja: LibreOffice lo abre bien. Es una limitación"],
+  ["01/12", "Los totales del CSV daban un minuto menos", "Duración en h:mm:ss: ahora cuadra con el panel"],
+];
+s.addTable([
+  [cab("Fecha"), cab("Qué pasó"), cab("Cómo lo resolví")],
+  ...filas.map(([a, b, c]) => [cel(a, { bold: true, fontSize: 16 }), cel(b, { fontSize: 16 }), cel(c, { fontSize: 16 })]),
+], { x: 0.6, y: 1.5, w: 12.1, colW: [1.2, 5.3, 5.6], rowH: [0.5, 0.68, 0.68, 0.68, 0.68, 0.68, 0.68], border: { type: "solid", pt: 1, color: LINEA },
+  valign: "middle", margin: [0.06, 0.12, 0.06, 0.12], objectName: "Errores" });
 
 // ---------- Guardar y poner los colores del tema ----------
 
