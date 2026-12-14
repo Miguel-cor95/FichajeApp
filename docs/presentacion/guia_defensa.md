@@ -97,3 +97,72 @@ commits son de Claude, así que lo que digas tiene que cuadrar con eso y con la 
 - Qué cambié o rechacé de lo que propuso:
 - Qué fallo encontré yo:
 - Qué he aprendido que antes no sabía:
+
+## 6. Chuleta del simulacro (14/12)
+
+Respuestas repasadas en voz alta. Dilas con tus palabras, no de memoria literal.
+
+**¿Cómo has usado la IA?** Claude Code me sirvió para debatir la arquitectura y ver qué
+alternativas había, para generar el código y para guiarme en las pruebas. La idea, los
+requisitos, guiar la especificación y las decisiones, y probar con cuentas reales buscando
+fallos (el «S.L..», el CSV en Excel) los hice yo. Lo que genera la IA lo he revisado y
+probado, y sé explicar cada parte. *(Prepara también: ¿qué le corregiste? ¿qué has aprendido?)*
+
+**¿Por qué las reglas no saben que existe Telegram?** Son Java puro, sin Telegram ni base de
+datos. Para pasar a WhatsApp o Slack solo escribo la parte que habla con ese canal, y las
+reglas se prueban sin arrancar nada.
+
+**¿Qué pasa al corregir un fichaje?** El original no se toca nunca. La corrección es una fila
+nueva en `correccion`: qué fichaje, hora de antes y de después, quién, cuándo y por qué (el
+motivo es obligatorio). La ley pide un registro fiable: se puede corregir, pero todo deja rastro.
+
+**Mensaje repetido de Telegram.** Cada mensaje trae un identificador; se apunta en
+`mensaje_procesado` en la misma transacción que el fichaje. Si vuelve, se ignora. *Ojo:* si el
+empleado pulsa Entrada dos veces son dos mensajes distintos: eso es la regla de doble entrada.
+
+**Cambio de hora y olvido (son dos cosas).** Guardo el instante en UTC (`Instant`) y resto: la
+noche de marzo da 7 h y la de octubre 9 h, que es lo real. Aparte, si una entrada lleva más de
+16 h abierta, queda pendiente, suma 0 y la salida la pone el administrador.
+
+**Empleado de otra empresa en la URL.** La empresa sale de la sesión, nunca del navegador, y
+todas las consultas filtran por ella. Sale 404, igual que si no existiera: un 403 confirmaría
+que existe.
+
+**Unitaria o de integración.** Las unitarias (82) prueban las reglas solas, sin base de datos:
+la pieza en el banco. Las de integración (128) arrancan Spring con un MySQL real: el coche montado.
+
+**¿Y si ficha un compañero por otro?** Limitación conocida y dejada fuera a propósito. Se podría
+resolver con GPS o biometría, pero la biometría es un dato especialmente protegido por el RGPD.
+
+**Si la demo falla.** Máximo 20 segundos. «Plan B», capturas y «Volver».
+
+**¿Por qué Telegram y no WhatsApp?** API gratuita y bot en minutos con BotFather (WhatsApp
+cobra por mensaje y pide cuenta de empresa verificada); long polling, así que funciona en mi PC
+sin publicar nada en Internet; y añadir WhatsApp sería otra pieza de infraestructura.
+
+**¿Por qué sin librería de Telegram?** La librería confirma el mensaje a Telegram antes de que
+yo lo guarde: si la app falla en ese momento, el fichaje se pierde. Yo guardo primero y confirmo
+después (avanzar el `offset`). Además, tres dependencias menos, y su integración con Spring era
+para la 3.5, no la 4.1.3.
+
+**¿Qué es una transacción?** Todo o nada, como una transferencia bancaria. Al fichar, guardo el
+fichaje y apunto el mensaje en la misma transacción: ni duplicados ni perdidos. Dentro, bloqueo
+al empleado (`FOR UPDATE`) para que no se cruce con una corrección del panel.
+
+**¿Por qué dos usuarios de MySQL?** `fichajeapp_migra` lo usa Flyway para crear las tablas;
+`fichajeapp` es el de la aplicación, con permisos mínimos: en fichajes y correcciones solo
+insertar, y no puede borrar nada. Aunque el código fallara, MySQL no deja reescribir un
+fichaje (`PermisosBaseDatosIT`). Es el principio de mínimo privilegio.
+
+**¿Qué es Spring Boot?** Un framework de Java para aplicaciones de servidor (no es la base de
+datos: esa es MySQL). Es el estándar y lo practicamos en clase. Me dio hecho el panel
+(Spring MVC y Thymeleaf), el login (Spring Security), el acceso a MySQL (Spring Data JPA) y las
+transacciones, y así me centré en las reglas.
+
+**¿Qué hace Flyway?** Crea y actualiza las tablas con scripts SQL numerados (V1, V2…); al
+arrancar aplica los que falten. La base de datos queda versionada como el código.
+
+**¿Qué es SDD y te sirvió?** Primero se especifica qué tiene que hacer la aplicación y por qué
+(sin tecnología), después el cómo en un plan técnico, luego las tareas y al final el código.
+Resolví 13 dudas antes de programar (olvidar la salida, turnos de medianoche), cada requisito
+tiene su tarea y su prueba, y terminé en plazo.
