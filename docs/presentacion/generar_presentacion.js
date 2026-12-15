@@ -521,9 +521,9 @@ texto(s, [
 ], { x: 0.9, y: 5.4, w: 11.6, h: 1.1, fontSize: 18, bold: true, color: BLANCO, fontFace: "Courier New", valign: "middle" });
 
 s = nueva("CLARA", "Demo", "Funcionando (3/3): corregir y avisar",
-`[0:40] Por último, la administradora corrige la salida y escribe el motivo, que es obligatorio.
-El original sigue ahí, con la corrección debajo.
-Y a Carmen le llega un aviso por Telegram.`);
+`[0:40] La administradora corrige una salida y tiene que escribir el motivo, que es obligatorio.
+El original se queda, la corrección va debajo, y a Carmen le llega un aviso por Telegram.
+(Señalar la captura sin repetirlo.)`);
 foto(s, img("panel_correccion.png"), "Historial del tramo en el panel, con la corrección", 0.6, 1.6, 7.4, 3.641);
 foto(s, img("bot_corregir.png"), "Aviso de la corrección y /historial en el bot", 8.35, 1.6, 4.35, 1.951);
 texto(s, "El original sigue ahí, con quién lo cambió, cuándo y por qué", { x: 8.35, y: 3.85, w: 4.35, h: 1.1, fontSize: 22, bold: true });

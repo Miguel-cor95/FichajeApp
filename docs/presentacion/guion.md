@@ -153,9 +153,9 @@ Y la administradora ve ese tramo en el panel y lo exporta a CSV.
 
 ## 15. Funcionando (3/3): corregir y avisar (0:40)
 
-Por último, la administradora corrige la salida y escribe el motivo, que es obligatorio.
-El original sigue ahí, con la corrección debajo.
-Y a Carmen le llega un aviso por Telegram.
+La administradora corrige una salida y tiene que escribir el motivo, que es obligatorio.
+El original se queda, la corrección va debajo, y a Carmen le llega un aviso por Telegram.
+(Señalar la captura sin repetirlo.)
 
 ## 16. 210 pruebas automáticas, todas en verde (0:40)
 

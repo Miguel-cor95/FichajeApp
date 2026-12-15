@@ -109,3 +109,10 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
   panel, y que caduca a las 24 horas.» Señalar la captura. (El código lo genera la administradora en el panel.)
 - «Carmen pulsa Entrada y el bot se lo confirma. Con Hoy ve las horas que lleva. Cuando pulsa Salida, le da
   el total del día. Y la administradora ve ese tramo en el panel y lo exporta a CSV.»
+
+### Corregir y avisar (diapositiva 15)
+
+- «La administradora corrige una salida y tiene que escribir el motivo, que es obligatorio. El original se
+  queda, la corrección va debajo, y a Carmen le llega un aviso por Telegram.» Después señalar la captura sin
+  repetirlo. (Comprobado en `CorreccionServicio`: rechaza la corrección sin motivo y el aviso se envía al
+  confirmar la transacción.)
