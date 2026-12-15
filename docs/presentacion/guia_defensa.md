@@ -134,7 +134,7 @@ la pieza en el banco. Las de integración (128) arrancan Spring con un MySQL rea
 **¿Y si ficha un compañero por otro?** Limitación conocida y dejada fuera a propósito. Se podría
 resolver con GPS o biometría, pero la biometría es un dato especialmente protegido por el RGPD.
 
-**¿Por qué no hay demo en directo?** (Desde el 15/12 no hay demo: las diapositivas 15 a 17 enseñan el ensayo del 02/12.) Preferí enseñar el ensayo completo con capturas reales: en una llamada de Teams una demo depende de la red, de Telegram y de tenerlo todo arrancado, y así aprovecho el tiempo para explicar el código. El ensayo está contado en la memoria, en la Fase 6.
+**¿Por qué no hay demo en directo?** (Desde el 15/12 no hay demo: las diapositivas 13 a 15 enseñan el ensayo del 02/12.) Preferí enseñar el ensayo completo con capturas reales: en una llamada de Teams una demo depende de la red, de Telegram y de tenerlo todo arrancado, y así aprovecho el tiempo para explicar el código. El ensayo está contado en la memoria, en la Fase 6.
 
 **¿Por qué Telegram y no WhatsApp?** API gratuita y bot en minutos con BotFather (WhatsApp
 cobra por mensaje y pide cuenta de empresa verificada); long polling, así que funciona en mi PC

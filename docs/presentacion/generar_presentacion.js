@@ -128,9 +128,10 @@ let s;
 // ---------- 1. Portada ----------
 
 s = nueva("PORTADA", "Introducción", "FichajeApp",
-`[0:20] Buenos días. Soy Miguel Cortés y voy a presentar FichajeApp, mi proyecto de fin de ciclo. Es una aplicación para registrar la jornada laboral: los empleados fichan desde Telegram y la empresa lo gestiona desde un panel web.
+`[0:20] Buenos días. Soy Miguel Cortés y os presento FichajeApp, mi proyecto de fin de ciclo.
+Es una aplicación para registrar la jornada: los empleados fichan desde Telegram y la empresa lo gestiona desde una web.
 
-(Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas: la exposición dura unos 13. Las líneas «Pregunta típica» de las notas no se dicen: son para las preguntas.)`);
+(Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas: la exposición dura unos 12 y medio. Lo que va entre paréntesis o tras «Si preguntan» no se dice: es para las preguntas.)`);
 s.addShape(S.rect, { x: 7.4, y: 0, w: 5.94, h: 7.5, fill: { color: NOCHE }, line: { color: NOCHE, width: 0 }, objectName: "Fondo chat" });
 s.addImage({ path: imgMemoria("logo_digitech.png"), x: 0.62, y: 0.5, w: 2.7, h: 0.903, altText: "Logo de Digitech", objectName: "Logo" });
 texto(s, "Registro de jornada laboral con un bot de Telegram y un panel web", { x: 0.8, y: 3.5, w: 5.9, h: 0.95, fontSize: 24, color: GRIS });
@@ -144,65 +145,63 @@ burbuja(s, "Entrada registrada a las 08:02.", 8.0, 2.5, 4.2, 0.85, { fill: GRIS,
 burbuja(s, "Salida", 10.6, 3.75, 2.1, 0.75, { size: 20, hora: "14:00" });
 burbuja(s, "Salida registrada a las 14:00. Tramo: 5\u00a0h\u00a058\u00a0min. Total de hoy: 5\u00a0h\u00a058\u00a0min.", 8.0, 4.75, 4.2, 1.3, { fill: GRIS, size: 20 });
 
-// ---------- 2. Problema ----------
+// ---------- 2. Motivación ----------
 
-s = nueva("CLARA", "Introducción", "Un «buenos días, empiezo» no es un registro",
-`[0:40] La idea me surgió pensando en el teletrabajo. Cuando trabajas desde casa, empiezas el día con un mensaje al equipo. Ese mensaje marca de hecho el inicio de la jornada, pero no queda en ningún registro.
-
-Y el registro es obligatorio: desde mayo de 2019, el artículo 34.9 del Estatuto de los Trabajadores pide tres cosas: la hora de inicio y de fin, conservarlo cuatro años y tenerlo a disposición de los trabajadores, de sus representantes y de la Inspección. La ley de trabajo a distancia lo aplica también al teletrabajo.
-
-Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo: se olvida y se puede cambiar sin dejar rastro. Mi idea fue aprovechar ese mensaje de buenos días: que fichar sea tan fácil como escribir en el chat, y que lo que quede guardado no se pueda reescribir.
-
-Dato: InfoJobs, VI Radiografía del Teletrabajo, 2026: 19 % híbrido y 6 % en remoto total.`);
+s = nueva("CLARA", "Introducción", "Todo empezó con un «buenos días»",
+`[0:40] En mis prácticas, cada día empieza con un «buenos días» en el chat del equipo.
+Ese mensaje marca cuándo empiezo a trabajar, pero no queda registrado en ningún sitio.
+Y pensé: ¿y si ese mismo gesto sirviera para fichar?
+Así nació FichajeApp.`);
 caja(s, 0.6, 1.65, 5.6, 4.95, NOCHE);
-burbuja(s, "Buenos días, empiezo", 1.9, 2.05, 3.9, 0.8, { size: 20, hora: "08:02" });
-texto(s, "1 de cada 4", { x: 1.0, y: 3.3, w: 4.9, h: 1.0, fontSize: 60, bold: true, color: BLANCO, valign: "middle" });
-texto(s, "ocupados en España teletrabaja, la mayoría de forma híbrida", { x: 1.0, y: 4.4, w: 4.8, h: 0.9, fontSize: 20, color: LINEA });
-texto(s, "InfoJobs, 2026", { x: 1.0, y: 5.95, w: 4.8, h: 0.3, fontSize: 14, color: LINEA });
-texto(s, "Lo que pide el artículo 34.9", { x: 6.9, y: 1.65, w: 5.8, h: 0.5, fontSize: 24, bold: true });
+burbuja(s, "Buenos días", 3.1, 2.1, 2.7, 0.8, { size: 22, hora: "08:02" });
+burbuja(s, "¡Buenos días!", 1.0, 3.15, 2.9, 0.8, { fill: GRIS, size: 22, hora: "08:03" });
+texto(s, "La jornada ya ha empezado… pero no queda registrada", { x: 1.0, y: 4.6, w: 4.8, h: 1.4, fontSize: 24, bold: true, color: BLANCO, valign: "middle" });
 [
-  ["1", "Registrar cada día", "La hora concreta de inicio y de fin de la jornada"],
-  ["2", "Conservar cuatro años", "Todos los registros de la jornada"],
-  ["3", "Tenerlo disponible", "Para el trabajador, sus representantes y la Inspección"],
+  "En mis prácticas, cada día empieza con un «buenos días» en el chat",
+  "Ese mensaje marca cuándo empiezo, pero no queda registrado",
+  "Pensé: ¿y si ese mismo gesto sirviera para fichar?",
+].forEach((t, i) => {
+  const y = 1.9 + i * 1.5;
+  circulo(s, String(i + 1), 6.9, y, 0.75, i === 2 ? AMBAR : AZUL, i === 2 ? NAVY : BLANCO, 24);
+  texto(s, t, { x: 7.95, y: y - 0.2, w: 4.75, h: 1.15, fontSize: 22, bold: i === 2, valign: "middle" });
+});
+
+// ---------- 3. La ley ----------
+
+s = nueva("CLARA", "Introducción", "Lo que pide la ley: artículo 34.9",
+`[0:40] Además, fichar es obligatorio.
+Desde mayo de 2019, el artículo 34.9 del Estatuto de los Trabajadores obliga a tres cosas.
+Uno: registrar cada día la hora de inicio y de fin.
+Dos: conservarlo cuatro años.
+Tres: tenerlo disponible para el trabajador, sus representantes y la Inspección.
+Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo. Eso se olvida, y se puede cambiar sin dejar rastro.
+
+(Si preguntan por el teletrabajo: la ley de trabajo a distancia de 2021 también obliga a registrarlo.)`);
+caja(s, 0.6, 1.65, 5.6, 4.95, NOCHE);
+texto(s, "Desde 2019", { x: 1.0, y: 2.2, w: 4.9, h: 1.1, fontSize: 60, bold: true, color: BLANCO, valign: "middle" });
+texto(s, "el registro de jornada es obligatorio en todas las empresas, también en teletrabajo", { x: 1.0, y: 3.45, w: 4.8, h: 1.5, fontSize: 22, color: LINEA });
+texto(s, "Estatuto de los Trabajadores, art. 34.9", { x: 1.0, y: 5.85, w: 4.8, h: 0.35, fontSize: 14, color: LINEA });
+[
+  ["1", "Registrar cada día", "La hora de inicio y la de fin"],
+  ["2", "Conservarlo cuatro años", "Todos los registros de la jornada"],
+  ["3", "Tenerlo siempre disponible", "Para el trabajador, sus representantes y la Inspección"],
 ].forEach(([num, a, b], i) => {
-  const y = 2.5 + i * 1.42;
+  const y = 1.9 + i * 1.5;
   circulo(s, num, 6.9, y, 0.75, AZUL, BLANCO, 24);
-  texto(s, a, { x: 7.95, y: y - 0.05, w: 4.75, h: 0.42, fontSize: 22, bold: true });
-  texto(s, b, { x: 7.95, y: y + 0.4, w: 4.75, h: 0.75, fontSize: 18, color: GRIS });
+  texto(s, a, { x: 7.95, y: y - 0.05, w: 4.75, h: 0.45, fontSize: 24, bold: true });
+  texto(s, b, { x: 7.95, y: y + 0.45, w: 4.75, h: 0.75, fontSize: 20, color: GRIS });
 });
-
-// ---------- 3. Qué es ----------
-
-s = nueva("CLARA", "Introducción", "Fichar con un mensaje, gestionar desde la web",
-`[0:30] FichajeApp tiene dos partes. El empleado solo usa el bot de Telegram: vincula su cuenta con un código que le da la empresa y ficha con un botón. También ve sus horas, porque no tiene acceso al panel. El administrador usa el panel web: empleados, fichajes, correcciones y exportación a CSV.
-
-Es multiempresa: varias empresas usan la misma instalación y cada administrador solo ve la suya.
-
-¿Por qué Telegram? Porque su API es gratuita y puedo hacer la demostración desde mi PC sin publicar nada en Internet.`);
-texto(s, "Empleado: bot de Telegram", { x: 0.6, y: 1.5, w: 4.4, h: 0.45, fontSize: 22, bold: true, color: AZUL });
-caja(s, 0.6, 2.05, 4.4, 4.75, NOCHE);
-burbuja(s, "Entrada", 2.65, 2.3, 2.1, 0.6, { size: 18, hora: "08:02" });
-burbuja(s, "Entrada registrada a las 08:02.", 0.85, 3.05, 3.8, 0.6, { fill: GRIS, size: 18 });
-burbuja(s, "Hoy", 2.65, 3.8, 2.1, 0.6, { size: 18, hora: "10:15" });
-burbuja(s, "Total: 2 h 13 min (provisional)", 0.85, 4.55, 3.5, 0.6, { fill: GRIS, size: 18 });
-[["Entrada", 0.85, 5.45], ["Salida", 2.87, 5.45], ["Hoy", 0.85, 6.08], ["Semana", 2.87, 6.08]].forEach(([t, x, y]) =>
-  s.addText(t, { shape: S.roundRect, rectRadius: 0.08, x, y, w: 1.88, h: 0.52, fill: { color: NAVY }, line: { color: GRIS, width: 1 }, color: BLANCO, bold: true,
-    fontSize: 16, align: "center", valign: "middle", margin: 0, objectName: nombre("Botón") }));
-texto(s, "Administrador: panel web", { x: 5.5, y: 1.5, w: 7.2, h: 0.45, fontSize: 22, bold: true, color: AZUL });
-foto(s, img("panel_inicio.png"), "Pantalla Fichajes del panel web", 5.5, 2.05, 4.65, 3.297);
-["Ver y filtrar fichajes", "Corregir con motivo", "Exportar a CSV", "Gestionar empleados"].forEach((l, i) => {
-  circulo(s, "✓", 10.4, 2.2 + i * 0.88, 0.42, AZUL, BLANCO, 16);
-  texto(s, l, { x: 10.95, y: 2.06 + i * 0.88, w: 1.85, h: 0.7, fontSize: 18, valign: "middle" });
-});
-caja(s, 5.5, 5.9, 7.2, 0.9, CLARO);
-texto(s, "Multiempresa: cada administrador solo ve la suya", { x: 5.75, y: 5.9, w: 6.8, h: 0.9, fontSize: 20, bold: true, valign: "middle" });
 
 // ---------- 5. Método ----------
 
-s = nueva("CLARA", "Cómo está hecho", "Primero especificar, después programar",
-`[0:45] He seguido Spec-Driven Development: primero la especificación, con lo que tiene que hacer la aplicación y por qué; después el plan técnico; luego la lista de tareas, y solo entonces el código. Al principio pensaba que me iba a retrasar y fue al revés: cuando me puse a programar ya tenía resueltas las dudas importantes y cada tarea tenía su prueba.
-
-Las seis fases se solapan: las pruebas empiezan mientras programo y la documentación va en paralelo. Me puse dos puntos de control: el 26/11, los fichajes tenían que guardarse con sus pruebas o recortaba alcance, y el 01/12 congelé el código. El 29/11 no pude trabajar y lo recuperé el 30/11.`);
+s = nueva("CLARA", "Introducción", "Cómo lo hice: primero especificar",
+`[0:45] Para hacerlo seguí una metodología: Spec-Driven Development.
+Primero escribí qué tenía que hacer la aplicación y por qué: la especificación.
+Después, cómo hacerlo, en un plan técnico.
+Luego lo dividí en 39 tareas, cada una con su prueba.
+Y solo entonces programé.
+Me sirvió para resolver las dudas antes de escribir código, por ejemplo qué pasa si alguien olvida fichar la salida.
+Pensaba que me iba a retrasar, y fue al revés: el 1 de diciembre ya tenía el código terminado.`);
 [["Constitución", "principios que no cambian"], ["Especificación", "9 historias · 33 requisitos · 17 reglas"], ["Plan técnico", "decisiones razonadas"], ["39 tareas", "cada una con su prueba"]].forEach(([a, b], i) => {
   const x = 0.6 + i * 3.1;
   caja(s, x, 1.55, 2.75, 1.45, i === 1 ? AZUL : CLARO);
@@ -225,14 +224,41 @@ etiquetas.forEach((d, i) => texto(s, d, { x: x0 + i * dia, y: 3.4, w: dia, h: 0.
   texto(s, t, { x: x - 2.7, y: 6.53, w: 2.75, h: 0.3, fontSize: 14, bold: true, color: NAVY, align: "right" });
 });
 
+// ---------- 3. Qué es ----------
+
+s = nueva("CLARA", "Introducción", "El objetivo: fichar con un mensaje",
+`[0:40] El objetivo es que fichar sea tan fácil como escribir en el chat, y que el registro sea fiable.
+La aplicación tiene dos partes.
+El empleado usa un bot de Telegram: vincula su cuenta con un código y ficha con un botón. También consulta sus horas.
+El administrador usa una web: ve los fichajes, los corrige con un motivo y los exporta.
+Y cada empresa solo ve lo suyo.
+
+(Si preguntan por qué Telegram: su API es gratuita, el bot se crea en minutos y funciona en mi PC sin publicar nada en Internet. WhatsApp cobra por mensaje y necesita una dirección pública con HTTPS.)`);
+texto(s, "Empleado: bot de Telegram", { x: 0.6, y: 1.5, w: 4.4, h: 0.45, fontSize: 22, bold: true, color: AZUL });
+caja(s, 0.6, 2.05, 4.4, 4.75, NOCHE);
+burbuja(s, "Entrada", 2.65, 2.3, 2.1, 0.6, { size: 18, hora: "08:02" });
+burbuja(s, "Entrada registrada a las 08:02.", 0.85, 3.05, 3.8, 0.6, { fill: GRIS, size: 18 });
+burbuja(s, "Hoy", 2.65, 3.8, 2.1, 0.6, { size: 18, hora: "10:15" });
+burbuja(s, "Total: 2 h 13 min (provisional)", 0.85, 4.55, 3.5, 0.6, { fill: GRIS, size: 18 });
+[["Entrada", 0.85, 5.45], ["Salida", 2.87, 5.45], ["Hoy", 0.85, 6.08], ["Semana", 2.87, 6.08]].forEach(([t, x, y]) =>
+  s.addText(t, { shape: S.roundRect, rectRadius: 0.08, x, y, w: 1.88, h: 0.52, fill: { color: NAVY }, line: { color: GRIS, width: 1 }, color: BLANCO, bold: true,
+    fontSize: 16, align: "center", valign: "middle", margin: 0, objectName: nombre("Botón") }));
+texto(s, "Administrador: panel web", { x: 5.5, y: 1.5, w: 7.2, h: 0.45, fontSize: 22, bold: true, color: AZUL });
+foto(s, img("panel_inicio.png"), "Pantalla Fichajes del panel web", 5.5, 2.05, 4.65, 3.297);
+["Ver y filtrar fichajes", "Corregir con motivo", "Exportar a CSV", "Gestionar empleados"].forEach((l, i) => {
+  circulo(s, "✓", 10.4, 2.2 + i * 0.88, 0.42, AZUL, BLANCO, 16);
+  texto(s, l, { x: 10.95, y: 2.06 + i * 0.88, w: 1.85, h: 0.7, fontSize: 18, valign: "middle" });
+});
+caja(s, 5.5, 5.9, 7.2, 0.9, CLARO);
+texto(s, "Multiempresa: cada administrador solo ve la suya", { x: 5.75, y: 5.9, w: 6.8, h: 0.9, fontSize: 20, bold: true, valign: "middle" });
+
 // ---------- IA ----------
 
 s = nueva("CLARA", "Cómo está hecho", "He usado IA, y sé explicar lo que entrego",
-`[0:45] He usado Claude Code durante todo el proyecto. Me sirvió para debatir la arquitectura y ver qué alternativas había, para generar el código y para guiarme en las pruebas. En el historial de GitHub se ve, porque sus commits salen con su nombre.
-
-Lo que he hecho yo: la idea y los requisitos; guiar la especificación y tomar las decisiones, y probar la aplicación con cuentas reales de Telegram buscando fallos. Así salieron, por ejemplo, el doble punto del saludo («S.L..») y que Excel en la web no separaba las columnas del CSV.
-
-Mi criterio ha sido no entregar nada que no sepa explicar. Ahora os enseño cómo está hecho y por qué.`);
+`[0:40] Para hacerlo he usado IA: Claude Code.
+Me ayudó a debatir la arquitectura y las alternativas, a generar el código y a guiarme en las pruebas.
+La idea, los requisitos y las decisiones son míos. Y probé la aplicación con cuentas reales, buscando fallos.
+Lo que generó lo he revisado y probado, y sé explicarlo, como vais a ver ahora.`);
 caja(s, 0.6, 1.6, 5.85, 3.75, CLARO);
 texto(s, "Con ayuda de la IA (Claude Code)", { x: 0.9, y: 1.78, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: AZUL });
 ["Debatir la arquitectura y las alternativas", "Generar el código", "Guiarme en las pruebas"].forEach((t, i) => {
@@ -250,13 +276,14 @@ burbuja(s, "Mi criterio: no entregar nada que no sepa explicar", 0.6, 5.75, 12.1
 // ---------- 6. Arquitectura ----------
 
 s = nueva("CLARA", "Cómo está hecho", "Las reglas no saben que existe Telegram",
-`[0:45] Es una sola aplicación Spring Boot, con el bot y el panel dentro, organizada en tres capas. El dominio son las reglas, en Java sin dependencias, así que se prueban sin base de datos. La aplicación son los casos de uso: fichar, consultar, vincular, corregir, exportar. La infraestructura es lo que habla con el exterior: Telegram, la web y MySQL.
+`[0:45] La aplicación está organizada en capas.
+Abajo, el dominio: las reglas, en Java puro, sin Telegram ni base de datos.
+En medio, los casos de uso: fichar, corregir, exportar.
+Y arriba, lo que habla con el exterior: el bot, la web y MySQL.
+Así, si mañana quiero usar WhatsApp en vez de Telegram, solo cambio esa parte, y las reglas no se tocan.
+A la derecha está el recorrido de un mensaje: primero se guarda, y solo después se confirma a Telegram. Así no se pierde ningún fichaje.
 
-Los casos de uso no saben que existe Telegram: cuando hay que avisar al empleado usan una interfaz mía, CanalMensajeria. Para añadir Slack escribiría otra implementación, sin tocar las reglas.
-
-No es una hexagonal completa: lo que puede cambiar es el canal, no la base de datos.
-
-No uso una librería para Telegram: la más conocida confirma el mensaje antes de que mi aplicación lo guarde, y si fallara justo entonces se perdería el fichaje. Aquí se confirma después de guardar.`);
+(Si preguntan por qué no una hexagonal completa: lo que puede cambiar es el canal, no la base de datos.)`);
 const bloque = (x, y, w, h, a, b, fill, color, sub) => {
   caja(s, x, y, w, h, fill, { borde: LINEA });
   texto(s, a, { x, y: y + 0.13, w, h: 0.42, fontSize: 20, bold: true, color, align: "center" });
@@ -285,14 +312,13 @@ texto(s, "Un mensaje no se pierde", { x: 9.1, y: 1.6, w: 3.7, h: 0.45, fontSize:
 // ---------- Código: reglas ----------
 
 s = nueva("CLARA", "El código", "Las reglas: ¿se acepta esta entrada?",
-`[1:00] Este método decide qué pasa con cada fichaje. Es Java sin nada más: ni Spring ni base de datos. Recibe los fichajes anteriores y la hora del mensaje.
+`[0:50] Este es el árbitro: decide si se acepta cada fichaje.
+Uno: juzga con la hora en que se envió el mensaje, no con la de ahora. Si la app estuvo parada, el fichaje cuenta igual.
+Dos: si ya hay una entrada abierta, rechaza la segunda.
+Tres: si una entrada lleva más de 16 horas abierta, deja fichar otra con aviso, para no bloquear al empleado.
+Cuatro: no devuelve un sí o un no. Devuelve un motivo, y así el bot sabe qué contestar.
 
-1. Reconstruye los tramos a la hora del mensaje, no a la hora actual. Si la aplicación estuvo parada y el mensaje llega tarde, se juzga como si hubiera llegado a tiempo (RN-07).
-2. Si hay un tramo en curso, es una doble entrada y se rechaza (RN-01).
-3. Si el tramo abierto lleva más de 16 horas, se acepta con aviso, para no bloquear al empleado (RN-04).
-4. No devuelve un booleano: devuelve un motivo y la hora que afecta. Así el bot sabe qué contestar.
-
-Pregunta típica: ¿por qué un enum y no excepciones? Rechazar una doble entrada es un caso normal, no un error.`);
+(Si preguntan por qué no excepciones: rechazar una doble entrada es un caso normal, no un error.)`);
 codigo(s, "dominio/fichaje/ReglasFichaje.java (resumido)", [
   "ResultadoFichaje decidir(TipoFichaje tipo, Instant instante,",
   "                         List<FichajeVigente> fichajes) {",
@@ -317,13 +343,13 @@ porques(s, [["A la hora del mensaje", "No a la de proceso: un mensaje atrasado s
 // ---------- 8. Horas ----------
 
 s = nueva("CLARA", "El código", "Lo difícil son las horas",
-`[1:00] Lo que más me costó son las horas. El mismo turno, de 22:00 a 06:00, dura 8 horas una noche normal, 7 la del cambio de hora de marzo y 9 la de octubre.
+`[0:50] Lo más difícil fueron las horas.
+Un turno de 22:00 a 06:00 dura 8 horas. Pero la noche del cambio de hora de marzo dura 7, y la de octubre, 9.
+Uno: el turno cuenta entero en el día en que se entró.
+Dos: guardo el momento exacto en UTC y resto. Así el cambio de hora sale bien solo.
+Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada. Suma cero, y la hora la pone el administrador.
 
-1. El día del tramo es el de la entrada, en la zona de la empresa: por eso el turno de noche cuenta entero en un día.
-2. La duración es la resta entre dos Instant, que son UTC. Como no se restan horas locales, el cambio de hora sale solo.
-3. El umbral son 16 horas, con mayor estricto: a las 16 exactas todavía se puede fichar la salida. Pasado ese tiempo queda pendiente y suma cero; la hora la pone el administrador.
-
-Pregunta típica: ¿por qué Instant y no LocalDateTime? LocalDateTime no tiene zona y daría siempre 8 horas.`);
+(Si preguntan por qué Instant y no LocalDateTime: LocalDateTime no tiene zona y daría siempre 8 horas.)`);
 s.addChart(pres.charts.BAR, [{ name: "Horas", labels: ["Noche normal", "28 al 29/03/2026", "24 al 25/10/2026"], values: [8, 7, 9] }], {
   x: 0.4, y: 1.5, w: 5.4, h: 4.4, barDir: "col", barGapWidthPct: 55, chartColors: [TEMA.colores.accent1],
   showTitle: true, title: "Turno de 22:00 a 06:00, en horas", titleFontSize: 18, titleColor: C.text1, titleFontFace: "+mn-lt",
@@ -351,14 +377,13 @@ codigo(s, "Tramo.java (cerrado y sinSalida)", [
 // ---------- Código: transacción ----------
 
 s = nueva("CLARA", "El código", "Guardar: todo o nada, y una sola vez",
-`[1:00] Este es el servicio que atiende cada fichaje.
+`[0:50] Este servicio guarda cada fichaje.
+Uno: es una transacción. Todo o nada, como una transferencia bancaria: el fichaje y la marca de mensaje atendido se guardan juntos, o no se guarda nada.
+Dos: Telegram a veces manda el mismo mensaje dos veces. Si ya está apuntado, se ignora.
+Tres: se apunta con persist, que falla si ya existe.
+Cuatro: mientras ficha, bloqueo al empleado, para que no se cruce con una corrección desde la web.
 
-1. @Transactional: el fichaje y la marca de mensaje atendido se guardan juntos o no se guarda nada. BotTelegram ya abre una transacción y esta se une a ella (propagación REQUIRED, la de por defecto).
-2. Telegram puede entregar dos veces el mismo mensaje. Si ya está anotado, no se hace nada (RN-03).
-3. Se anota con persist y no con save. Con una clave que ya existe, save haría un merge y no fallaría; persist sí falla, y la clave primaria es la última barrera.
-4. Bloquea la fila del empleado con SELECT ... FOR UPDATE, para que un fichaje del bot y una corrección del panel no se crucen.
-
-Pregunta típica: ¿por qué bloquear al empleado y no el fichaje? Porque el fichaje todavía no existe: no hay fila que bloquear.`);
+(Si preguntan por qué bloquear al empleado y no el fichaje: el fichaje todavía no existe. Si preguntan por los dos @Transactional: el segundo se une a la transacción del primero, que es la propagación por defecto.)`);
 codigo(s, "aplicacion/FicharServicio.java", [
   ["@Transactional", 1],
   "public ResultadoFichar fichar(String canal, String idExterno,",
@@ -382,16 +407,15 @@ porques(s, [["Todo o nada", "Fichaje y mensaje, en la misma transacción"], ["Me
 // ---------- Código: bucle ----------
 
 s = nueva("CLARA", "El código", "Confirmar a Telegram solo lo guardado",
-`[1:00] Un hilo pide los mensajes a Telegram con long polling y los atiende de uno en uno. La clave es el offset: pedir con un offset le dice a Telegram que puede olvidar los anteriores.
+`[0:50] Esta es la parte que habla con Telegram.
+Telegram guarda cada mensaje hasta que le confirmo que lo tengo.
+Uno: primero lo guardo.
+Dos: si falla algo pasajero, como MySQL parado, no confirmo, y Telegram me lo vuelve a dar.
+Tres: solo cuando está guardado, confirmo.
+Cuatro: al final, respondo al empleado.
+Por esto no usé la librería más conocida: confirma antes de guardar, y si la app fallara justo entonces, se perdería el fichaje.
 
-1. Primero se procesa y se guarda, en una transacción.
-2. Si el fallo es pasajero, por ejemplo MySQL parado, no se avanza: espera cada vez más, de 1 a 30 segundos, y vuelve a pedir el mismo mensaje.
-3. Solo si se ha guardado avanza el offset. La confirmación real llega en el siguiente getUpdates.
-4. La respuesta se envía después, con tres intentos. Si falla, el fichaje ya está guardado.
-
-Si el fallo es del propio código, reintentar no sirve: se responde que no se ha podido registrar y se pasa al siguiente.
-
-Pregunta típica: ¿y si se cae entre guardar y avanzar? Telegram lo vuelve a mandar y mensaje_procesado lo descarta. Se pierde la confirmación al empleado, no el fichaje: es una limitación que cuento en trabajos futuros.`);
+(Si preguntan qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y se descarta por repetido. El fichaje está; lo que se pierde es la confirmación al empleado.)`);
 codigo(s, "infraestructura/telegram/BucleSondeo.java (resumido)", [
   "boolean atender(Update actualizacion) {",
   "  try {",
@@ -415,12 +439,12 @@ porques(s, [["Guardar primero", "En una transacción"], ["Fallo pasajero", "No a
 // ---------- 7. Inmutabilidad ----------
 
 s = nueva("CLARA", "El código", "Un fichaje no se puede reescribir",
-`[0:50] Los fichajes no se modifican nunca. Una corrección es una fila nueva, con su autor, su motivo, la hora de antes y la de después.
+`[0:45] Un fichaje no se puede reescribir.
+Si el administrador lo corrige, se crea una fila nueva, con quién lo cambió, cuándo y por qué.
+Uno: no depende solo de mi código. El usuario de MySQL de la aplicación solo puede insertar fichajes, y no puede borrar nada. Es el principio de mínimo privilegio.
+Dos: la hora que vale se calcula al leer, aplicando las correcciones sobre el original.
 
-1. No depende solo de mi código: el usuario de MySQL con el que trabaja la aplicación solo puede insertar en fichaje y en correccion, y no puede borrar en ninguna tabla. PermisosBaseDatosIT comprueba que MySQL rechaza cualquier intento. Además, la entidad lleva @Immutable.
-2. La hora que vale se calcula al leer: se parte del instante original y se aplican las correcciones en orden. Si hay una anulación, el fichaje deja de contar.
-
-Pregunta típica: ¿quién crea las tablas entonces? Otro usuario, fichajeapp_migra, que solo usa Flyway.`);
+(Si preguntan quién crea las tablas: otro usuario, que solo usa Flyway.)`);
 caja(s, 0.6, 1.65, 3.3, 2.0, CLARO);
 texto(s, "fichaje", { x: 0.85, y: 1.78, w: 2.8, h: 0.4, fontSize: 20, bold: true, color: AZUL });
 texto(s, "Salida · 18:40", { x: 0.85, y: 2.3, w: 2.8, h: 0.5, fontSize: 24, bold: true });
@@ -454,17 +478,18 @@ codigo(s, "FichajesVigentes.java (resumido)", [
 // ---------- La aplicación funcionando: capturas del ensayo del 02/12 ----------
 
 s = nueva("CLARA", "Demo", "Funcionando (1/3): vincular la cuenta",
-`[0:40] En lugar de una demo en directo, os enseño el ensayo completo que hice el 02/12 con una cuenta real de Telegram, sin tocar la base de datos a mano.
-
-Primero, la administradora entra en la ficha de Carmen y genera su código de vinculación. Se ve una sola vez y caduca a las 24 horas (en la captura está tapado). Carmen abre el enlace en Telegram y pulsa Iniciar: su cuenta queda vinculada, y el bot le explica qué datos se guardan y que la responsable es la empresa.`);
+`[0:40] En vez de una demo en directo, os enseño el ensayo completo que hice el 2 de diciembre, con una cuenta real de Telegram.
+La administradora genera el código de Carmen. Se ve una sola vez y caduca en 24 horas.
+Carmen abre el enlace y su cuenta queda vinculada. El bot le explica qué datos se guardan.`);
 foto(s, img("panel_codigo.png"), "Página del código de vinculación en el panel", 0.6, 1.6, 6.4, 2.381);
 texto(s, "El código se muestra una sola vez y caduca a las 24\u00a0horas", { x: 0.6, y: 4.3, w: 6.4, h: 0.9, fontSize: 22, bold: true });
 foto(s, img("bot_vincular.png"), "Conversación: la cuenta queda vinculada como Carmen", 7.3, 1.6, 5.4, 3.777);
 
 s = nueva("CLARA", "Demo", "Funcionando (2/3): fichar, consultar y exportar",
-`[0:40] Carmen pulsa Entrada a las 18:37 y el bot lo confirma. Con Hoy consulta sus horas: sale «provisional» porque el tramo sigue abierto. A las 18:40 pulsa Salida y el bot le da el tramo y el total del día.
-
-En el panel, la administradora ve ese tramo enseguida y exporta el CSV del periodo. Abajo está la línea de Carmen: en el CSV la duración va con segundos (0:02:43) para que, al sumar en la hoja de cálculo, dé lo mismo que el panel.`);
+`[0:40] Carmen pulsa Entrada, y el bot lo confirma.
+Con Hoy ve sus horas.
+Pulsa Salida, y le da el total del día.
+En la web, la administradora ve el tramo y exporta el CSV.`);
 foto(s, img("bot_fichar.png"), "Conversación: entrada, hoy y salida", 0.6, 1.6, 4.9, 3.384);
 foto(s, img("panel_fichajes.png"), "El tramo de Carmen en el panel", 5.9, 1.6, 6.8, 2.3);
 caja(s, 0.6, 5.35, 12.1, 1.2, NOCHE);
@@ -474,9 +499,9 @@ texto(s, [
 ], { x: 0.9, y: 5.4, w: 11.6, h: 1.1, fontSize: 18, bold: true, color: BLANCO, fontFace: "Courier New", valign: "middle" });
 
 s = nueva("CLARA", "Demo", "Funcionando (3/3): corregir y avisar",
-`[0:40] Por último, la administradora corrige la salida de 18:40 a 18:41 y escribe el motivo, que es obligatorio. En el historial del tramo se ve todo: el fichaje original sigue ahí y debajo está la corrección, con quién la hizo, cuándo y por qué.
-
-A Carmen le llega al momento un aviso por Telegram con la hora de antes y la de ahora, y si consulta /historial, ese día sale marcado como corregido. Con esto queda completo el recorrido que me puse como criterio de éxito.`);
+`[0:40] Por último, la administradora corrige la salida y escribe el motivo, que es obligatorio.
+El original sigue ahí, con la corrección debajo.
+Y a Carmen le llega un aviso por Telegram.`);
 foto(s, img("panel_correccion.png"), "Historial del tramo en el panel, con la corrección", 0.6, 1.6, 7.4, 3.641);
 foto(s, img("bot_corregir.png"), "Aviso de la corrección y /historial en el bot", 8.35, 1.6, 4.35, 1.951);
 texto(s, "El original sigue ahí, con quién lo cambió, cuándo y por qué", { x: 8.35, y: 3.85, w: 4.35, h: 1.1, fontSize: 22, bold: true });
@@ -485,13 +510,12 @@ texto(s, "El original sigue ahí, con quién lo cambió, cuándo y por qué", { 
 // ---------- 10. Pruebas ----------
 
 s = nueva("CLARA", "Resultados", "210 pruebas automáticas, todas en verde",
-`[0:45] Tengo 210 pruebas automáticas, 82 unitarias y 128 de integración contra un MySQL real, y todas pasan. Cada regla de negocio tiene al menos una. Las que dependen de la hora no esperan: le paso a la aplicación un reloj fijo.
+`[0:40] Tengo 210 pruebas automáticas, y todas pasan.
+82 son unitarias: prueban las reglas solas, sin base de datos.
+128 son de integración: arrancan la aplicación con un MySQL de verdad.
+Además, probé a mano con Telegram, y ahí encontré fallos que las automáticas no veían, como los del CSV.
 
-Además hay 26 casos de prueba y tres rondas a mano con Telegram de verdad. El aislamiento entre empresas está probado de las dos formas: si un administrador cambia el número en la dirección, sale un 404, igual que si no existiera.
-
-Las pruebas a mano siguen haciendo falta: los dos problemas del CSV solo aparecieron al abrirlo en una hoja de cálculo.
-
-(Captura del aislamiento: diapositiva 21. Seguridad y RGPD: 22. Errores encontrados: 23.)`);
+(Captura del aislamiento: diapositiva 22. Seguridad y RGPD: 23. Errores encontrados: 24.)`);
 s.addChart(pres.charts.BAR, [{ name: "Pruebas", labels: ["Reglas del dominio", "Bot (unitarias)", "Base de datos", "Servicios con MySQL", "Bot con MySQL", "Panel web"], values: [39, 43, 21, 45, 24, 38] }], {
   x: 0.5, y: 1.45, w: 7.3, h: 5.3, barDir: "bar", catAxisOrientation: "maxMin", barGapWidthPct: 45, chartColors: [TEMA.colores.accent1],
   showTitle: true, title: "Pruebas por nivel", titleFontSize: 18, titleColor: C.text1, titleFontFace: "+mn-lt",
@@ -509,11 +533,13 @@ burbuja(s, "Pedir un empleado de otra empresa da un 404, igual que si no existie
 // ---------- 11. Conclusiones ----------
 
 s = nueva("CLARA", "Resultados", "Objetivos cumplidos, con límites conocidos",
-`[0:45] He cumplido el objetivo general y los nueve específicos, también las funciones opcionales. De los seis criterios de éxito, dos los matizo: el de los 3 segundos no lo medí con cronómetro, aunque en el ensayo cada fichaje se guardó en el mismo segundo del mensaje; y el CSV se abre bien en LibreOffice, pero en Excel en la web hay que separar las columnas a mano.
-
-Límites: el panel va en local y sin HTTPS; Telegram es un tercero y puede leer los chats con bots, por eso solo se envían horas y totales; y alguien podría fichar desde el móvil de un compañero.
-
-Lo que me llevo: entender bien lo que hace una librería antes de usarla, y que especificar primero me hizo ir más rápido.`);
+`[0:45] He cumplido los objetivos, también las funciones opcionales.
+También tiene límites, y prefiero contarlos yo.
+El panel funciona en local, sin HTTPS.
+Telegram puede leer los chats con bots: por eso solo se envían horas.
+Alguien podría fichar con el móvil de un compañero.
+Y en Excel en la web hay que separar las columnas del CSV.
+Lo que me llevo: especificar primero no me retrasó. Me hizo ir más rápido.`);
 texto(s, "Lo que he conseguido", { x: 0.6, y: 1.5, w: 6.4, h: 0.45, fontSize: 24, bold: true, color: VERDE });
 ["Fichar con un toque y vincular con código", "Panel con gestión, filtros y exportación", "Correcciones sin borrar el original", "Aislamiento entre empresas comprobado", "Las tres funciones opcionales"].forEach((t, i) => {
   const y = 2.15 + i * 0.66;
@@ -531,19 +557,21 @@ burbuja(s, "Especificar primero no me retrasó: cuando empecé a programar ya te
 // ---------- 12. Futuro y preguntas ----------
 
 s = nueva("OSCURA", "Resultados", "Lo siguiente: más canales y la nube",
-`[0:30] Como continuación, más canales. Slack es el más sencillo: API gratuita y Socket Mode, sin publicar una URL. Teams no cobra por la API, pero para probar hace falta una organización de Microsoft 365 y una URL pública. WhatsApp cobra por mensaje. Y llevarla a la nube, con webhook, HTTPS, copias para los cuatro años y las garantías del RGPD. También exportar a .xlsx. Muchas gracias. ¿Preguntas?
+`[0:30] Como siguiente paso, añadiría más canales: Slack sería el más sencillo.
+Y la llevaría a la nube, con HTTPS, los datos en la Unión Europea y copias durante cuatro años.
+Muchas gracias. ¿Preguntas?
 
 PREGUNTAS PROBABLES
-- ¿Modelo de datos? Diapositiva 19. ¿Cómo se aísla cada empresa en el código? Diapositiva 20.
-- ¿En qué se diferencia de Control Laboral, que ya ficha por Telegram? Diapositiva 18. No compito en funciones. Guardo siempre el original con cada corrección y su motivo, lo garantiza la base de datos, y el canal está separado de las reglas.
+- ¿Modelo de datos? Diapositiva 20. ¿Cómo se aísla cada empresa en el código? Diapositiva 21.
+- ¿En qué se diferencia de Control Laboral, que ya ficha por Telegram? Diapositiva 19. No compito en funciones. Guardo siempre el original con cada corrección y su motivo, lo garantiza la base de datos, y el canal está separado de las reglas.
 - ¿Qué pasa si se cae la aplicación? Telegram guarda los mensajes y los vuelve a entregar; se registra la hora de envío. (Plazo exacto de Telegram: hasta 24 horas.)
 - ¿Por qué no hay demo en directo? Preferí enseñar el ensayo completo del 02/12 con capturas reales: en una llamada de Teams una demo depende de la red, de Telegram y de tener todo arrancado, y así aprovecho el tiempo para explicar el código. El ensayo está contado en la memoria (Fase 6) con sus capturas.
-- ¿Qué problemas has tenido? Diapositiva 23.
+- ¿Qué problemas has tenido? Diapositiva 24.
 - ¿Y si ficha un compañero? Es una limitación conocida; pediría geolocalización o biometría.
-- ¿Seguridad o RGPD? Diapositiva 22. Solo lo necesario, sin teléfono ni ubicación. La empresa es la responsable y el bot lo explica al vincularse.
+- ¿Seguridad o RGPD? Diapositiva 23. Solo lo necesario, sin teléfono ni ubicación. La empresa es la responsable y el bot lo explica al vincularse.
 - ¿Por qué no una hexagonal completa? Duplicaría clases sin ganar nada; lo que puede cambiar es el canal.
 - ¿Por qué long polling y no webhook? Sin URL pública y nadie puede mandarme mensajes falsos. Para varias copias haría falta webhook.
-- ¿Cómo has usado la IA? Diapositiva 5. Decir la verdad, tal como fue: en el historial público de GitHub se ve qué commits son de Claude.`);
+- ¿Cómo has usado la IA? Diapositiva 6. Decir la verdad, tal como fue: en el historial público de GitHub se ve qué commits son de Claude.`);
 [["Slack", "API gratuita y sin URL pública: el más sencillo"], ["Teams", "Sin coste de API, pero pide una organización de Microsoft 365"], ["WhatsApp", "Los mensajes se cobran por unidad"]].forEach(([a, b], i) => {
   const x = 0.6 + i * 4.15;
   caja(s, x, 1.6, 3.8, 1.75, NAVY, { borde: AZUL });
@@ -583,7 +611,7 @@ s = nueva("CLARA", "Reserva", "Modelo de datos",
 
 El empleado se vincula a una cuenta de Telegram con un código de un solo uso. Una vinculación no se borra: al desvincular se marca la fecha, y así se sabe qué cuenta fichó en cada momento.
 
-El fichaje solo guarda si es entrada o salida, la hora en UTC y de quién es. El fichaje no guarda la empresa: se saca a través del empleado. Las correcciones van en su propia tabla, apuntando al fichaje, con quién la hizo, la hora de antes y la de después y el motivo. Eso está en la diapositiva 11.
+El fichaje solo guarda si es entrada o salida, la hora en UTC y de quién es. El fichaje no guarda la empresa: se saca a través del empleado. Las correcciones van en su propia tabla, apuntando al fichaje, con quién la hizo, la hora de antes y la de después y el motivo. Eso está en la diapositiva 12.
 
 Además hay dos tablas técnicas que no salen en el diagrama: mensaje_procesado, para no fichar dos veces el mismo mensaje, e intento_vinculacion_fallido, para limitar los intentos con códigos falsos.
 
