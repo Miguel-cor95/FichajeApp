@@ -114,5 +114,5 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
 
 - «La administradora corrige una salida y tiene que escribir el motivo, que es obligatorio. El original se
   queda, la corrección va debajo, y a Carmen le llega un aviso por Telegram.» Después señalar la captura sin
-  repetirlo. (Comprobado en `CorreccionServicio`: rechaza la corrección sin motivo y el aviso se envía al
+  repetirlo. (Comprobado en el código: `ValidadorCorreccion` rechaza la corrección sin motivo y `CorreccionServicio` envía el aviso al
   confirmar la transacción.)
