@@ -200,19 +200,23 @@ texto(s, "Estatuto de los Trabajadores, art. 34.9", { x: 1.0, y: 5.85, w: 4.8, h
 // ---------- 5. Método ----------
 
 s = nueva("CLARA", "Introducción", "Cómo lo hice: primero especificar",
-`[0:50] Para hacerlo seguí Spec-Driven Development, o desarrollo guiado por especificaciones.
+`[1:00] Para hacerlo seguí Spec-Driven Development, o desarrollo guiado por especificaciones.
 Consiste en escribir primero qué debe hacer el software y por qué, y después implementarlo.
 Es lo contrario del vibe coding, donde se le van pidiendo cosas a la IA sobre la marcha, sin un plan.
 Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrollar con la IA así, y me gustó.
-Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo».
+Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Es así para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables.
 Después escribí qué tenía que hacer la aplicación y por qué: la especificación.
-Después, cómo hacerlo, en un plan técnico.
+Después hice el plan técnico, que es el cómo. Ahí elegí la tecnología y razoné 22 decisiones antes de programar.
+Usé Java 21 con Spring Boot, MySQL como base de datos, Flyway para crear las tablas, y un panel web con Thymeleaf y Spring Security para el login.
+Y para Telegram, llamé a su API directamente, sin librería, para asegurarme de que el fichaje se guarda antes de confirmarlo.
 Luego lo dividí en 39 tareas, cada una con su prueba.
 Y solo entonces programé.
 Me sirvió para resolver las dudas antes de escribir código, por ejemplo qué pasa si alguien olvida fichar la salida.
 Pensaba que me iba a retrasar, y fue al revés: el 1 de diciembre ya tenía el código terminado.
 
-(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA».)`);
+(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA». En la regla de ejemplo, no «porque lo indica la ley», sino «para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables».)
+
+(Si preguntan por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)`);
 [["Constitución", "principios que no cambian"], ["Especificación", "9 historias · 33 requisitos · 17 reglas"], ["Plan técnico", "decisiones razonadas"], ["39 tareas", "cada una con su prueba"]].forEach(([a, b], i) => {
   const x = 0.6 + i * 3.1;
   caja(s, x, 1.55, 2.75, 1.45, i === 1 ? AZUL : CLARO);

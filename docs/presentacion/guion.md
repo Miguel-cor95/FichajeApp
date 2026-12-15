@@ -32,21 +32,25 @@ Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo. Eso se o
 
 (Correcciones del ensayo: decir siempre «el artículo 34.9 del Estatuto de los Trabajadores», entero. «Durante cuatro años», no «cada cuatro años». Es la base legal del proyecto: no llamarlo «constitución».)
 
-## 4. Cómo lo hice: primero especificar (0:50)
+## 4. Cómo lo hice: primero especificar (1:00)
 
 Para hacerlo seguí Spec-Driven Development, o desarrollo guiado por especificaciones.
 Consiste en escribir primero qué debe hacer el software y por qué, y después implementarlo.
 Es lo contrario del vibe coding, donde se le van pidiendo cosas a la IA sobre la marcha, sin un plan.
 Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrollar con la IA así, y me gustó.
-Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo».
+Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Es así para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables.
 Después escribí qué tenía que hacer la aplicación y por qué: la especificación.
-Después, cómo hacerlo, en un plan técnico.
+Después hice el plan técnico, que es el cómo. Ahí elegí la tecnología y razoné 22 decisiones antes de programar.
+Usé Java 21 con Spring Boot, MySQL como base de datos, Flyway para crear las tablas, y un panel web con Thymeleaf y Spring Security para el login.
+Y para Telegram, llamé a su API directamente, sin librería, para asegurarme de que el fichaje se guarda antes de confirmarlo.
 Luego lo dividí en 39 tareas, cada una con su prueba.
 Y solo entonces programé.
 Me sirvió para resolver las dudas antes de escribir código, por ejemplo qué pasa si alguien olvida fichar la salida.
 Pensaba que me iba a retrasar, y fue al revés: el 1 de diciembre ya tenía el código terminado.
 
-(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA».)
+(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA». En la regla de ejemplo, no «porque lo indica la ley», sino «para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables».)
+
+(Si preguntan por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)
 
 ## 5. El objetivo: fichar con un mensaje (0:40)
 
