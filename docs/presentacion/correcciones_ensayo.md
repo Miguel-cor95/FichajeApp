@@ -39,3 +39,23 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
 - «El plan técnico, que es el cómo»: en tono afirmativo, no como pregunta.
 - Thymeleaf se pronuncia «taim-lif», no «TimeLeaf».
 - Acabar siempre la frase de Telegram: «para que el fichaje se guarde antes de confirmarlo».
+- Decir «solo entonces programé», no «probé».
+- No decir «pensaba que me iba a retrasar».
+- Ejemplo del olvido, comprobado con el código: «A mí en el trabajo alguna vez se me olvidaba fichar la
+  salida. Por eso, si una entrada lleva más de 16 horas abierta, la app la marca como pendiente: al empleado
+  le llega un aviso por Telegram, y al administrador le sale destacada en el panel para que la corrija.»
+  (Ojo: la app no avisa al administrador con un mensaje, se lo destaca en el panel; y detecta la salida
+  olvidada, no la entrada.)
+
+### El objetivo (diapositiva 5)
+
+- «El empleado pulsa Entrada en el bot de Telegram, y se registra la entrada con la fecha y la hora exacta.
+  Igual con la salida.»
+- «El administrador lo ve en el panel web: filtra los fichajes, los corrige (la corrección se guarda aparte y
+  el original no se toca), los exporta a CSV para una auditoría y gestiona los empleados.»
+- «Cada administrador solo ve los datos de su propia empresa. Es por privacidad: así los datos de una
+  empresa nunca se mezclan con los de otra.»
+- La clase: «En el código lo hace la clase **AdministradorDetalles**, que guarda la empresa del
+  administrador al iniciar sesión, y todas las consultas del panel filtran por esa empresa.»
+  Si preguntan más: los controladores la sacan de la sesión con `@AuthenticationPrincipal`, los servicios
+  como `EmpleadosServicio` buscan con `findByIdAndEmpresaId`, y `AislamientoIT` lo comprueba.

@@ -211,10 +211,10 @@ Usé Java 21 con Spring Boot, que ya trabajamos el curso pasado, así que conozc
 Y para Telegram, llamé a su API directamente, sin librería, para que el fichaje se guarde antes de confirmarlo.
 Luego lo dividí en 39 tareas, cada una con su prueba.
 Y solo entonces programé.
-Me sirvió para resolver las dudas antes de escribir código, por ejemplo qué pasa si alguien olvida fichar la salida.
-Pensaba que me iba a retrasar, y fue al revés: el 1 de diciembre ya tenía el código terminado.
+Me sirvió para resolver las dudas antes de escribir código. Por ejemplo: a mí en el trabajo alguna vez se me olvidaba fichar la salida.
+Por eso, si una entrada lleva más de 16 horas abierta, la app la marca como pendiente: al empleado le llega un aviso por Telegram, y al administrador le sale destacada en el panel para que la corrija.
 
-(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA». «El plan técnico, que es el cómo», en tono afirmativo, no como pregunta. Thymeleaf se pronuncia «taim-lif». Acabar siempre la frase de Telegram: «para que el fichaje se guarde antes de confirmarlo». En la regla de ejemplo, no «porque lo indica la ley», sino «para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables».)
+(Correcciones del ensayo: «solo entonces programé», no «probé». No decir «pensaba que me iba a retrasar». Primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA». «El plan técnico, que es el cómo», en tono afirmativo, no como pregunta. Thymeleaf se pronuncia «taim-lif». Acabar siempre la frase de Telegram: «para que el fichaje se guarde antes de confirmarlo». En la regla de ejemplo, no «porque lo indica la ley», sino «para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables».)
 
 (Si preguntan por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)`);
 [["Constitución", "principios que no cambian"], ["Especificación", "9 historias · 33 requisitos · 17 reglas"], ["Plan técnico", "decisiones razonadas"], ["39 tareas", "cada una con su prueba"]].forEach(([a, b], i) => {
@@ -242,11 +242,14 @@ etiquetas.forEach((d, i) => texto(s, d, { x: x0 + i * dia, y: 3.4, w: dia, h: 0.
 // ---------- 3. Qué es ----------
 
 s = nueva("CLARA", "Introducción", "El objetivo: fichar con un mensaje",
-`[0:40] El objetivo es que fichar sea tan fácil como escribir en el chat, y que el registro sea fiable.
+`[0:45] El objetivo es que fichar sea tan fácil como escribir en el chat, y que el registro sea fiable.
 La aplicación tiene dos partes.
-El empleado usa un bot de Telegram: vincula su cuenta con un código y ficha con un botón. También consulta sus horas.
-El administrador usa una web: ve los fichajes, los corrige con un motivo y los exporta.
-Y cada empresa solo ve lo suyo.
+El empleado pulsa Entrada en el bot de Telegram, y se registra la entrada con la fecha y la hora exacta. Igual con la salida. También puede consultar sus horas.
+El administrador lo ve en el panel web: filtra los fichajes, los corrige (la corrección se guarda aparte y el original no se toca), los exporta a CSV para una auditoría y gestiona los empleados.
+Y cada administrador solo ve los datos de su propia empresa. Es por privacidad: así los datos de una empresa nunca se mezclan con los de otra.
+En el código lo hace la clase AdministradorDetalles, que guarda la empresa del administrador al iniciar sesión, y todas las consultas del panel filtran por esa empresa.
+
+(Si preguntan más por el aislamiento: la empresa nunca viene del navegador. Los controladores la sacan de la sesión con @AuthenticationPrincipal, los servicios como EmpleadosServicio buscan con findByIdAndEmpresaId, y AislamientoIT lo comprueba: un empleado de otra empresa da 404. Código en la diapositiva 21.)
 
 (Correcciones del ensayo: decir «gratuito» una sola vez. Elegí Telegram por gratuito y sencillo.)
 
