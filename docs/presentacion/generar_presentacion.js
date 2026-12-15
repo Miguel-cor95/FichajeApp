@@ -130,7 +130,7 @@ let s;
 s = nueva("PORTADA", "Introducción", "FichajeApp",
 `[0:20] Buenos días. Soy Miguel Cortés y voy a presentar FichajeApp, mi proyecto de fin de ciclo. Es una aplicación para registrar la jornada laboral: los empleados fichan desde Telegram y la empresa lo gestiona desde un panel web.
 
-(Antes de empezar: pantalla completa compartida, notificaciones silenciadas, MySQL y la aplicación arrancados, sesión del panel iniciada, Telegram abierto solo en el chat del bot.)`);
+(Antes de empezar: pantalla completa compartida y notificaciones silenciadas.)`);
 s.addShape(S.rect, { x: 7.4, y: 0, w: 5.94, h: 7.5, fill: { color: NOCHE }, line: { color: NOCHE, width: 0 }, objectName: "Fondo chat" });
 s.addImage({ path: imgMemoria("logo_digitech.png"), x: 0.62, y: 0.5, w: 2.7, h: 0.903, altText: "Logo de Digitech", objectName: "Logo" });
 texto(s, "Registro de jornada laboral con un bot de Telegram y un panel web", { x: 0.8, y: 3.5, w: 5.9, h: 0.95, fontSize: 24, color: GRIS });
@@ -515,35 +515,36 @@ codigo(s, "FichajesVigentes.java (resumido)", [
   texto(s, l, { x: x + 0.6, y: 6.34, w: w - 0.6, h: 0.5, fontSize: 20, bold: true, valign: "middle" });
 });
 
-// ---------- 9. Demo ----------
+// ---------- La aplicación funcionando: capturas del ensayo del 02/12 ----------
 
-s = nueva("OSCURA", "Demo", "Demo en directo",
-`[3:30] Cambiar con Alt+Tab al panel y a Telegram en el PC. Ir despacio y contar lo que pasa en cada paso. Orden:
-1. Panel (Marta): Empleados, ficha, generar código. Enseñar que el código solo se ve una vez y caduca a las 24 horas.
-2. Telegram: abrir el enlace y pulsar Iniciar. Enseñar el mensaje de protección de datos.
-3. Entrada. Enseñar la respuesta. Pulsar Entrada otra vez: se rechaza (doble entrada).
-4. Hoy y Semana: el total sale provisional mientras el tramo está abierto.
-5. Salida, con el tramo y el total del día.
-6. Panel: Fichajes, filtrar por Carmen y hoy, ver el tramo. Exportar el CSV y abrirlo en LibreOffice: las tildes y las columnas salen bien.
-7. Corregir la salida con un motivo: llega el aviso al empleado. En el panel, el historial del tramo enseña el original y la corrección. En el bot, /historial lo marca como corregido.
-Si sobra tiempo: Registro del panel, donde queda anotado lo que ha hecho la administradora (código generado y corrección).
-Y, también si sobra: en una ventana privada, entrar como Jorge (Panadería Atlántica) y abrir la dirección de la ficha de Carmen: «No encontrado».
+s = nueva("CLARA", "Demo", "Funcionando (1/3): vincular la cuenta",
+`[1:00] En lugar de una demo en directo, os enseño el ensayo completo que hice el 02/12 con una cuenta real de Telegram, sin tocar la base de datos a mano.
 
-Si algo falla: no más de 20 segundos intentándolo. Pulsar «Plan B» y seguir con las capturas del ensayo del 02/12 (diapositivas 19 a 21).
+Primero, la administradora entra en la ficha de Carmen y genera su código de vinculación. Se ve una sola vez y caduca a las 24 horas (en la captura está tapado). Carmen abre el enlace en Telegram y pulsa Iniciar: su cuenta queda vinculada, y el bot le explica qué datos se guardan y que la responsable es la empresa.`);
+foto(s, img("panel_codigo.png"), "Página del código de vinculación en el panel", 0.6, 1.6, 6.4, 2.381);
+texto(s, "El código se muestra una sola vez y caduca a las 24\u00a0horas", { x: 0.6, y: 4.3, w: 6.4, h: 0.9, fontSize: 22, bold: true });
+foto(s, img("bot_vincular.png"), "Conversación: la cuenta queda vinculada como Carmen", 7.3, 1.6, 5.4, 3.777);
 
-Antes: la cuenta de Telegram tiene que estar desvinculada para poder enseñar el paso 2.`);
-const pasos = [["Vincular", "código de un solo uso"], ["Entrada", "un toque"], ["Hoy", "consulta sus horas"], ["Salida", "con el total"], ["Exportar", "CSV del periodo"], ["Corregir", "con motivo y aviso"]];
-pasos.forEach(([a, b], i) => {
-  const x = 0.6 + (i % 3) * 4.15, y = 1.8 + Math.floor(i / 3) * 2.05;
-  const bot = i >= 1 && i <= 3;
-  caja(s, x, y, 3.8, 1.7, bot ? AZUL : NAVY, { borde: AZUL });
-  texto(s, `${i + 1}`, { x: x + 0.25, y: y + 0.2, w: 0.8, h: 1.3, fontSize: 48, bold: true, color: BLANCO, valign: "middle" });
-  texto(s, a, { x: x + 1.1, y: y + 0.3, w: 2.6, h: 0.55, fontSize: 28, bold: true, color: BLANCO });
-  texto(s, b, { x: x + 1.1, y: y + 0.9, w: 2.6, h: 0.5, fontSize: 18, color: BLANCO });
-});
-texto(s, "Azul claro: bot de Telegram. Azul oscuro: panel web.", { x: 0.6, y: 6.15, w: 7.5, h: 0.45, fontSize: 18, color: LINEA, valign: "middle" });
-s.addText([{ text: "Plan B: capturas", options: { hyperlink: { slide: 19, tooltip: "Ir a las capturas del ensayo" }, color: BLANCO } }], { shape: S.roundRect, rectRadius: 0.15, x: 9.9, y: 6.1, w: 2.8, h: 0.6,
-  fill: { color: GRIS }, color: BLANCO, fontSize: 18, align: "center", valign: "middle", margin: 0, objectName: "Plan B" });
+s = nueva("CLARA", "Demo", "Funcionando (2/3): fichar, consultar y exportar",
+`[1:00] Carmen pulsa Entrada a las 18:37 y el bot lo confirma. Con Hoy consulta sus horas: sale «provisional» porque el tramo sigue abierto. A las 18:40 pulsa Salida y el bot le da el tramo y el total del día.
+
+En el panel, la administradora ve ese tramo enseguida y exporta el CSV del periodo. Abajo está la línea de Carmen: en el CSV la duración va con segundos (0:02:43) para que, al sumar en la hoja de cálculo, dé lo mismo que el panel.`);
+foto(s, img("bot_fichar.png"), "Conversación: entrada, hoy y salida", 0.6, 1.6, 4.9, 3.384);
+foto(s, img("panel_fichajes.png"), "El tramo de Carmen en el panel", 5.9, 1.6, 6.8, 2.3);
+caja(s, 0.6, 5.35, 12.1, 1.2, NOCHE);
+texto(s, [
+  { text: "Empleado;Fecha;Entrada;Salida;Duración;Estado;Corregido", options: { breakLine: true, color: CIELO } },
+  { text: "Carmen Ruiz Navarro;02/12/2026;18:37;18:40;0:02:43;cerrado;no" },
+], { x: 0.9, y: 5.4, w: 11.6, h: 1.1, fontSize: 18, bold: true, color: BLANCO, fontFace: "Courier New", valign: "middle" });
+
+s = nueva("CLARA", "Demo", "Funcionando (3/3): corregir y avisar",
+`[1:00] Por último, la administradora corrige la salida de 18:40 a 18:41 y escribe el motivo, que es obligatorio. En el historial del tramo se ve todo: el fichaje original sigue ahí y debajo está la corrección, con quién la hizo, cuándo y por qué.
+
+A Carmen le llega al momento un aviso por Telegram con la hora de antes y la de ahora, y si consulta /historial, ese día sale marcado como corregido. Con esto queda completo el recorrido que me puse como criterio de éxito.`);
+foto(s, img("panel_correccion.png"), "Historial del tramo en el panel, con la corrección", 0.6, 1.6, 7.4, 3.641);
+foto(s, img("bot_corregir.png"), "Aviso de la corrección y /historial en el bot", 8.35, 1.6, 4.35, 1.951);
+texto(s, "El original sigue ahí, con quién lo cambió, cuándo y por qué", { x: 8.35, y: 3.85, w: 4.35, h: 1.1, fontSize: 22, bold: true });
+
 
 // ---------- 10. Pruebas ----------
 
@@ -554,7 +555,7 @@ Además hay 26 casos de prueba y tres rondas a mano con Telegram de verdad. El a
 
 Las pruebas a mano siguen haciendo falta: los dos problemas del CSV solo aparecieron al abrirlo en una hoja de cálculo.
 
-(Captura del aislamiento: diapositiva 22. Seguridad y RGPD: 23. Errores encontrados: 24.)`);
+(Captura del aislamiento: diapositiva 21. Seguridad y RGPD: 22. Errores encontrados: 23.)`);
 s.addChart(pres.charts.BAR, [{ name: "Pruebas", labels: ["Reglas del dominio", "Bot (unitarias)", "Base de datos", "Servicios con MySQL", "Bot con MySQL", "Panel web"], values: [39, 43, 21, 45, 24, 38] }], {
   x: 0.5, y: 1.45, w: 7.3, h: 5.3, barDir: "bar", catAxisOrientation: "maxMin", barGapWidthPct: 45, chartColors: [TEMA.colores.accent1],
   showTitle: true, title: "Pruebas por nivel", titleFontSize: 18, titleColor: C.text1, titleFontFace: "+mn-lt",
@@ -599,9 +600,10 @@ s = nueva("OSCURA", "Resultados", "Lo siguiente: más canales y la nube",
 PREGUNTAS PROBABLES
 - ¿En qué se diferencia de Control Laboral, que ya ficha por Telegram? No compito en funciones. Guardo siempre el original con cada corrección y su motivo, lo garantiza la base de datos, y el canal está separado de las reglas.
 - ¿Qué pasa si se cae la aplicación? Telegram guarda los mensajes y los vuelve a entregar; se registra la hora de envío. (Plazo exacto de Telegram: hasta 24 horas.)
-- ¿Qué problemas has tenido? Diapositiva 24.
+- ¿Por qué no hay demo en directo? Preferí enseñar el ensayo completo del 02/12 con capturas reales: en una llamada de Teams una demo depende de la red, de Telegram y de tener todo arrancado, y así aprovecho el tiempo para explicar el código. El ensayo está contado en la memoria (Fase 6) con sus capturas.
+- ¿Qué problemas has tenido? Diapositiva 23.
 - ¿Y si ficha un compañero? Es una limitación conocida; pediría geolocalización o biometría.
-- ¿Seguridad o RGPD? Diapositiva 23. Solo lo necesario, sin teléfono ni ubicación. La empresa es la responsable y el bot lo explica al vincularse.
+- ¿Seguridad o RGPD? Diapositiva 22. Solo lo necesario, sin teléfono ni ubicación. La empresa es la responsable y el bot lo explica al vincularse.
 - ¿Por qué no una hexagonal completa? Duplicaría clases sin ganar nada; lo que puede cambiar es el canal.
 - ¿Por qué long polling y no webhook? Sin URL pública y nadie puede mandarme mensajes falsos. Para varias copias haría falta webhook.
 - ¿Cómo has usado la IA? Diapositiva 6. Decir la verdad, tal como fue: en el historial público de GitHub se ve qué commits son de Claude.`);
@@ -616,32 +618,6 @@ texto(s, "Para llevarla a la nube", { x: 0.6, y: 3.7, w: 6, h: 0.45, fontSize: 2
   s.addText(t, { shape: S.roundRect, rectRadius: 0.12, x: 0.6 + i * 4.15, y: 4.3, w: 3.8, h: 0.7, fill: { color: GRIS }, color: BLANCO, fontSize: 18,
     bold: true, align: "center", valign: "middle", margin: 0, objectName: nombre("Etiqueta") }));
 burbuja(s, "Gracias. ¿Preguntas?", 8.1, 5.6, 4.6, 0.95, { size: 28, bold: true });
-
-// ---------- Reserva: capturas del ensayo del 02/12 ----------
-
-s = nueva("CLARA", "Reserva", "Plan B (1/3): vincular la cuenta",
-"Reserva de la demo. La administradora genera el código (tapado en la captura) y el empleado se vincula con el enlace. El bot explica qué datos se guardan.");
-foto(s, img("panel_codigo.png"), "Página del código de vinculación en el panel", 0.6, 1.6, 6.4, 2.381);
-texto(s, "El código se muestra una sola vez y caduca a las 24\u00a0horas", { x: 0.6, y: 4.3, w: 6.4, h: 0.9, fontSize: 22, bold: true });
-foto(s, img("bot_vincular.png"), "Conversación: la cuenta queda vinculada como Carmen", 7.3, 1.6, 5.4, 3.777);
-
-s = nueva("CLARA", "Reserva", "Plan B (2/3): fichar, consultar y exportar",
-"Reserva de la demo. Entrada a las 18:37, consulta de hoy y salida a las 18:40. En el CSV salen los segundos (0:02:43) y en el panel solo los minutos.");
-foto(s, img("bot_fichar.png"), "Conversación: entrada, hoy y salida", 0.6, 1.6, 4.9, 3.384);
-foto(s, img("panel_fichajes.png"), "El tramo de Carmen en el panel", 5.9, 1.6, 6.8, 2.3);
-caja(s, 0.6, 5.35, 12.1, 1.2, NOCHE);
-texto(s, [
-  { text: "Empleado;Fecha;Entrada;Salida;Duración;Estado;Corregido", options: { breakLine: true, color: CIELO } },
-  { text: "Carmen Ruiz Navarro;02/12/2026;18:37;18:40;0:02:43;cerrado;no" },
-], { x: 0.9, y: 5.4, w: 11.6, h: 1.1, fontSize: 18, bold: true, color: BLANCO, fontFace: "Courier New", valign: "middle" });
-
-s = nueva("CLARA", "Reserva", "Plan B (3/3): corregir y avisar",
-"Reserva de la demo. La salida pasa de 18:40 a 18:41 con su motivo. El original sigue en el historial y al empleado le llega el aviso. Al terminar, pulsar «Volver» para seguir en la diapositiva 16.");
-foto(s, img("panel_correccion.png"), "Historial del tramo en el panel, con la corrección", 0.6, 1.6, 7.4, 3.641);
-foto(s, img("bot_corregir.png"), "Aviso de la corrección y /historial en el bot", 8.35, 1.6, 4.35, 1.951);
-texto(s, "El original sigue ahí, con quién lo cambió, cuándo y por qué", { x: 8.35, y: 3.85, w: 4.35, h: 1.1, fontSize: 22, bold: true });
-s.addText([{ text: "Volver", options: { hyperlink: { slide: 16, tooltip: "Seguir con las pruebas" }, color: BLANCO } }], { shape: S.roundRect, rectRadius: 0.15, x: 0.6, y: 5.75, w: 2.2, h: 0.6,
-  fill: { color: GRIS }, color: BLANCO, fontSize: 18, align: "center", valign: "middle", margin: 0, objectName: "Volver" });
 
 s = nueva("CLARA", "Reserva", "Aislamiento entre empresas",
 "Solo por si preguntan. Jorge, de Panadería Atlántica, intenta abrir un empleado de Talleres Norte cambiando el número en la dirección. También lo comprueba AislamientoIT.");
