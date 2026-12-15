@@ -130,7 +130,7 @@ let s;
 s = nueva("PORTADA", "Introducción", "FichajeApp",
 `[0:20] Buenos días. Soy Miguel Cortés y voy a presentar FichajeApp, mi proyecto de fin de ciclo. Es una aplicación para registrar la jornada laboral: los empleados fichan desde Telegram y la empresa lo gestiona desde un panel web.
 
-(Antes de empezar: pantalla completa compartida y notificaciones silenciadas.)`);
+(Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas: la exposición dura unos 13. Las líneas «Pregunta típica» de las notas no se dicen: son para las preguntas.)`);
 s.addShape(S.rect, { x: 7.4, y: 0, w: 5.94, h: 7.5, fill: { color: NOCHE }, line: { color: NOCHE, width: 0 }, objectName: "Fondo chat" });
 s.addImage({ path: imgMemoria("logo_digitech.png"), x: 0.62, y: 0.5, w: 2.7, h: 0.903, altText: "Logo de Digitech", objectName: "Logo" });
 texto(s, "Registro de jornada laboral con un bot de Telegram y un panel web", { x: 0.8, y: 3.5, w: 5.9, h: 0.95, fontSize: 24, color: GRIS });
@@ -147,7 +147,7 @@ burbuja(s, "Salida registrada a las 14:00. Tramo: 5\u00a0h\u00a058\u00a0min. Tot
 // ---------- 2. Problema ----------
 
 s = nueva("CLARA", "Introducción", "Un «buenos días, empiezo» no es un registro",
-`[0:45] La idea me surgió pensando en el teletrabajo. Cuando trabajas desde casa, empiezas el día con un mensaje al equipo. Ese mensaje marca de hecho el inicio de la jornada, pero no queda en ningún registro.
+`[0:40] La idea me surgió pensando en el teletrabajo. Cuando trabajas desde casa, empiezas el día con un mensaje al equipo. Ese mensaje marca de hecho el inicio de la jornada, pero no queda en ningún registro.
 
 Y el registro es obligatorio: desde mayo de 2019, el artículo 34.9 del Estatuto de los Trabajadores pide tres cosas: la hora de inicio y de fin, conservarlo cuatro años y tenerlo a disposición de los trabajadores, de sus representantes y de la Inspección. La ley de trabajo a distancia lo aplica también al teletrabajo.
 
@@ -170,28 +170,6 @@ texto(s, "Lo que pide el artículo 34.9", { x: 6.9, y: 1.65, w: 5.8, h: 0.5, fon
   texto(s, a, { x: 7.95, y: y - 0.05, w: 4.75, h: 0.42, fontSize: 22, bold: true });
   texto(s, b, { x: 7.95, y: y + 0.4, w: 4.75, h: 0.75, fontSize: 18, color: GRIS });
 });
-
-// ---------- Comparativa ----------
-
-s = nueva("CLARA", "Introducción", "Otras aplicaciones de fichaje",
-`[0:45] Antes de empezar miré lo que ya existe. Ya hay aplicaciones de fichaje. Sesame HR es mucho más completa, pero pide contratar un mínimo de 15 empleados. Control Laboral también deja fichar por WhatsApp y por Telegram, así que la idea del chat no es nueva y no la presento como tal.
-
-Mi proyecto no compite con ellas en funciones. Es más pequeño y se centra en dos cosas: guardar siempre el fichaje original junto con cada corrección y su motivo, y poder añadir otros canales sin cambiar las reglas.
-
-(Precios consultados en sus webs el 03/12/2026. Revisarlos antes de la defensa.)`);
-const cab = (t) => ({ text: t, options: { bold: true, color: BLANCO, fill: { color: NAVY }, fontSize: 18 } });
-const cel = (t, o = {}) => ({ text: t, options: { fontSize: 18, color: NAVY, ...o } });
-const mia = { fill: { color: CLARO }, bold: true };
-s.addTable([
-  [cab(""), cab("Sesame HR"), cab("Control Laboral"), cab("FichajeApp")],
-  [cel("Cómo se ficha", { bold: true }), cel("Web, móvil, QR; WhatsApp en planes superiores"), cel("Entre otros, WhatsApp y Telegram"), cel("Telegram, con un toque", mia)],
-  [cel("Precio", { bold: true }), cel("71,25 €/mes (básico, mínimo 15 empleados)"), cel("Desde 19,90 €/mes el primer año"), cel("Proyecto académico, sin coste", mia)],
-  [cel("Alcance", { bold: true }), cel("Más completo"), cel("Producto comercial"), cel("Más pequeño, solo registro de jornada", mia)],
-], { x: 0.6, y: 1.6, w: 12.1, colW: [2.2, 3.5, 3.1, 3.3], rowH: [0.5, 0.8, 0.8, 0.8], border: { type: "solid", pt: 1, color: LINEA },
-  valign: "middle", margin: [0.06, 0.12, 0.06, 0.12], objectName: "Comparativa" });
-burbuja(s, "El fichaje original se guarda siempre, junto con cada corrección y su motivo", 0.6, 5.15, 5.85, 1.35, { size: 22, bold: true });
-burbuja(s, "Se pueden añadir otros canales sin cambiar las reglas", 6.85, 5.15, 5.85, 1.35, { size: 22, bold: true });
-
 
 // ---------- 3. Qué es ----------
 
@@ -272,7 +250,7 @@ burbuja(s, "Mi criterio: no entregar nada que no sepa explicar", 0.6, 5.75, 12.1
 // ---------- 6. Arquitectura ----------
 
 s = nueva("CLARA", "Cómo está hecho", "Las reglas no saben que existe Telegram",
-`[1:00] Es una sola aplicación Spring Boot, con el bot y el panel dentro, organizada en tres capas. El dominio son las reglas, en Java sin dependencias, así que se prueban sin base de datos. La aplicación son los casos de uso: fichar, consultar, vincular, corregir, exportar. La infraestructura es lo que habla con el exterior: Telegram, la web y MySQL.
+`[0:45] Es una sola aplicación Spring Boot, con el bot y el panel dentro, organizada en tres capas. El dominio son las reglas, en Java sin dependencias, así que se prueban sin base de datos. La aplicación son los casos de uso: fichar, consultar, vincular, corregir, exportar. La infraestructura es lo que habla con el exterior: Telegram, la web y MySQL.
 
 Los casos de uso no saben que existe Telegram: cuando hay que avisar al empleado usan una interfaz mía, CanalMensajeria. Para añadir Slack escribiría otra implementación, sin tocar las reglas.
 
@@ -304,23 +282,10 @@ texto(s, "Un mensaje no se pierde", { x: 9.1, y: 1.6, w: 3.7, h: 0.45, fontSize:
   texto(s, t, { x: 9.8, y: y - 0.1, w: 3.0, h: 0.7, fontSize: 18, valign: "middle", bold: i === 4 });
 });
 
-s = nueva("CLARA", "Cómo está hecho", "Modelo de datos",
-`[1:00] Este es el modelo de datos. Todo cuelga de la empresa: sus empleados y sus administradores. Así es como se aísla cada empresa: cada consulta del panel lleva la empresa del administrador que ha iniciado sesión.
-
-El empleado se vincula a una cuenta de Telegram con un código de un solo uso. Una vinculación no se borra: al desvincular se marca la fecha, y así se sabe qué cuenta fichó en cada momento.
-
-El fichaje solo guarda si es entrada o salida, la hora en UTC y de quién es. El fichaje no guarda la empresa: se saca a través del empleado. Las correcciones van en su propia tabla, apuntando al fichaje, con quién la hizo, la hora de antes y la de después y el motivo. Eso lo enseño con el código más adelante.
-
-Además hay dos tablas técnicas que no salen en el diagrama: mensaje_procesado, para no fichar dos veces el mismo mensaje, e intento_vinculacion_fallido, para limitar los intentos con códigos falsos.
-
-Las tablas las crea Flyway con migraciones SQL versionadas.`);
-s.addImage({ path: imgMemoria("modelo_datos.png"), x: 2.95, y: 1.3, w: 7.43, h: 5.57, altText: "Diagrama entidad-relación", objectName: "Modelo de datos" });
-
-
 // ---------- Código: reglas ----------
 
 s = nueva("CLARA", "El código", "Las reglas: ¿se acepta esta entrada?",
-`[1:15] Este método decide qué pasa con cada fichaje. Es Java sin nada más: ni Spring ni base de datos. Recibe los fichajes anteriores y la hora del mensaje.
+`[1:00] Este método decide qué pasa con cada fichaje. Es Java sin nada más: ni Spring ni base de datos. Recibe los fichajes anteriores y la hora del mensaje.
 
 1. Reconstruye los tramos a la hora del mensaje, no a la hora actual. Si la aplicación estuvo parada y el mensaje llega tarde, se juzga como si hubiera llegado a tiempo (RN-07).
 2. Si hay un tramo en curso, es una doble entrada y se rechaza (RN-01).
@@ -386,7 +351,7 @@ codigo(s, "Tramo.java (cerrado y sinSalida)", [
 // ---------- Código: transacción ----------
 
 s = nueva("CLARA", "El código", "Guardar: todo o nada, y una sola vez",
-`[1:15] Este es el servicio que atiende cada fichaje.
+`[1:00] Este es el servicio que atiende cada fichaje.
 
 1. @Transactional: el fichaje y la marca de mensaje atendido se guardan juntos o no se guarda nada. BotTelegram ya abre una transacción y esta se une a ella (propagación REQUIRED, la de por defecto).
 2. Telegram puede entregar dos veces el mismo mensaje. Si ya está anotado, no se hace nada (RN-03).
@@ -417,7 +382,7 @@ porques(s, [["Todo o nada", "Fichaje y mensaje, en la misma transacción"], ["Me
 // ---------- Código: bucle ----------
 
 s = nueva("CLARA", "El código", "Confirmar a Telegram solo lo guardado",
-`[1:15] Un hilo pide los mensajes a Telegram con long polling y los atiende de uno en uno. La clave es el offset: pedir con un offset le dice a Telegram que puede olvidar los anteriores.
+`[1:00] Un hilo pide los mensajes a Telegram con long polling y los atiende de uno en uno. La clave es el offset: pedir con un offset le dice a Telegram que puede olvidar los anteriores.
 
 1. Primero se procesa y se guarda, en una transacción.
 2. Si el fallo es pasajero, por ejemplo MySQL parado, no se avanza: espera cada vez más, de 1 a 30 segundos, y vuelve a pedir el mismo mensaje.
@@ -447,39 +412,10 @@ codigo(s, "infraestructura/telegram/BucleSondeo.java (resumido)", [
 ], 0.6, 1.4, 8.1);
 porques(s, [["Guardar primero", "En una transacción"], ["Fallo pasajero", "No avanza: el mensaje espera en Telegram"], ["Avanzar el offset", "Confirma en la siguiente petición"], ["Responder al final", "Si falla, el fichaje ya está guardado"]], 9.05, 1.8, 3.75, 1.22);
 
-// ---------- Código: aislamiento ----------
-
-s = nueva("CLARA", "El código", "Cada administrador, solo su empresa",
-`[1:00] El aislamiento se ve en el código.
-
-1. El administrador sale de la sesión, con @AuthenticationPrincipal. La empresa nunca viene del navegador.
-2. La consulta lleva siempre la empresa. Spring Data genera el SQL a partir del nombre del método: where id = ? and empresa_id = ?. Si el empleado es de otra empresa, el Optional viene vacío y se lanza NoEncontrado, que es un 404.
-3. La prueba compara la respuesta de un empleado de otra empresa con la de uno que no existe: tienen que ser iguales. Así nadie puede averiguar qué identificadores existen.
-
-Pregunta típica: ¿por qué 404 y no 403? Un 403 confirmaría que ese empleado existe.`);
-codigo(s, "infraestructura/web/EmpleadosControlador.java", [
-  '@GetMapping("/{id}")',
-  "public String ficha(",
-  ["    @AuthenticationPrincipal AdministradorDetalles admin,", 1],
-  "    @PathVariable long id, Model model) {",
-  '  model.addAttribute("ficha", buscar(admin, id));',
-  '  return "empleados/ficha";',
-  "}",
-], 0.6, 1.35, 8.1);
-codigo(s, "aplicacion/EmpleadosServicio.java", [
-  ["return empleados.findByIdAndEmpresaId(empleadoId, empresaId)", 2],
-  "    .map(this::ficha);",
-], 0.6, 4.05, 8.1);
-codigo(s, "AislamientoIT.java", [
-  "// GET /empleados/{de otra empresa} y /empleados/999999",
-  ["assertThat(deOtra).isEqualTo(inexistente);", 3],
-], 0.6, 5.5, 8.1);
-porques(s, [["La empresa, de la sesión", "Nunca del navegador"], ["La empresa, en la consulta", "De otra empresa es como si no existiera"], ["404, no 403", "Un 403 confirmaría que existe"]], 9.05, 1.8, 3.75, 1.55);
-
 // ---------- 7. Inmutabilidad ----------
 
 s = nueva("CLARA", "El código", "Un fichaje no se puede reescribir",
-`[1:00] Los fichajes no se modifican nunca. Una corrección es una fila nueva, con su autor, su motivo, la hora de antes y la de después.
+`[0:50] Los fichajes no se modifican nunca. Una corrección es una fila nueva, con su autor, su motivo, la hora de antes y la de después.
 
 1. No depende solo de mi código: el usuario de MySQL con el que trabaja la aplicación solo puede insertar en fichaje y en correccion, y no puede borrar en ninguna tabla. PermisosBaseDatosIT comprueba que MySQL rechaza cualquier intento. Además, la entidad lleva @Immutable.
 2. La hora que vale se calcula al leer: se parte del instante original y se aplican las correcciones en orden. Si hay una anulación, el fichaje deja de contar.
@@ -518,7 +454,7 @@ codigo(s, "FichajesVigentes.java (resumido)", [
 // ---------- La aplicación funcionando: capturas del ensayo del 02/12 ----------
 
 s = nueva("CLARA", "Demo", "Funcionando (1/3): vincular la cuenta",
-`[1:00] En lugar de una demo en directo, os enseño el ensayo completo que hice el 02/12 con una cuenta real de Telegram, sin tocar la base de datos a mano.
+`[0:40] En lugar de una demo en directo, os enseño el ensayo completo que hice el 02/12 con una cuenta real de Telegram, sin tocar la base de datos a mano.
 
 Primero, la administradora entra en la ficha de Carmen y genera su código de vinculación. Se ve una sola vez y caduca a las 24 horas (en la captura está tapado). Carmen abre el enlace en Telegram y pulsa Iniciar: su cuenta queda vinculada, y el bot le explica qué datos se guardan y que la responsable es la empresa.`);
 foto(s, img("panel_codigo.png"), "Página del código de vinculación en el panel", 0.6, 1.6, 6.4, 2.381);
@@ -526,7 +462,7 @@ texto(s, "El código se muestra una sola vez y caduca a las 24\u00a0horas", { x:
 foto(s, img("bot_vincular.png"), "Conversación: la cuenta queda vinculada como Carmen", 7.3, 1.6, 5.4, 3.777);
 
 s = nueva("CLARA", "Demo", "Funcionando (2/3): fichar, consultar y exportar",
-`[1:00] Carmen pulsa Entrada a las 18:37 y el bot lo confirma. Con Hoy consulta sus horas: sale «provisional» porque el tramo sigue abierto. A las 18:40 pulsa Salida y el bot le da el tramo y el total del día.
+`[0:40] Carmen pulsa Entrada a las 18:37 y el bot lo confirma. Con Hoy consulta sus horas: sale «provisional» porque el tramo sigue abierto. A las 18:40 pulsa Salida y el bot le da el tramo y el total del día.
 
 En el panel, la administradora ve ese tramo enseguida y exporta el CSV del periodo. Abajo está la línea de Carmen: en el CSV la duración va con segundos (0:02:43) para que, al sumar en la hoja de cálculo, dé lo mismo que el panel.`);
 foto(s, img("bot_fichar.png"), "Conversación: entrada, hoy y salida", 0.6, 1.6, 4.9, 3.384);
@@ -538,7 +474,7 @@ texto(s, [
 ], { x: 0.9, y: 5.4, w: 11.6, h: 1.1, fontSize: 18, bold: true, color: BLANCO, fontFace: "Courier New", valign: "middle" });
 
 s = nueva("CLARA", "Demo", "Funcionando (3/3): corregir y avisar",
-`[1:00] Por último, la administradora corrige la salida de 18:40 a 18:41 y escribe el motivo, que es obligatorio. En el historial del tramo se ve todo: el fichaje original sigue ahí y debajo está la corrección, con quién la hizo, cuándo y por qué.
+`[0:40] Por último, la administradora corrige la salida de 18:40 a 18:41 y escribe el motivo, que es obligatorio. En el historial del tramo se ve todo: el fichaje original sigue ahí y debajo está la corrección, con quién la hizo, cuándo y por qué.
 
 A Carmen le llega al momento un aviso por Telegram con la hora de antes y la de ahora, y si consulta /historial, ese día sale marcado como corregido. Con esto queda completo el recorrido que me puse como criterio de éxito.`);
 foto(s, img("panel_correccion.png"), "Historial del tramo en el panel, con la corrección", 0.6, 1.6, 7.4, 3.641);
@@ -598,7 +534,8 @@ s = nueva("OSCURA", "Resultados", "Lo siguiente: más canales y la nube",
 `[0:30] Como continuación, más canales. Slack es el más sencillo: API gratuita y Socket Mode, sin publicar una URL. Teams no cobra por la API, pero para probar hace falta una organización de Microsoft 365 y una URL pública. WhatsApp cobra por mensaje. Y llevarla a la nube, con webhook, HTTPS, copias para los cuatro años y las garantías del RGPD. También exportar a .xlsx. Muchas gracias. ¿Preguntas?
 
 PREGUNTAS PROBABLES
-- ¿En qué se diferencia de Control Laboral, que ya ficha por Telegram? No compito en funciones. Guardo siempre el original con cada corrección y su motivo, lo garantiza la base de datos, y el canal está separado de las reglas.
+- ¿Modelo de datos? Diapositiva 19. ¿Cómo se aísla cada empresa en el código? Diapositiva 20.
+- ¿En qué se diferencia de Control Laboral, que ya ficha por Telegram? Diapositiva 18. No compito en funciones. Guardo siempre el original con cada corrección y su motivo, lo garantiza la base de datos, y el canal está separado de las reglas.
 - ¿Qué pasa si se cae la aplicación? Telegram guarda los mensajes y los vuelve a entregar; se registra la hora de envío. (Plazo exacto de Telegram: hasta 24 horas.)
 - ¿Por qué no hay demo en directo? Preferí enseñar el ensayo completo del 02/12 con capturas reales: en una llamada de Teams una demo depende de la red, de Telegram y de tener todo arrancado, y así aprovecho el tiempo para explicar el código. El ensayo está contado en la memoria (Fase 6) con sus capturas.
 - ¿Qué problemas has tenido? Diapositiva 23.
@@ -606,7 +543,7 @@ PREGUNTAS PROBABLES
 - ¿Seguridad o RGPD? Diapositiva 22. Solo lo necesario, sin teléfono ni ubicación. La empresa es la responsable y el bot lo explica al vincularse.
 - ¿Por qué no una hexagonal completa? Duplicaría clases sin ganar nada; lo que puede cambiar es el canal.
 - ¿Por qué long polling y no webhook? Sin URL pública y nadie puede mandarme mensajes falsos. Para varias copias haría falta webhook.
-- ¿Cómo has usado la IA? Diapositiva 6. Decir la verdad, tal como fue: en el historial público de GitHub se ve qué commits son de Claude.`);
+- ¿Cómo has usado la IA? Diapositiva 5. Decir la verdad, tal como fue: en el historial público de GitHub se ve qué commits son de Claude.`);
 [["Slack", "API gratuita y sin URL pública: el más sencillo"], ["Teams", "Sin coste de API, pero pide una organización de Microsoft 365"], ["WhatsApp", "Los mensajes se cobran por unidad"]].forEach(([a, b], i) => {
   const x = 0.6 + i * 4.15;
   caja(s, x, 1.6, 3.8, 1.75, NAVY, { borde: AZUL });
@@ -618,6 +555,71 @@ texto(s, "Para llevarla a la nube", { x: 0.6, y: 3.7, w: 6, h: 0.45, fontSize: 2
   s.addText(t, { shape: S.roundRect, rectRadius: 0.12, x: 0.6 + i * 4.15, y: 4.3, w: 3.8, h: 0.7, fill: { color: GRIS }, color: BLANCO, fontSize: 18,
     bold: true, align: "center", valign: "middle", margin: 0, objectName: nombre("Etiqueta") }));
 burbuja(s, "Gracias. ¿Preguntas?", 8.1, 5.6, 4.6, 0.95, { size: 28, bold: true });
+
+// ---------- Comparativa ----------
+
+s = nueva("CLARA", "Reserva", "Otras aplicaciones de fichaje",
+`Solo si preguntan en qué se diferencia de lo que ya existe. Ya hay aplicaciones de fichaje. Sesame HR es mucho más completa, pero pide contratar un mínimo de 15 empleados. Control Laboral también deja fichar por WhatsApp y por Telegram, así que la idea del chat no es nueva y no la presento como tal.
+
+Mi proyecto no compite con ellas en funciones. Es más pequeño y se centra en dos cosas: guardar siempre el fichaje original junto con cada corrección y su motivo, y poder añadir otros canales sin cambiar las reglas.
+
+(Precios consultados en sus webs el 03/12/2026. Revisarlos antes de la defensa.)`);
+const cab = (t) => ({ text: t, options: { bold: true, color: BLANCO, fill: { color: NAVY }, fontSize: 18 } });
+const cel = (t, o = {}) => ({ text: t, options: { fontSize: 18, color: NAVY, ...o } });
+const mia = { fill: { color: CLARO }, bold: true };
+s.addTable([
+  [cab(""), cab("Sesame HR"), cab("Control Laboral"), cab("FichajeApp")],
+  [cel("Cómo se ficha", { bold: true }), cel("Web, móvil, QR; WhatsApp en planes superiores"), cel("Entre otros, WhatsApp y Telegram"), cel("Telegram, con un toque", mia)],
+  [cel("Precio", { bold: true }), cel("71,25 €/mes (básico, mínimo 15 empleados)"), cel("Desde 19,90 €/mes el primer año"), cel("Proyecto académico, sin coste", mia)],
+  [cel("Alcance", { bold: true }), cel("Más completo"), cel("Producto comercial"), cel("Más pequeño, solo registro de jornada", mia)],
+], { x: 0.6, y: 1.6, w: 12.1, colW: [2.2, 3.5, 3.1, 3.3], rowH: [0.5, 0.8, 0.8, 0.8], border: { type: "solid", pt: 1, color: LINEA },
+  valign: "middle", margin: [0.06, 0.12, 0.06, 0.12], objectName: "Comparativa" });
+burbuja(s, "El fichaje original se guarda siempre, junto con cada corrección y su motivo", 0.6, 5.15, 5.85, 1.35, { size: 22, bold: true });
+burbuja(s, "Se pueden añadir otros canales sin cambiar las reglas", 6.85, 5.15, 5.85, 1.35, { size: 22, bold: true });
+
+
+s = nueva("CLARA", "Reserva", "Modelo de datos",
+`Solo si preguntan. Este es el modelo de datos. Todo cuelga de la empresa: sus empleados y sus administradores. Así es como se aísla cada empresa: cada consulta del panel lleva la empresa del administrador que ha iniciado sesión.
+
+El empleado se vincula a una cuenta de Telegram con un código de un solo uso. Una vinculación no se borra: al desvincular se marca la fecha, y así se sabe qué cuenta fichó en cada momento.
+
+El fichaje solo guarda si es entrada o salida, la hora en UTC y de quién es. El fichaje no guarda la empresa: se saca a través del empleado. Las correcciones van en su propia tabla, apuntando al fichaje, con quién la hizo, la hora de antes y la de después y el motivo. Eso está en la diapositiva 11.
+
+Además hay dos tablas técnicas que no salen en el diagrama: mensaje_procesado, para no fichar dos veces el mismo mensaje, e intento_vinculacion_fallido, para limitar los intentos con códigos falsos.
+
+Las tablas las crea Flyway con migraciones SQL versionadas.`);
+s.addImage({ path: imgMemoria("modelo_datos.png"), x: 2.95, y: 1.3, w: 7.43, h: 5.57, altText: "Diagrama entidad-relación", objectName: "Modelo de datos" });
+
+
+
+// ---------- Código: aislamiento ----------
+
+s = nueva("CLARA", "Reserva", "Cada administrador, solo su empresa",
+`Solo si preguntan cómo se hace el aislamiento en el código.
+
+1. El administrador sale de la sesión, con @AuthenticationPrincipal. La empresa nunca viene del navegador.
+2. La consulta lleva siempre la empresa. Spring Data genera el SQL a partir del nombre del método: where id = ? and empresa_id = ?. Si el empleado es de otra empresa, el Optional viene vacío y se lanza NoEncontrado, que es un 404.
+3. La prueba compara la respuesta de un empleado de otra empresa con la de uno que no existe: tienen que ser iguales. Así nadie puede averiguar qué identificadores existen.
+
+Pregunta típica: ¿por qué 404 y no 403? Un 403 confirmaría que ese empleado existe.`);
+codigo(s, "infraestructura/web/EmpleadosControlador.java", [
+  '@GetMapping("/{id}")',
+  "public String ficha(",
+  ["    @AuthenticationPrincipal AdministradorDetalles admin,", 1],
+  "    @PathVariable long id, Model model) {",
+  '  model.addAttribute("ficha", buscar(admin, id));',
+  '  return "empleados/ficha";',
+  "}",
+], 0.6, 1.35, 8.1);
+codigo(s, "aplicacion/EmpleadosServicio.java", [
+  ["return empleados.findByIdAndEmpresaId(empleadoId, empresaId)", 2],
+  "    .map(this::ficha);",
+], 0.6, 4.05, 8.1);
+codigo(s, "AislamientoIT.java", [
+  "// GET /empleados/{de otra empresa} y /empleados/999999",
+  ["assertThat(deOtra).isEqualTo(inexistente);", 3],
+], 0.6, 5.5, 8.1);
+porques(s, [["La empresa, de la sesión", "Nunca del navegador"], ["La empresa, en la consulta", "De otra empresa es como si no existiera"], ["404, no 403", "Un 403 confirmaría que existe"]], 9.05, 1.8, 3.75, 1.55);
 
 s = nueva("CLARA", "Reserva", "Aislamiento entre empresas",
 "Solo por si preguntan. Jorge, de Panadería Atlántica, intenta abrir un empleado de Talleres Norte cambiando el número en la dirección. También lo comprueba AislamientoIT.");
