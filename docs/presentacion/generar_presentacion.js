@@ -576,6 +576,7 @@ Para llevarla a la nube haría falta webhook y HTTPS, los datos en la Unión Eur
 Muchas gracias. ¿Preguntas?
 
 PREGUNTAS PROBABLES
+- ¿Las decisiones del plan técnico? Diapositivas 25 a 28.
 - ¿Modelo de datos? Diapositiva 20. ¿Cómo se aísla cada empresa en el código? Diapositiva 21.
 - ¿En qué se diferencia de Control Laboral, que ya ficha por Telegram? Diapositiva 19. No compito en funciones. Guardo siempre el original con cada corrección y su motivo, lo garantiza la base de datos, y el canal está separado de las reglas.
 - ¿Qué pasa si se cae la aplicación? Telegram guarda los mensajes y los vuelve a entregar; se registra la hora de envío. (Plazo exacto de Telegram: hasta 24 horas.)
@@ -716,6 +717,62 @@ s.addTable([
   ...filas.map(([a, b, c]) => [cel(a, { bold: true, fontSize: 16 }), cel(b, { fontSize: 16 }), cel(c, { fontSize: 16 })]),
 ], { x: 0.6, y: 1.5, w: 12.1, colW: [1.2, 5.3, 5.6], rowH: [0.5, 0.68, 0.68, 0.68, 0.68, 0.68, 0.68], border: { type: "solid", pt: 1, color: LINEA },
   valign: "middle", margin: [0.06, 0.12, 0.06, 0.12], objectName: "Errores" });
+
+// ---------- Reserva: decisiones del plan técnico ----------
+
+s = nueva("CLARA", "Reserva", "Decisiones (1/4): Telegram y el bot",
+"Solo si te pregunta por las decisiones del plan técnico. Están en specs/001-fichaje-mvp/plan.md y en docs/presentacion/decisiones.md. Forman parte de las 22 del plan aprobado el 24/11.");
+s.addTable([
+  [cab(""), cab("Qué decidí"), cab("Por qué")],
+  [cel("D-01", { bold: true, fontSize: 15 }), cel("Llamo a la API de Telegram directamente, sin librería", { fontSize: 15 }), cel("Así confirmo cada mensaje solo después de guardarlo", { fontSize: 15, color: GRIS })],
+  [cel("D-02", { bold: true, fontSize: 15 }), cel("Botones fijos bajo el teclado, no dentro del mensaje", { fontSize: 15 }), cel("Pulsarlos envía un mensaje normal, que trae su hora de envío", { fontSize: 15, color: GRIS })],
+  [cel("D-03", { bold: true, fontSize: 15 }), cel("El bot solo arranca si está activado en la configuración", { fontSize: 15 }), cel("En las pruebas y en la nube no hace falta el token", { fontSize: 15, color: GRIS })],
+  [cel("D-14", { bold: true, fontSize: 15 }), cel("Los mensajes del bot van en texto plano", { fontSize: 15 }), cel("Un nombre o un motivo con símbolos no rompe el mensaje", { fontSize: 15, color: GRIS })],
+  [cel("D-15", { bold: true, fontSize: 15 }), cel("Cuatro botones fijos: Entrada, Salida, Hoy y Semana", { fontSize: 15 }), cel("Fichar y consultar es un toque", { fontSize: 15, color: GRIS })],
+  [cel("D-16", { bold: true, fontSize: 15 }), cel("Todo mensaje atendido se apunta en mensaje_procesado", { fontSize: 15 }), cel("Un mensaje repetido no da otro fichaje ni otra respuesta", { fontSize: 15, color: GRIS })],
+  [cel("D-17", { bold: true, fontSize: 15 }), cel("Horas en formato 24 h en la zona de la empresa (08:02, 7 h 45 min)", { fontSize: 15 }), cel("Se entiende a la primera y no depende del móvil", { fontSize: 15, color: GRIS })],
+], { x: 0.6, y: 1.45, w: 12.1, colW: [0.9, 5.4, 5.8], rowH: [0.45, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66], border: { type: "solid", pt: 1, color: LINEA },
+  valign: "middle", margin: [0.04, 0.1, 0.04, 0.1], objectName: "Decisiones 1" });
+
+s = nueva("CLARA", "Reserva", "Decisiones (2/4): datos, tiempo y seguridad",
+"Solo si te pregunta por las decisiones del plan técnico. Están en specs/001-fichaje-mvp/plan.md y en docs/presentacion/decisiones.md. Forman parte de las 22 del plan aprobado el 24/11.");
+s.addTable([
+  [cab(""), cab("Qué decidí"), cab("Por qué")],
+  [cel("D-04", { bold: true, fontSize: 15 }), cel("Los instantes se guardan en UTC (DATETIME(6))", { fontSize: 15 }), cel("No dependen de la zona y no caducan en 2038 como TIMESTAMP", { fontSize: 15, color: GRIS })],
+  [cel("D-05", { bold: true, fontSize: 15 }), cel("La hora actual sale de un reloj (Clock) que se puede fijar", { fontSize: 15 }), cel("Las pruebas de medianoche o de 16 h no tienen que esperar", { fontSize: 15, color: GRIS })],
+  [cel("D-06", { bold: true, fontSize: 15 }), cel("La hora vigente se calcula al leer; el fichaje nunca se actualiza", { fontSize: 15 }), cel("El registro no se reescribe", { fontSize: 15, color: GRIS })],
+  [cel("D-07", { bold: true, fontSize: 15 }), cel("Dos usuarios de MySQL: uno para Flyway y otro, mínimo, para la app", { fontSize: 15 }), cel("La app no puede borrar ni modificar fichajes", { fontSize: 15, color: GRIS })],
+  [cel("D-08", { bold: true, fontSize: 15 }), cel("La vinculación es genérica: canal + identificador", { fontSize: 15 }), cel("Añadir Slack o Teams no cambia las tablas", { fontSize: 15, color: GRIS })],
+  [cel("D-09", { bold: true, fontSize: 15 }), cel("El código de vinculación se guarda con su hash (SHA-256)", { fontSize: 15 }), cel("Quien lea la base de datos no puede vincularse", { fontSize: 15, color: GRIS })],
+  [cel("D-10", { bold: true, fontSize: 15 }), cel("El token y las contraseñas van en .env, fuera del repositorio", { fontSize: 15 }), cel("Nunca se suben secretos a GitHub", { fontSize: 15, color: GRIS })],
+  [cel("D-22", { bold: true, fontSize: 15 }), cel("Las entidades se relacionan por id, sin @ManyToOne", { fontSize: 15 }), cel("El filtro por empresa queda a la vista en cada consulta", { fontSize: 15, color: GRIS })],
+], { x: 0.6, y: 1.45, w: 12.1, colW: [0.9, 5.4, 5.8], rowH: [0.45, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], border: { type: "solid", pt: 1, color: LINEA },
+  valign: "middle", margin: [0.04, 0.1, 0.04, 0.1], objectName: "Decisiones 2" });
+
+s = nueva("CLARA", "Reserva", "Decisiones (3/4): panel, arquitectura y pruebas",
+"Solo si te pregunta por las decisiones del plan técnico. Están en specs/001-fichaje-mvp/plan.md y en docs/presentacion/decisiones.md. Forman parte de las 22 del plan aprobado el 24/11.");
+s.addTable([
+  [cab(""), cab("Qué decidí"), cab("Por qué")],
+  [cel("D-11", { bold: true, fontSize: 15 }), cel("Datos de demostración en un perfil aparte (demo)", { fontSize: 15 }), cel("El esquema no arrastra datos ficticios", { fontSize: 15, color: GRIS })],
+  [cel("D-12", { bold: true, fontSize: 15 }), cel("Pruebas de integración con un MySQL real", { fontSize: 15 }), cel("Lo pide la constitución; sin Docker ni Testcontainers", { fontSize: 15, color: GRIS })],
+  [cel("D-13", { bold: true, fontSize: 15 }), cel("Capas con el núcleo puro, sin duplicar entidades", { fontSize: 15 }), cel("Lo que puede cambiar es el canal, no la base de datos", { fontSize: 15, color: GRIS })],
+  [cel("D-18", { bold: true, fontSize: 15 }), cel("Panel sin JavaScript: Thymeleaf y CSS", { fontSize: 15 }), cel("Más simple, y se prueba con MockMvc", { fontSize: 15, color: GRIS })],
+  [cel("D-19", { bold: true, fontSize: 15 }), cel("Todo cambio es un POST con token CSRF y redirección", { fontSize: 15 }), cel("Al recargar la página no se repite la acción", { fontSize: 15, color: GRIS })],
+  [cel("D-20", { bold: true, fontSize: 15 }), cel("El código de vinculación se enseña una sola vez", { fontSize: 15 }), cel("No se guarda en claro, así que no se puede volver a mostrar", { fontSize: 15, color: GRIS })],
+  [cel("D-21", { bold: true, fontSize: 15 }), cel("Un id de otra empresa da 404, como si no existiera", { fontSize: 15 }), cel("Un 403 confirmaría que existe", { fontSize: 15, color: GRIS })],
+], { x: 0.6, y: 1.45, w: 12.1, colW: [0.9, 5.4, 5.8], rowH: [0.45, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66], border: { type: "solid", pt: 1, color: LINEA },
+  valign: "middle", margin: [0.04, 0.1, 0.04, 0.1], objectName: "Decisiones 3" });
+
+s = nueva("CLARA", "Reserva", "Decisiones (4/4): las que salieron al programar",
+"Solo si te pregunta por las decisiones del plan técnico. Están en specs/001-fichaje-mvp/plan.md y en docs/presentacion/decisiones.md. Estas cuatro no estaban en el plan aprobado el 24/11: salieron al programar.");
+s.addTable([
+  [cab(""), cab("Qué decidí"), cab("Por qué")],
+  [cel("D-23", { bold: true, fontSize: 15 }), cel("Al fichar, las reglas miran el último medio año", { fontSize: 15 }), cel("No hace falta cargar todos los fichajes; lo antiguo se ve en el panel", { fontSize: 15, color: GRIS })],
+  [cel("D-24", { bold: true, fontSize: 15 }), cel("El aviso de tramos pendientes del panel usa todos los fichajes", { fontSize: 15 }), cel("La hora vigente se calcula, así que no basta una consulta SQL", { fontSize: 15, color: GRIS })],
+  [cel("D-25", { bold: true, fontSize: 15 }), cel("Se rechaza una corrección que añade un problema, no la que deja uno que ya había", { fontSize: 15 }), cel("Si no, no se podría corregir el primero de varios tramos pendientes", { fontSize: 15, color: GRIS })],
+  [cel("D-26", { bold: true, fontSize: 15 }), cel("El aviso de tramo pendiente solo sale para entradas de las últimas 48 h", { fontSize: 15 }), cel("Tras tener el bot parado, no le llueven avisos antiguos al empleado", { fontSize: 15, color: GRIS })],
+], { x: 0.6, y: 1.45, w: 12.1, colW: [0.9, 5.4, 5.8], rowH: [0.45, 0.66, 0.66, 0.66, 0.66], border: { type: "solid", pt: 1, color: LINEA },
+  valign: "middle", margin: [0.04, 0.1, 0.04, 0.1], objectName: "Decisiones 4" });
 
 // ---------- Guardar y poner los colores del tema ----------
 
