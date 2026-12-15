@@ -128,3 +128,28 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
   en horas, minutos y segundos, y ahora cuadra.»
 - Si preguntan por más: en Excel en la web el CSV salía todo en una columna (siempre separa por comas). Se dejó
   así porque LibreOffice en español lo abre bien; en Excel en la web se arregla con «Dividir texto en columnas».
+
+### Objetivos y límites (diapositiva 17)
+
+- Objetivos: fichar con un toque y vincular con un código; panel con gestión, filtros y exportación para una
+  auditoría; correcciones sin borrar el original, para que el registro sea fiable, como pide «la normativa de
+  registro horario» (no «la Constitución»); aislamiento entre empresas comprobado; las tres funciones opcionales.
+- Límites: «es un proyecto académico: funciona en local y sin HTTPS, porque no está publicado» (sin «no está
+  solucionado»); Telegram es un tercero, solo se envían horas y totales; fichar por otra persona, como mejora
+  futura con ubicación, biometría o foto; pulir el formato del CSV para Excel en la web.
+
+### Lo siguiente (diapositiva 18)
+
+- Engancharlo con las capas: «como las reglas no saben que existe Telegram, añadir Slack, Teams o WhatsApp solo
+  es cambiar la capa de fuera».
+- Slack: «tiene una API gratuita y es muy sencillo de integrar». Teams: sin coste de API, pero pide una
+  organización de Microsoft 365. WhatsApp: los mensajes se cobran por unidad.
+- Nube: «webhook» (no «Webhub») y HTTPS, datos en la UE y cifrados, y «copias de seguridad» (no «de antaños»)
+  durante cuatro años.
+
+## Pasada final (15/12)
+
+Todas las correcciones de arriba están ya en las notas de su diapositiva como frase final para leer; las notas
+ya no llevan la lista de correcciones aparte. Los tiempos de cada nota salen del número de palabras (unos 140
+por minuto y una pausa): la lectura completa dura unos 12 minutos y 45 segundos. La diapositiva 4 (método) es la
+más larga (unos 2 minutos): si hay que recortar, empezar por ahí.
