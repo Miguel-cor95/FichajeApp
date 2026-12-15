@@ -1,6 +1,6 @@
 # Guion de la defensa
 
-Lo que se dice en cada diapositiva (unos 12 minutos y medio; 20 en total con las preguntas). Se genera a partir de las notas de la presentación: si cambian, volver a generarlo. Lo que va entre paréntesis no se dice: es para las preguntas.
+Lo que se dice en cada diapositiva (20 minutos en total con las preguntas). Se genera a partir de las notas de la presentación con generar_guion.py. Lo que va entre paréntesis no se dice: es para las preguntas o son correcciones del ensayo.
 
 ## 1. FichajeApp (0:20)
 
@@ -8,6 +8,8 @@ Buenos días. Soy Miguel Cortés y os presento FichajeApp, mi proyecto de fin de
 Es una aplicación para registrar la jornada: los empleados fichan desde Telegram y la empresa lo gestiona desde una web.
 
 (Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas: la exposición dura unos 12 y medio. Lo que va entre paréntesis o tras «Si preguntan» no se dice: es para las preguntas.)
+
+(Correcciones del ensayo: sin «joder» ni muletillas como «bueno, pues». Hablar despacio y respirar entre frases.)
 
 ## 2. Todo empezó con un «buenos días» (0:40)
 
@@ -20,22 +22,31 @@ Así nació FichajeApp.
 
 Además, fichar es obligatorio.
 Desde mayo de 2019, el artículo 34.9 del Estatuto de los Trabajadores obliga a tres cosas.
-Uno: registrar cada día la hora de inicio y de fin.
-Dos: conservarlo cuatro años.
-Tres: tenerlo disponible para el trabajador, sus representantes y la Inspección.
+Es obligatorio en todas las empresas, también en teletrabajo.
+Uno: registrar cada día la hora de inicio y la de fin.
+Dos: conservarlo durante cuatro años.
+Tres: tenerlo disponible para el trabajador, sus representantes y la Inspección de Trabajo.
 Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo. Eso se olvida, y se puede cambiar sin dejar rastro.
 
 (Si preguntan por el teletrabajo: la ley de trabajo a distancia de 2021 también obliga a registrarlo.)
 
-## 4. Cómo lo hice: primero especificar (0:45)
+(Correcciones del ensayo: decir siempre «el artículo 34.9 del Estatuto de los Trabajadores», entero. «Durante cuatro años», no «cada cuatro años». Es la base legal del proyecto: no llamarlo «constitución».)
 
-Para hacerlo seguí una metodología: Spec-Driven Development.
-Primero escribí qué tenía que hacer la aplicación y por qué: la especificación.
+## 4. Cómo lo hice: primero especificar (0:50)
+
+Para hacerlo seguí Spec-Driven Development, o desarrollo guiado por especificaciones.
+Consiste en escribir primero qué debe hacer el software y por qué, y después implementarlo.
+Es lo contrario del vibe coding, donde se le van pidiendo cosas a la IA sobre la marcha, sin un plan.
+Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrollar con la IA así, y me gustó.
+Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo».
+Después escribí qué tenía que hacer la aplicación y por qué: la especificación.
 Después, cómo hacerlo, en un plan técnico.
 Luego lo dividí en 39 tareas, cada una con su prueba.
 Y solo entonces programé.
 Me sirvió para resolver las dudas antes de escribir código, por ejemplo qué pasa si alguien olvida fichar la salida.
 Pensaba que me iba a retrasar, y fue al revés: el 1 de diciembre ya tenía el código terminado.
+
+(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA».)
 
 ## 5. El objetivo: fichar con un mensaje (0:40)
 
@@ -44,6 +55,8 @@ La aplicación tiene dos partes.
 El empleado usa un bot de Telegram: vincula su cuenta con un código y ficha con un botón. También consulta sus horas.
 El administrador usa una web: ve los fichajes, los corrige con un motivo y los exporta.
 Y cada empresa solo ve lo suyo.
+
+(Correcciones del ensayo: decir «gratuito» una sola vez. Elegí Telegram por gratuito y sencillo.)
 
 (Si preguntan por qué Telegram: su API es gratuita, el bot se crea en minutos y funciona en mi PC sin publicar nada en Internet. WhatsApp cobra por mensaje y necesita una dirección pública con HTTPS.)
 
