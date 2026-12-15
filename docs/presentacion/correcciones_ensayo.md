@@ -163,3 +163,20 @@ Todas las correcciones de arriba están ya en las notas de su diapositiva como f
 ya no llevan la lista de correcciones aparte. Los tiempos de cada nota salen del número de palabras (unos 140
 por minuto y una pausa): la lectura completa dura unos 12 minutos y 45 segundos. La diapositiva 4 (método) es la
 más larga (unos 2 minutos): si hay que recortar, empezar por ahí.
+
+## Pendiente para la próxima pasada (ensayo cronometrado del 15/12)
+
+Anotado durante el ensayo; se aplica a las notas, al guion y a la guía al terminar ese ensayo.
+
+- **El tribunal es una sola persona: la tutora.** Pasar a singular todo lo que esté en plural en las notas,
+  el guion y la guía: «os presento» → «te presento» o «presento», «tenéis» → «tienes», «como vais a ver» →
+  «como vas a ver», «el tribunal» → «la tutora».
+- Decir «Claude Code», no «Cloud Code».
+- «Las decisiones son mías», no «ediciones».
+- Thymeleaf se pronuncia «taim-lif», no «TimeLive».
+- «Si una entrada lleva más de 16 horas, la app lo marca», no «entidad» ni «la API».
+- El profesor de Android del curso pasado se llama Joan (puede ir en la nota de la diapositiva 4).
+- El detalle técnico del aislamiento (`@AuthenticationPrincipal`, `findByIdAndEmpresaId`) se queda en la nota
+  de la diapositiva 5, pero entre paréntesis: no se dice.
+- Respuesta a «¿por qué Telegram?»: «Su API es gratuita, el bot se crea en minutos y funciona en mi PC sin
+  publicar nada en Internet. Además, ya lo conocía bien.»
