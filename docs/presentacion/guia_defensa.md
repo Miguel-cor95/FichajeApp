@@ -100,6 +100,8 @@ commits son de Claude, así que lo que digas tiene que cuadrar con eso y con la 
 
 ## 6. Chuleta del simulacro (14/12)
 
+La defensa es ante una sola persona, la tutora: hablarle de tú y en singular.
+
 Respuestas repasadas en voz alta. Dilas con tus palabras, no de memoria literal.
 
 **¿Cómo has usado la IA?** Claude Code me sirvió para debatir la arquitectura y ver qué
@@ -138,7 +140,7 @@ resolver con GPS o biometría, pero la biometría es un dato especialmente prote
 
 **¿Por qué Telegram y no WhatsApp?** API gratuita y bot en minutos con BotFather (WhatsApp
 cobra por mensaje y pide cuenta de empresa verificada); long polling, así que funciona en mi PC
-sin publicar nada en Internet; y añadir WhatsApp sería otra pieza de infraestructura.
+sin publicar nada en Internet; además, ya lo conocía bien; y añadir WhatsApp sería otra pieza de infraestructura.
 
 **¿Por qué sin librería de Telegram?** La librería confirma el mensaje a Telegram antes de que
 yo lo guarde: si la app falla en ese momento, el fichaje se pierde. Yo guardo primero y confirmo

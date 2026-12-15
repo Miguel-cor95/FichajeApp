@@ -164,9 +164,9 @@ ya no llevan la lista de correcciones aparte. Los tiempos de cada nota salen del
 por minuto y una pausa): la lectura completa dura unos 12 minutos y 45 segundos. La diapositiva 4 (método) es la
 más larga (unos 2 minutos): si hay que recortar, empezar por ahí.
 
-## Pendiente para la próxima pasada (ensayo cronometrado del 15/12)
+## Ensayo cronometrado del 15/12 (ya aplicado)
 
-Anotado durante el ensayo; se aplica a las notas, al guion y a la guía al terminar ese ensayo.
+Aplicado a las notas, al guion y a la guía al terminar el ensayo (unos 13 minutos de corrido).
 
 - **El tribunal es una sola persona: la tutora.** Pasar a singular todo lo que esté en plural en las notas,
   el guion y la guía: «os presento» → «te presento» o «presento», «tenéis» → «tienes», «como vais a ver» →
@@ -180,3 +180,11 @@ Anotado durante el ensayo; se aplica a las notas, al guion y a la guía al termi
   de la diapositiva 5, pero entre paréntesis: no se dice.
 - Respuesta a «¿por qué Telegram?»: «Su API es gratuita, el bot se crea en minutos y funciona en mi PC sin
   publicar nada en Internet. Además, ya lo conocía bien.»
+- Capturas: «En vez de una demo en directo, que siempre es arriesgada, te enseño el ensayo que hice el 2 de
+  diciembre con una cuenta real de Telegram.» El código de vinculación se lo da la empresa desde el panel.
+  «Carmen abre el enlace y su cuenta queda vinculada; el bot le explica qué datos se guardan.»
+- Límites: mantener «también tiene límites y prefiero contarlos yo».
+- Comparativa (reserva, diapositiva 19): rematar con «Son productos de pago. Sesame HR se usa con su propia app;
+  la mía funciona desde un chat que el empleado ya usa.» No decir que Control Laboral necesita su propia app:
+  también deja fichar por WhatsApp y Telegram.
+- Diapositiva 4 recortada (de unos 2:10 a 1:45) porque de corrido salían 13 minutos.

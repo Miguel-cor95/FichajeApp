@@ -4,10 +4,10 @@ Lo que se dice en cada diapositiva (20 minutos en total con las preguntas). Se g
 
 ## 1. FichajeApp (0:20)
 
-Buenos días. Soy Miguel Cortés y os presento FichajeApp, mi proyecto de fin de ciclo.
+Buenos días. Soy Miguel Cortés y te presento FichajeApp, mi proyecto de fin de ciclo.
 Es una aplicación para registrar la jornada: los empleados fichan desde Telegram y la empresa lo gestiona desde una web.
 
-(Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas: la exposición dura unos 12 y medio. Lo que va entre paréntesis o tras «Si preguntan» no se dice: es para las preguntas.)
+(Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas, ante la tutora: la exposición dura unos 12 minutos. Lo que va entre paréntesis o tras «Si te pregunta» no se dice: es para las preguntas.)
 
 ## 2. Todo empezó con un «buenos días» (0:25)
 
@@ -26,25 +26,20 @@ Dos: conservarlo durante cuatro años.
 Tres: tenerlo disponible para el trabajador, sus representantes y la Inspección de Trabajo.
 Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo. Eso se olvida, y se puede cambiar sin dejar rastro.
 
-(Si preguntan por el teletrabajo: la ley de trabajo a distancia de 2021 también obliga a registrarlo.)
+(Si te pregunta por el teletrabajo: la ley de trabajo a distancia de 2021 también obliga a registrarlo.)
 
-## 4. Cómo lo hice: primero especificar (2:10)
+## 4. Cómo lo hice: primero especificar (1:45)
 
-Para hacerlo seguí el desarrollo guiado por especificaciones.
-Consiste en escribir primero qué debe hacer el software y por qué, y después implementarlo.
-Es lo contrario de la programación por intuición, donde se le van pidiendo cosas a la IA sin seguir ningún plan. Abajo tenéis otras formas de trabajar, como el asistente de código o el desarrollo guiado por pruebas.
-Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrollar con la IA así, y me gustó.
-Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Es así para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables.
-Después escribí qué tenía que hacer la aplicación y por qué: la especificación.
-Después hice el plan técnico, que es el cómo. Ahí elegí la tecnología y razoné 22 decisiones antes de programar.
-Usé Java 21 con Spring Boot, que ya trabajamos el curso pasado, así que conozco la tecnología. MySQL como base de datos, Flyway para crear las tablas, y un panel web con Thymeleaf y Spring Security para el login.
-Y para Telegram, llamé a su API directamente, sin librería, para que el fichaje se guarde antes de confirmarlo.
-Luego lo dividí en 39 tareas, cada una con su prueba.
-Y solo entonces programé.
-Me sirvió para resolver las dudas antes de escribir código. Por ejemplo: a mí en el trabajo alguna vez se me olvidaba fichar la salida.
-Por eso, si una entrada lleva más de 16 horas abierta, la app la marca como pendiente: al empleado le llega un aviso por Telegram, y al administrador le sale destacada en el panel para que la corrija.
+Para hacerlo seguí el desarrollo guiado por especificaciones: primero se escribe qué debe hacer el software y por qué, y después se implementa.
+Es lo contrario de la programación por intuición, donde se le van pidiendo cosas a la IA sin ningún plan. Abajo tienes otras formas de trabajar.
+Lo elegí porque Joan, el profesor de Android del curso pasado, nos enseñó a desarrollar así con la IA, y me gustó.
+Empecé por la constitución, los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Así el registro es fiable, como pide la ley.
+Después, la especificación: qué tiene que hacer la aplicación y por qué.
+Luego, el plan técnico, que es el cómo: razoné 22 decisiones. Java 21 con Spring Boot, que ya trabajamos el curso pasado; MySQL, Flyway para crear las tablas, y Thymeleaf y Spring Security para el panel. Y Telegram sin librería, para que el fichaje se guarde antes de confirmarlo.
+Por último, 39 tareas, cada una con su prueba. Y solo entonces programé.
+Me sirvió para resolver dudas antes de programar. Por ejemplo, a mí en el trabajo se me olvidaba alguna vez fichar la salida: si una entrada lleva más de 16 horas abierta, la app lo marca, al empleado le llega un aviso y al administrador le sale destacado en el panel.
 
-(Si preguntan por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)
+(Si te pregunta por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)
 
 ## 5. El objetivo: fichar con un mensaje (1:05)
 
@@ -55,16 +50,16 @@ El administrador lo ve en el panel web: filtra los fichajes, los corrige (la cor
 Y cada administrador solo ve los datos de su propia empresa. Es por privacidad: así los datos de una empresa nunca se mezclan con los de otra.
 En el código lo hace la clase AdministradorDetalles, que guarda la empresa del administrador al iniciar sesión, y todas las consultas del panel filtran por esa empresa.
 
-(Si preguntan más por el aislamiento: la empresa nunca viene del navegador. Los controladores la sacan de la sesión con @AuthenticationPrincipal, los servicios como EmpleadosServicio buscan con findByIdAndEmpresaId, y AislamientoIT lo comprueba: un empleado de otra empresa da 404. Código en la diapositiva 21.)
+(No se dice, solo si te pregunta más por el aislamiento: la empresa nunca viene del navegador. Los controladores la sacan de la sesión con @AuthenticationPrincipal, los servicios como EmpleadosServicio buscan con findByIdAndEmpresaId, y AislamientoIT lo comprueba: un empleado de otra empresa da 404. Código en la diapositiva 21.)
 
-(Si preguntan por qué Telegram: su API es gratuita, el bot se crea en minutos y funciona en mi PC sin publicar nada en Internet. WhatsApp cobra por mensaje y necesita una dirección pública con HTTPS.)
+(Si te pregunta por qué Telegram: «Su API es gratuita, el bot se crea en minutos y funciona en mi PC sin publicar nada en Internet. Además, ya lo conocía bien.» WhatsApp cobra por mensaje y necesita una dirección pública con HTTPS.)
 
 ## 6. He usado IA, y sé explicar lo que entrego (0:30)
 
 Para hacerlo he usado IA: Claude Code.
 Me ayudó a debatir la arquitectura y las alternativas, a generar el código y a guiarme en las pruebas.
-La idea, los requisitos y las decisiones son míos. Y probé la aplicación con cuentas reales, buscando fallos.
-Lo que generó lo he revisado y probado, y sé explicarlo, como vais a ver ahora.
+La idea, los requisitos y las decisiones son mías. Y probé la aplicación con cuentas reales, buscando fallos.
+Todo lo que generó la IA lo he revisado, probado y sé explicarlo, como vas a ver ahora.
 
 ## 7. Las reglas no saben que existe Telegram (0:45)
 
@@ -83,7 +78,7 @@ Dos: si ya hay una entrada abierta, rechaza la segunda.
 Tres: si una entrada lleva más de 16 horas abierta, deja fichar otra con aviso, para no bloquear al empleado.
 Cuatro: no devuelve un sí o un no. Devuelve un motivo, y así el bot sabe qué contestar.
 
-(Si preguntan por qué no excepciones: rechazar una doble entrada es un caso normal, no un error.)
+(Si te pregunta por qué no excepciones: rechazar una doble entrada es un caso normal, no un error.)
 
 ## 9. Lo difícil son las horas (0:45)
 
@@ -93,7 +88,7 @@ Uno: el turno cuenta entero en el día en que se entró.
 Dos: guardo el momento exacto en UTC, y así el cambio de hora sale bien solo.
 Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada. Suma cero, y la hora de salida la corrige el administrador.
 
-(Si preguntan por qué Instant y no LocalDateTime: LocalDateTime no tiene zona y daría siempre 8 horas.)
+(Si te pregunta por qué Instant y no LocalDateTime: LocalDateTime no tiene zona y daría siempre 8 horas.)
 
 ## 10. Guardar: todo o nada, y una sola vez (0:40)
 
@@ -103,7 +98,7 @@ Dos: Telegram puede reenviar el mismo mensaje por un fallo de red. Si ya está a
 Tres: se guarda con persist, que falla si ya existe. Así nunca hay duplicado.
 Cuatro: mientras ficha, bloqueo al empleado, para que no se cruce con una corrección desde la web.
 
-(Si preguntan por qué bloquear al empleado y no el fichaje: el fichaje todavía no existe. Si preguntan por los dos @Transactional: el segundo se une a la transacción del primero, que es la propagación por defecto.)
+(Si te pregunta por qué bloquear al empleado y no el fichaje: el fichaje todavía no existe. Si te pregunta por los dos @Transactional: el segundo se une a la transacción del primero, que es la propagación por defecto.)
 
 ## 11. Confirmar a Telegram solo lo guardado (0:40)
 
@@ -115,7 +110,7 @@ Tres: solo cuando está guardado, confirmo.
 Cuatro: al final, respondo al empleado.
 No usé la librería más conocida porque confirma antes de guardar: si la app se cayera justo ahí, se perdería el fichaje.
 
-(Si preguntan qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y, como ya está apuntado, se ignora. El fichaje está; lo que se pierde es la confirmación al empleado.)
+(Si te pregunta qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y, como ya está apuntado, se ignora. El fichaje está; lo que se pierde es la confirmación al empleado.)
 
 ## 12. Un fichaje no se puede reescribir (0:35)
 
@@ -124,13 +119,13 @@ Si el administrador lo corrige, se crea una fila nueva, con quién lo cambió, c
 Uno: no depende solo de mi código. El usuario de MySQL de la aplicación solo puede insertar fichajes, y no puede borrar nada. Es el principio de mínimo privilegio.
 Dos: la hora que vale se calcula al leer, aplicando las correcciones sobre el original.
 
-(Si preguntan quién crea las tablas: otro usuario de MySQL, fichajeapp_migra, que solo lo usa Flyway para crear y actualizar las tablas al arrancar.)
+(Si te pregunta quién crea las tablas: otro usuario de MySQL, fichajeapp_migra, que solo lo usa Flyway para crear y actualizar las tablas al arrancar.)
 
-## 13. Funcionando (1/3): vincular la cuenta (0:35)
+## 13. Funcionando (1/3): vincular la cuenta (0:40)
 
-En vez de una demo en directo, os enseño el ensayo completo que hice el 2 de diciembre, con una cuenta real de Telegram.
-Para usar la app, el empleado primero vincula su cuenta con un código que le da su empresa desde el panel, y que caduca a las 24 horas. Aquí lo veis (señalar la captura).
-Carmen abre el enlace y su cuenta queda vinculada. El bot le explica qué datos se guardan.
+En vez de una demo en directo, que siempre es arriesgada, te enseño el ensayo que hice el 2 de diciembre con una cuenta real de Telegram.
+Para usar la app, el empleado primero vincula su cuenta con un código que le da su empresa desde el panel, y que caduca a las 24 horas. Aquí lo tienes (señalar la captura).
+Carmen abre el enlace y su cuenta queda vinculada; el bot le explica qué datos se guardan.
 
 ## 14. Funcionando (2/3): fichar, consultar y exportar (0:20)
 
@@ -153,7 +148,7 @@ Tengo 210 pruebas automáticas, y todas pasan.
 Además, lo probé a mano con Telegram, con dos cuentas que creé, y ahí encontré fallos que las automáticas no veían, como el del CSV.
 Al sumar en la hoja de cálculo la duración de los tramos, salía un minuto menos que el total del panel, porque cada tramo se cortaba a minutos. Lo arreglé poniendo la duración en horas, minutos y segundos, y ahora cuadra.
 
-(Si preguntan por más: en Excel en la web el CSV salía todo en una columna, porque siempre separa por comas. Lo dejé así porque LibreOffice en español lo abre bien, y en Excel en la web se arregla con «Dividir texto en columnas».)
+(Si te pregunta por más: en Excel en la web el CSV salía todo en una columna, porque siempre separa por comas. Lo dejé así porque LibreOffice en español lo abre bien, y en Excel en la web se arregla con «Dividir texto en columnas».)
 
 (Captura del aislamiento: diapositiva 22. Seguridad y RGPD: 23. Errores encontrados: 24.)
 
@@ -165,7 +160,7 @@ El panel tiene gestión, filtros y exportación para una auditoría.
 Las correcciones no borran el original, para que el registro sea fiable, como pide la normativa de registro horario.
 El aislamiento entre empresas está comprobado.
 Y están hechas las tres funciones opcionales.
-También tiene límites, y prefiero contarlos yo.
+También tiene límites y prefiero contarlos yo.
 Es un proyecto académico: funciona en local y sin HTTPS, porque no está publicado.
 Telegram es un tercero: por eso solo se envían horas y totales.
 Alguien podría fichar por otra persona. Como mejora futura, se podría pedir ubicación, biometría o una foto.

@@ -128,10 +128,10 @@ let s;
 // ---------- 1. Portada ----------
 
 s = nueva("PORTADA", "Introducción", "FichajeApp",
-`[0:20] Buenos días. Soy Miguel Cortés y os presento FichajeApp, mi proyecto de fin de ciclo.
+`[0:20] Buenos días. Soy Miguel Cortés y te presento FichajeApp, mi proyecto de fin de ciclo.
 Es una aplicación para registrar la jornada: los empleados fichan desde Telegram y la empresa lo gestiona desde una web.
 
-(Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas: la exposición dura unos 12 y medio. Lo que va entre paréntesis o tras «Si preguntan» no se dice: es para las preguntas.)`);
+(Antes de empezar: pantalla completa compartida y notificaciones silenciadas. Son 20 minutos en total con las preguntas, ante la tutora: la exposición dura unos 12 minutos. Lo que va entre paréntesis o tras «Si te pregunta» no se dice: es para las preguntas.)`);
 s.addShape(S.rect, { x: 7.4, y: 0, w: 5.94, h: 7.5, fill: { color: NOCHE }, line: { color: NOCHE, width: 0 }, objectName: "Fondo chat" });
 s.addImage({ path: imgMemoria("logo_digitech.png"), x: 0.62, y: 0.5, w: 2.7, h: 0.903, altText: "Logo de Digitech", objectName: "Logo" });
 texto(s, "Registro de jornada laboral con un bot de Telegram y un panel web", { x: 0.8, y: 3.5, w: 5.9, h: 0.95, fontSize: 24, color: GRIS });
@@ -177,7 +177,7 @@ Dos: conservarlo durante cuatro años.
 Tres: tenerlo disponible para el trabajador, sus representantes y la Inspección de Trabajo.
 Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo. Eso se olvida, y se puede cambiar sin dejar rastro.
 
-(Si preguntan por el teletrabajo: la ley de trabajo a distancia de 2021 también obliga a registrarlo.)`);
+(Si te pregunta por el teletrabajo: la ley de trabajo a distancia de 2021 también obliga a registrarlo.)`);
 caja(s, 0.6, 1.65, 5.6, 4.95, NOCHE);
 texto(s, "Desde 2019", { x: 1.0, y: 2.2, w: 4.9, h: 1.1, fontSize: 60, bold: true, color: BLANCO, valign: "middle" });
 texto(s, "el registro de jornada es obligatorio en todas las empresas, también en teletrabajo", { x: 1.0, y: 3.45, w: 4.8, h: 1.5, fontSize: 22, color: LINEA });
@@ -196,21 +196,16 @@ texto(s, "Estatuto de los Trabajadores, art. 34.9", { x: 1.0, y: 5.85, w: 4.8, h
 // ---------- 5. Método ----------
 
 s = nueva("CLARA", "Introducción", "Cómo lo hice: primero especificar",
-`[2:10] Para hacerlo seguí el desarrollo guiado por especificaciones.
-Consiste en escribir primero qué debe hacer el software y por qué, y después implementarlo.
-Es lo contrario de la programación por intuición, donde se le van pidiendo cosas a la IA sin seguir ningún plan. Abajo tenéis otras formas de trabajar, como el asistente de código o el desarrollo guiado por pruebas.
-Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrollar con la IA así, y me gustó.
-Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Es así para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables.
-Después escribí qué tenía que hacer la aplicación y por qué: la especificación.
-Después hice el plan técnico, que es el cómo. Ahí elegí la tecnología y razoné 22 decisiones antes de programar.
-Usé Java 21 con Spring Boot, que ya trabajamos el curso pasado, así que conozco la tecnología. MySQL como base de datos, Flyway para crear las tablas, y un panel web con Thymeleaf y Spring Security para el login.
-Y para Telegram, llamé a su API directamente, sin librería, para que el fichaje se guarde antes de confirmarlo.
-Luego lo dividí en 39 tareas, cada una con su prueba.
-Y solo entonces programé.
-Me sirvió para resolver las dudas antes de escribir código. Por ejemplo: a mí en el trabajo alguna vez se me olvidaba fichar la salida.
-Por eso, si una entrada lleva más de 16 horas abierta, la app la marca como pendiente: al empleado le llega un aviso por Telegram, y al administrador le sale destacada en el panel para que la corrija.
+`[1:45] Para hacerlo seguí el desarrollo guiado por especificaciones: primero se escribe qué debe hacer el software y por qué, y después se implementa.
+Es lo contrario de la programación por intuición, donde se le van pidiendo cosas a la IA sin ningún plan. Abajo tienes otras formas de trabajar.
+Lo elegí porque Joan, el profesor de Android del curso pasado, nos enseñó a desarrollar así con la IA, y me gustó.
+Empecé por la constitución, los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Así el registro es fiable, como pide la ley.
+Después, la especificación: qué tiene que hacer la aplicación y por qué.
+Luego, el plan técnico, que es el cómo: razoné 22 decisiones. Java 21 con Spring Boot, que ya trabajamos el curso pasado; MySQL, Flyway para crear las tablas, y Thymeleaf y Spring Security para el panel. Y Telegram sin librería, para que el fichaje se guarde antes de confirmarlo.
+Por último, 39 tareas, cada una con su prueba. Y solo entonces programé.
+Me sirvió para resolver dudas antes de programar. Por ejemplo, a mí en el trabajo se me olvidaba alguna vez fichar la salida: si una entrada lleva más de 16 horas abierta, la app lo marca, al empleado le llega un aviso y al administrador le sale destacado en el panel.
 
-(Si preguntan por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)`);
+(Si te pregunta por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)`);
 [["Constitución", "principios que no cambian"], ["Especificación", "9 historias · 33 requisitos · 17 reglas"], ["Plan técnico", "decisiones razonadas"], ["39 tareas", "cada una con su prueba"]].forEach(([a, b], i) => {
   const x = 0.6 + i * 3.1;
   caja(s, x, 1.55, 2.75, 1.45, i === 1 ? AZUL : CLARO);
@@ -242,9 +237,9 @@ El administrador lo ve en el panel web: filtra los fichajes, los corrige (la cor
 Y cada administrador solo ve los datos de su propia empresa. Es por privacidad: así los datos de una empresa nunca se mezclan con los de otra.
 En el código lo hace la clase AdministradorDetalles, que guarda la empresa del administrador al iniciar sesión, y todas las consultas del panel filtran por esa empresa.
 
-(Si preguntan más por el aislamiento: la empresa nunca viene del navegador. Los controladores la sacan de la sesión con @AuthenticationPrincipal, los servicios como EmpleadosServicio buscan con findByIdAndEmpresaId, y AislamientoIT lo comprueba: un empleado de otra empresa da 404. Código en la diapositiva 21.)
+(No se dice, solo si te pregunta más por el aislamiento: la empresa nunca viene del navegador. Los controladores la sacan de la sesión con @AuthenticationPrincipal, los servicios como EmpleadosServicio buscan con findByIdAndEmpresaId, y AislamientoIT lo comprueba: un empleado de otra empresa da 404. Código en la diapositiva 21.)
 
-(Si preguntan por qué Telegram: su API es gratuita, el bot se crea en minutos y funciona en mi PC sin publicar nada en Internet. WhatsApp cobra por mensaje y necesita una dirección pública con HTTPS.)`);
+(Si te pregunta por qué Telegram: «Su API es gratuita, el bot se crea en minutos y funciona en mi PC sin publicar nada en Internet. Además, ya lo conocía bien.» WhatsApp cobra por mensaje y necesita una dirección pública con HTTPS.)`);
 texto(s, "Empleado: bot de Telegram", { x: 0.6, y: 1.5, w: 4.4, h: 0.45, fontSize: 22, bold: true, color: AZUL });
 caja(s, 0.6, 2.05, 4.4, 4.75, NOCHE);
 burbuja(s, "Entrada", 2.65, 2.3, 2.1, 0.6, { size: 18, hora: "08:02" });
@@ -268,8 +263,8 @@ texto(s, "Multiempresa: cada administrador solo ve la suya", { x: 5.75, y: 5.9, 
 s = nueva("CLARA", "Cómo está hecho", "He usado IA, y sé explicar lo que entrego",
 `[0:30] Para hacerlo he usado IA: Claude Code.
 Me ayudó a debatir la arquitectura y las alternativas, a generar el código y a guiarme en las pruebas.
-La idea, los requisitos y las decisiones son míos. Y probé la aplicación con cuentas reales, buscando fallos.
-Lo que generó lo he revisado y probado, y sé explicarlo, como vais a ver ahora.`);
+La idea, los requisitos y las decisiones son mías. Y probé la aplicación con cuentas reales, buscando fallos.
+Todo lo que generó la IA lo he revisado, probado y sé explicarlo, como vas a ver ahora.`);
 caja(s, 0.6, 1.6, 5.85, 3.75, CLARO);
 texto(s, "Con ayuda de la IA (Claude Code)", { x: 0.9, y: 1.78, w: 5.3, h: 0.5, fontSize: 22, bold: true, color: AZUL });
 ["Debatir la arquitectura y las alternativas", "Generar el código", "Guiarme en las pruebas"].forEach((t, i) => {
@@ -327,7 +322,7 @@ Dos: si ya hay una entrada abierta, rechaza la segunda.
 Tres: si una entrada lleva más de 16 horas abierta, deja fichar otra con aviso, para no bloquear al empleado.
 Cuatro: no devuelve un sí o un no. Devuelve un motivo, y así el bot sabe qué contestar.
 
-(Si preguntan por qué no excepciones: rechazar una doble entrada es un caso normal, no un error.)`);
+(Si te pregunta por qué no excepciones: rechazar una doble entrada es un caso normal, no un error.)`);
 codigo(s, "dominio/fichaje/ReglasFichaje.java (resumido)", [
   "ResultadoFichaje decidir(TipoFichaje tipo, Instant instante,",
   "                         List<FichajeVigente> fichajes) {",
@@ -358,7 +353,7 @@ Uno: el turno cuenta entero en el día en que se entró.
 Dos: guardo el momento exacto en UTC, y así el cambio de hora sale bien solo.
 Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada. Suma cero, y la hora de salida la corrige el administrador.
 
-(Si preguntan por qué Instant y no LocalDateTime: LocalDateTime no tiene zona y daría siempre 8 horas.)`);
+(Si te pregunta por qué Instant y no LocalDateTime: LocalDateTime no tiene zona y daría siempre 8 horas.)`);
 s.addChart(pres.charts.BAR, [{ name: "Horas", labels: ["Noche normal", "28 al 29/03/2026", "24 al 25/10/2026"], values: [8, 7, 9] }], {
   x: 0.4, y: 1.5, w: 5.4, h: 4.4, barDir: "col", barGapWidthPct: 55, chartColors: [TEMA.colores.accent1],
   showTitle: true, title: "Turno de 22:00 a 06:00, en horas", titleFontSize: 18, titleColor: C.text1, titleFontFace: "+mn-lt",
@@ -392,7 +387,7 @@ Dos: Telegram puede reenviar el mismo mensaje por un fallo de red. Si ya está a
 Tres: se guarda con persist, que falla si ya existe. Así nunca hay duplicado.
 Cuatro: mientras ficha, bloqueo al empleado, para que no se cruce con una corrección desde la web.
 
-(Si preguntan por qué bloquear al empleado y no el fichaje: el fichaje todavía no existe. Si preguntan por los dos @Transactional: el segundo se une a la transacción del primero, que es la propagación por defecto.)`);
+(Si te pregunta por qué bloquear al empleado y no el fichaje: el fichaje todavía no existe. Si te pregunta por los dos @Transactional: el segundo se une a la transacción del primero, que es la propagación por defecto.)`);
 codigo(s, "aplicacion/FicharServicio.java", [
   ["@Transactional", 1],
   "public ResultadoFichar fichar(String canal, String idExterno,",
@@ -424,7 +419,7 @@ Tres: solo cuando está guardado, confirmo.
 Cuatro: al final, respondo al empleado.
 No usé la librería más conocida porque confirma antes de guardar: si la app se cayera justo ahí, se perdería el fichaje.
 
-(Si preguntan qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y, como ya está apuntado, se ignora. El fichaje está; lo que se pierde es la confirmación al empleado.)`);
+(Si te pregunta qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y, como ya está apuntado, se ignora. El fichaje está; lo que se pierde es la confirmación al empleado.)`);
 codigo(s, "infraestructura/telegram/BucleSondeo.java (resumido)", [
   "boolean atender(Update actualizacion) {",
   "  try {",
@@ -453,7 +448,7 @@ Si el administrador lo corrige, se crea una fila nueva, con quién lo cambió, c
 Uno: no depende solo de mi código. El usuario de MySQL de la aplicación solo puede insertar fichajes, y no puede borrar nada. Es el principio de mínimo privilegio.
 Dos: la hora que vale se calcula al leer, aplicando las correcciones sobre el original.
 
-(Si preguntan quién crea las tablas: otro usuario de MySQL, fichajeapp_migra, que solo lo usa Flyway para crear y actualizar las tablas al arrancar.)`);
+(Si te pregunta quién crea las tablas: otro usuario de MySQL, fichajeapp_migra, que solo lo usa Flyway para crear y actualizar las tablas al arrancar.)`);
 caja(s, 0.6, 1.65, 3.3, 2.0, CLARO);
 texto(s, "fichaje", { x: 0.85, y: 1.78, w: 2.8, h: 0.4, fontSize: 20, bold: true, color: AZUL });
 texto(s, "Salida · 18:40", { x: 0.85, y: 2.3, w: 2.8, h: 0.5, fontSize: 24, bold: true });
@@ -487,9 +482,9 @@ codigo(s, "FichajesVigentes.java (resumido)", [
 // ---------- La aplicación funcionando: capturas del ensayo del 02/12 ----------
 
 s = nueva("CLARA", "Demo", "Funcionando (1/3): vincular la cuenta",
-`[0:35] En vez de una demo en directo, os enseño el ensayo completo que hice el 2 de diciembre, con una cuenta real de Telegram.
-Para usar la app, el empleado primero vincula su cuenta con un código que le da su empresa desde el panel, y que caduca a las 24 horas. Aquí lo veis (señalar la captura).
-Carmen abre el enlace y su cuenta queda vinculada. El bot le explica qué datos se guardan.`);
+`[0:40] En vez de una demo en directo, que siempre es arriesgada, te enseño el ensayo que hice el 2 de diciembre con una cuenta real de Telegram.
+Para usar la app, el empleado primero vincula su cuenta con un código que le da su empresa desde el panel, y que caduca a las 24 horas. Aquí lo tienes (señalar la captura).
+Carmen abre el enlace y su cuenta queda vinculada; el bot le explica qué datos se guardan.`);
 foto(s, img("panel_codigo.png"), "Página del código de vinculación en el panel", 0.6, 1.6, 6.4, 2.381);
 texto(s, "El código se muestra una sola vez y caduca a las 24\u00a0horas", { x: 0.6, y: 4.3, w: 6.4, h: 0.9, fontSize: 22, bold: true });
 foto(s, img("bot_vincular.png"), "Conversación: la cuenta queda vinculada como Carmen", 7.3, 1.6, 5.4, 3.777);
@@ -525,7 +520,7 @@ s = nueva("CLARA", "Resultados", "210 pruebas automáticas, todas en verde",
 Además, lo probé a mano con Telegram, con dos cuentas que creé, y ahí encontré fallos que las automáticas no veían, como el del CSV.
 Al sumar en la hoja de cálculo la duración de los tramos, salía un minuto menos que el total del panel, porque cada tramo se cortaba a minutos. Lo arreglé poniendo la duración en horas, minutos y segundos, y ahora cuadra.
 
-(Si preguntan por más: en Excel en la web el CSV salía todo en una columna, porque siempre separa por comas. Lo dejé así porque LibreOffice en español lo abre bien, y en Excel en la web se arregla con «Dividir texto en columnas».)
+(Si te pregunta por más: en Excel en la web el CSV salía todo en una columna, porque siempre separa por comas. Lo dejé así porque LibreOffice en español lo abre bien, y en Excel en la web se arregla con «Dividir texto en columnas».)
 
 (Captura del aislamiento: diapositiva 22. Seguridad y RGPD: 23. Errores encontrados: 24.)`);
 s.addChart(pres.charts.BAR, [{ name: "Pruebas", labels: ["Reglas del dominio", "Bot (unitarias)", "Base de datos", "Servicios con MySQL", "Bot con MySQL", "Panel web"], values: [39, 43, 21, 45, 24, 38] }], {
@@ -551,7 +546,7 @@ El panel tiene gestión, filtros y exportación para una auditoría.
 Las correcciones no borran el original, para que el registro sea fiable, como pide la normativa de registro horario.
 El aislamiento entre empresas está comprobado.
 Y están hechas las tres funciones opcionales.
-También tiene límites, y prefiero contarlos yo.
+También tiene límites y prefiero contarlos yo.
 Es un proyecto académico: funciona en local y sin HTTPS, porque no está publicado.
 Telegram es un tercero: por eso solo se envían horas y totales.
 Alguien podría fichar por otra persona. Como mejora futura, se podría pedir ubicación, biometría o una foto.
@@ -606,9 +601,10 @@ burbuja(s, "Gracias. ¿Preguntas?", 8.1, 5.6, 4.6, 0.95, { size: 28, bold: true 
 // ---------- Comparativa ----------
 
 s = nueva("CLARA", "Reserva", "Otras aplicaciones de fichaje",
-`Solo si preguntan en qué se diferencia de lo que ya existe. Ya hay aplicaciones de fichaje. Sesame HR es mucho más completa, pero pide contratar un mínimo de 15 empleados. Control Laboral también deja fichar por WhatsApp y por Telegram, así que la idea del chat no es nueva y no la presento como tal.
+`Solo si te pregunta en qué se diferencia de lo que ya existe. Ya hay aplicaciones de fichaje. Sesame HR es mucho más completa, pero pide contratar un mínimo de 15 empleados. Control Laboral también deja fichar por WhatsApp y por Telegram, así que la idea del chat no es nueva y no la presento como tal.
 
 Mi proyecto no compite con ellas en funciones. Es más pequeño y se centra en dos cosas: guardar siempre el fichaje original junto con cada corrección y su motivo, y poder añadir otros canales sin cambiar las reglas.
+Para rematar: «Son productos de pago. Sesame HR se usa con su propia app; la mía funciona desde un chat que el empleado ya usa.» (Ojo: no decir que Control Laboral necesita su propia app, porque también deja fichar por WhatsApp y Telegram.)
 
 (Precios consultados en sus webs el 03/12/2026. Revisarlos antes de la defensa.)`);
 const cab = (t) => ({ text: t, options: { bold: true, color: BLANCO, fill: { color: NAVY }, fontSize: 18 } });
@@ -626,7 +622,7 @@ burbuja(s, "Se pueden añadir otros canales sin cambiar las reglas", 6.85, 5.15,
 
 
 s = nueva("CLARA", "Reserva", "Modelo de datos",
-`Solo si preguntan. Este es el modelo de datos. Todo cuelga de la empresa: sus empleados y sus administradores. Así es como se aísla cada empresa: cada consulta del panel lleva la empresa del administrador que ha iniciado sesión.
+`Solo si te pregunta. Este es el modelo de datos. Todo cuelga de la empresa: sus empleados y sus administradores. Así es como se aísla cada empresa: cada consulta del panel lleva la empresa del administrador que ha iniciado sesión.
 
 El empleado se vincula a una cuenta de Telegram con un código de un solo uso. Una vinculación no se borra: al desvincular se marca la fecha, y así se sabe qué cuenta fichó en cada momento.
 
@@ -642,7 +638,7 @@ s.addImage({ path: imgMemoria("modelo_datos.png"), x: 2.95, y: 1.3, w: 7.43, h: 
 // ---------- Código: aislamiento ----------
 
 s = nueva("CLARA", "Reserva", "Cada administrador, solo su empresa",
-`Solo si preguntan cómo se hace el aislamiento en el código.
+`Solo si te pregunta cómo se hace el aislamiento en el código.
 
 1. El administrador sale de la sesión, con @AuthenticationPrincipal. La empresa nunca viene del navegador.
 2. La consulta lleva siempre la empresa. Spring Data genera el SQL a partir del nombre del método: where id = ? and empresa_id = ?. Si el empleado es de otra empresa, el Optional viene vacío y se lanza NoEncontrado, que es un 404.
@@ -669,14 +665,14 @@ codigo(s, "AislamientoIT.java", [
 porques(s, [["La empresa, de la sesión", "Nunca del navegador"], ["La empresa, en la consulta", "De otra empresa es como si no existiera"], ["404, no 403", "Un 403 confirmaría que existe"]], 9.05, 1.8, 3.75, 1.55);
 
 s = nueva("CLARA", "Reserva", "Aislamiento entre empresas",
-"Solo por si preguntan. Jorge, de Panadería Atlántica, intenta abrir un empleado de Talleres Norte cambiando el número en la dirección. También lo comprueba AislamientoIT.");
+"Solo por si te pregunta. Jorge, de Panadería Atlántica, intenta abrir un empleado de Talleres Norte cambiando el número en la dirección. También lo comprueba AislamientoIT.");
 foto(s, img("aislamiento_404.png"), "Página No encontrado", 0.6, 1.6, 12.1, 2.593);
 texto(s, "Jorge administra Panadería Atlántica y pide un empleado de Talleres Norte: la respuesta es la misma que si no existiera.", { x: 0.6, y: 4.6, w: 12.1, h: 1.0, fontSize: 24, bold: true });
 
 // ---------- Reserva: seguridad y RGPD ----------
 
 s = nueva("CLARA", "Reserva", "Seguridad y protección de datos",
-`Solo por si preguntan (apartado 4.7 de la memoria).
+`Solo por si te pregunta (apartado 4.7 de la memoria).
 
 Panel: las contraseñas se guardan con un hash, la cuenta se bloquea 15 minutos tras 5 intentos fallidos, la sesión se cierra a los 30 minutos sin actividad y los formularios llevan protección CSRF, que Spring Security trae activa.
 
@@ -706,7 +702,7 @@ burbuja(s, "Para registrar tu jornada, FichajeApp guarda tu nombre, el identific
 // ---------- Reserva: errores encontrados ----------
 
 s = nueva("CLARA", "Reserva", "Errores encontrados y cómo los resolví",
-`Solo por si preguntan qué problemas he tenido (apartado 5.5 de la memoria). Los dos del CSV son los que más me enseñaron: solo salieron al abrir el archivo en una hoja de cálculo, no en las pruebas automáticas.`);
+`Solo por si te pregunta qué problemas he tenido (apartado 5.5 de la memoria). Los dos del CSV son los que más me enseñaron: solo salieron al abrir el archivo en una hoja de cálculo, no en las pruebas automáticas.`);
 const filas = [
   ["25/11", "El PDF de la memoria salía con otra fuente en el código", "Usar una versión estable de LibreOffice"],
   ["26/11", "El Java 25 del PC no traía el compilador", "Instalar el JDK completo; compila para Java 21"],
