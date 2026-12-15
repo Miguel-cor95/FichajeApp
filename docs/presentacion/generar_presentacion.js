@@ -703,7 +703,21 @@ burbuja(s, "Para registrar tu jornada, FichajeApp guarda tu nombre, el identific
 // ---------- Reserva: errores encontrados ----------
 
 s = nueva("CLARA", "Reserva", "Errores encontrados y cómo los resolví",
-`Solo por si te pregunta qué problemas he tenido (apartado 5.5 de la memoria). Los dos del CSV son los que más me enseñaron: solo salieron al abrir el archivo en una hoja de cálculo, no en las pruebas automáticas.`);
+`Solo por si te pregunta qué problemas he tenido (apartado 5.5 de la memoria). Cada uno, en una o dos frases:
+
+1. PDF de la memoria (25/11): el PDF salía con el código en una letra que no era de ancho fijo y el número de página resaltado en amarillo. El Word estaba bien: el fallo era de LibreOffice 26.8, que era una versión de prueba. Lo arreglé generando el PDF con una versión estable, la 24.2.
+
+2. Java en mi PC (26/11): en Fedora no tenía Java 21, y el Java 25 que venía no traía el compilador, así que Maven fallaba con «release version 21 not supported». Instalé el JDK completo de Java 25, que compila para Java 21, así que el código sigue siendo Java 21.
+
+3. Puerto de MySQL (26/11): en mi PC ya tengo MariaDB en el puerto 3306 para otros proyectos, y no puede estar instalado a la vez que MySQL. Puse MySQL 8.4 en un contenedor de podman en el puerto 3307 y le paso esa dirección a las pruebas con una variable de entorno.
+
+4. El doble punto (26/11): al vincularse, el bot decía «Talleres Norte S.L..», con dos puntos, porque el nombre de la empresa ya acaba en punto y la frase añadía otro. Lo encontré probando con una cuenta real. Ahora no se añade el punto si el nombre ya lo lleva, y hay una prueba para ello.
+
+5. CSV en Excel en la web (01/12): todo salía en la columna A, porque Excel en la web siempre separa por comas y mi CSV usa punto y coma, que es lo que pide la especificación para Excel y LibreOffice en español. No lo cambié: LibreOffice lo abre bien, y en Excel en la web se arregla con «Dividir texto en columnas». Lo dejo como limitación.
+
+6. Totales del CSV (01/12): al sumar la duración de los tramos en la hoja de cálculo salía un minuto menos que el total del panel, porque cada tramo se cortaba a minutos y el panel suma los segundos. Ahora el CSV da la duración en horas, minutos y segundos, y la suma cuadra.
+
+Lo que me enseñaron: los dos del CSV no los vieron las pruebas automáticas; solo salieron al abrir el archivo en una hoja de cálculo.`);
 const filas = [
   ["25/11", "El PDF de la memoria salía con otra fuente en el código", "Usar una versión estable de LibreOffice"],
   ["26/11", "El Java 25 del PC no traía el compilador", "Instalar el JDK completo; compila para Java 21"],
