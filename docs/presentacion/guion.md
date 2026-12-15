@@ -83,12 +83,12 @@ Y arriba, lo que habla con el exterior: el bot, la web y MySQL.
 Así, si mañana quiero usar WhatsApp en vez de Telegram, solo cambio esa parte, y las reglas no se tocan.
 A la derecha está el recorrido de un mensaje: primero se guarda, y solo después se confirma a Telegram. Así no se pierde ningún fichaje.
 
-(Si preguntan por qué no una hexagonal completa: lo que puede cambiar es el canal, no la base de datos.)
+(Correcciones del ensayo: lo explicaste muy bien. No hace falta decir «hexagonal».)
 
 ## 8. Las reglas: ¿se acepta esta entrada? (0:50)
 
 Este es el árbitro: decide si se acepta cada fichaje.
-Uno: juzga con la hora en que se envió el mensaje, no con la de ahora. Si la app estuvo parada, el fichaje cuenta igual.
+Uno: juzga con la hora en que se envió el mensaje, no con la hora en que llega. Si la app estuvo parada, el fichaje cuenta igual.
 Dos: si ya hay una entrada abierta, rechaza la segunda.
 Tres: si una entrada lleva más de 16 horas abierta, deja fichar otra con aviso, para no bloquear al empleado.
 Cuatro: no devuelve un sí o un no. Devuelve un motivo, y así el bot sabe qué contestar.
@@ -100,8 +100,8 @@ Cuatro: no devuelve un sí o un no. Devuelve un motivo, y así el bot sabe qué 
 Lo más difícil fueron las horas.
 Un turno de 22:00 a 06:00 dura 8 horas. Pero la noche del cambio de hora de marzo dura 7, y la de octubre, 9.
 Uno: el turno cuenta entero en el día en que se entró.
-Dos: guardo el momento exacto en UTC y resto. Así el cambio de hora sale bien solo.
-Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada. Suma cero, y la hora la pone el administrador.
+Dos: guardo el momento exacto en UTC, y así el cambio de hora sale bien solo.
+Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada. Suma cero, y la hora de salida la corrige el administrador.
 
 (Si preguntan por qué Instant y no LocalDateTime: LocalDateTime no tiene zona y daría siempre 8 horas.)
 
@@ -109,23 +109,25 @@ Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada
 
 Este servicio guarda cada fichaje.
 Uno: es una transacción. Todo o nada, como una transferencia bancaria: el fichaje y la marca de mensaje atendido se guardan juntos, o no se guarda nada.
-Dos: Telegram a veces manda el mismo mensaje dos veces. Si ya está apuntado, se ignora.
-Tres: se apunta con persist, que falla si ya existe.
+Dos: Telegram puede reenviar el mismo mensaje por un fallo de red. Si ya está apuntado, se ignora.
+Tres: se guarda con persist, que falla si ya existe. Así nunca hay duplicado.
 Cuatro: mientras ficha, bloqueo al empleado, para que no se cruce con una corrección desde la web.
+
+(Correcciones del ensayo: es «transacción», no «transicional». Sin «yo qué sé».)
 
 (Si preguntan por qué bloquear al empleado y no el fichaje: el fichaje todavía no existe. Si preguntan por los dos @Transactional: el segundo se une a la transacción del primero, que es la propagación por defecto.)
 
 ## 11. Confirmar a Telegram solo lo guardado (0:50)
 
-Esta es la parte que habla con Telegram.
+Esta es la parte que habla con Telegram. Tenía dos maneras de conectarme: con una librería o directamente con su API. Elegí directamente.
 Telegram guarda cada mensaje hasta que le confirmo que lo tengo.
 Uno: primero lo guardo.
-Dos: si falla algo pasajero, como MySQL parado, no confirmo, y Telegram me lo vuelve a dar.
+Dos: si falla algo pasajero, como MySQL parado, no confirmo, y Telegram lo reenvía.
 Tres: solo cuando está guardado, confirmo.
 Cuatro: al final, respondo al empleado.
-Por esto no usé la librería más conocida: confirma antes de guardar, y si la app fallara justo entonces, se perdería el fichaje.
+No usé la librería más conocida porque confirma antes de guardar: si la app se cayera justo ahí, se perdería el fichaje.
 
-(Si preguntan qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y se descarta por repetido. El fichaje está; lo que se pierde es la confirmación al empleado.)
+(Si preguntan qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y, como ya está apuntado, se ignora. El fichaje está; lo que se pierde es la confirmación al empleado.)
 
 ## 12. Un fichaje no se puede reescribir (0:45)
 
@@ -134,20 +136,20 @@ Si el administrador lo corrige, se crea una fila nueva, con quién lo cambió, c
 Uno: no depende solo de mi código. El usuario de MySQL de la aplicación solo puede insertar fichajes, y no puede borrar nada. Es el principio de mínimo privilegio.
 Dos: la hora que vale se calcula al leer, aplicando las correcciones sobre el original.
 
-(Si preguntan quién crea las tablas: otro usuario, que solo usa Flyway.)
+(Si preguntan quién crea las tablas: otro usuario de MySQL, fichajeapp_migra, que solo lo usa Flyway para crear y actualizar las tablas al arrancar.)
 
 ## 13. Funcionando (1/3): vincular la cuenta (0:40)
 
 En vez de una demo en directo, os enseño el ensayo completo que hice el 2 de diciembre, con una cuenta real de Telegram.
-La administradora genera el código de Carmen. Se ve una sola vez y caduca en 24 horas.
+Para usar la app, el empleado primero vincula su cuenta con un código que le da su empresa desde el panel, y que caduca a las 24 horas. Aquí lo veis (señalar la captura).
 Carmen abre el enlace y su cuenta queda vinculada. El bot le explica qué datos se guardan.
 
 ## 14. Funcionando (2/3): fichar, consultar y exportar (0:40)
 
-Carmen pulsa Entrada, y el bot lo confirma.
-Con Hoy ve sus horas.
-Pulsa Salida, y le da el total del día.
-En la web, la administradora ve el tramo y exporta el CSV.
+Carmen pulsa Entrada y el bot se lo confirma.
+Con Hoy ve las horas que lleva.
+Cuando pulsa Salida, le da el total del día.
+Y la administradora ve ese tramo en el panel y lo exporta a CSV.
 
 ## 15. Funcionando (3/3): corregir y avisar (0:40)
 

@@ -303,7 +303,7 @@ Y arriba, lo que habla con el exterior: el bot, la web y MySQL.
 Así, si mañana quiero usar WhatsApp en vez de Telegram, solo cambio esa parte, y las reglas no se tocan.
 A la derecha está el recorrido de un mensaje: primero se guarda, y solo después se confirma a Telegram. Así no se pierde ningún fichaje.
 
-(Si preguntan por qué no una hexagonal completa: lo que puede cambiar es el canal, no la base de datos.)`);
+(Correcciones del ensayo: lo explicaste muy bien. No hace falta decir «hexagonal».)`);
 const bloque = (x, y, w, h, a, b, fill, color, sub) => {
   caja(s, x, y, w, h, fill, { borde: LINEA });
   texto(s, a, { x, y: y + 0.13, w, h: 0.42, fontSize: 20, bold: true, color, align: "center" });
@@ -333,7 +333,7 @@ texto(s, "Un mensaje no se pierde", { x: 9.1, y: 1.6, w: 3.7, h: 0.45, fontSize:
 
 s = nueva("CLARA", "El código", "Las reglas: ¿se acepta esta entrada?",
 `[0:50] Este es el árbitro: decide si se acepta cada fichaje.
-Uno: juzga con la hora en que se envió el mensaje, no con la de ahora. Si la app estuvo parada, el fichaje cuenta igual.
+Uno: juzga con la hora en que se envió el mensaje, no con la hora en que llega. Si la app estuvo parada, el fichaje cuenta igual.
 Dos: si ya hay una entrada abierta, rechaza la segunda.
 Tres: si una entrada lleva más de 16 horas abierta, deja fichar otra con aviso, para no bloquear al empleado.
 Cuatro: no devuelve un sí o un no. Devuelve un motivo, y así el bot sabe qué contestar.
@@ -366,8 +366,8 @@ s = nueva("CLARA", "El código", "Lo difícil son las horas",
 `[0:50] Lo más difícil fueron las horas.
 Un turno de 22:00 a 06:00 dura 8 horas. Pero la noche del cambio de hora de marzo dura 7, y la de octubre, 9.
 Uno: el turno cuenta entero en el día en que se entró.
-Dos: guardo el momento exacto en UTC y resto. Así el cambio de hora sale bien solo.
-Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada. Suma cero, y la hora la pone el administrador.
+Dos: guardo el momento exacto en UTC, y así el cambio de hora sale bien solo.
+Tres: si alguien lleva más de 16 horas sin fichar la salida, se da por olvidada. Suma cero, y la hora de salida la corrige el administrador.
 
 (Si preguntan por qué Instant y no LocalDateTime: LocalDateTime no tiene zona y daría siempre 8 horas.)`);
 s.addChart(pres.charts.BAR, [{ name: "Horas", labels: ["Noche normal", "28 al 29/03/2026", "24 al 25/10/2026"], values: [8, 7, 9] }], {
@@ -399,9 +399,11 @@ codigo(s, "Tramo.java (cerrado y sinSalida)", [
 s = nueva("CLARA", "El código", "Guardar: todo o nada, y una sola vez",
 `[0:50] Este servicio guarda cada fichaje.
 Uno: es una transacción. Todo o nada, como una transferencia bancaria: el fichaje y la marca de mensaje atendido se guardan juntos, o no se guarda nada.
-Dos: Telegram a veces manda el mismo mensaje dos veces. Si ya está apuntado, se ignora.
-Tres: se apunta con persist, que falla si ya existe.
+Dos: Telegram puede reenviar el mismo mensaje por un fallo de red. Si ya está apuntado, se ignora.
+Tres: se guarda con persist, que falla si ya existe. Así nunca hay duplicado.
 Cuatro: mientras ficha, bloqueo al empleado, para que no se cruce con una corrección desde la web.
+
+(Correcciones del ensayo: es «transacción», no «transicional». Sin «yo qué sé».)
 
 (Si preguntan por qué bloquear al empleado y no el fichaje: el fichaje todavía no existe. Si preguntan por los dos @Transactional: el segundo se une a la transacción del primero, que es la propagación por defecto.)`);
 codigo(s, "aplicacion/FicharServicio.java", [
@@ -427,15 +429,15 @@ porques(s, [["Todo o nada", "Fichaje y mensaje, en la misma transacción"], ["Me
 // ---------- Código: bucle ----------
 
 s = nueva("CLARA", "El código", "Confirmar a Telegram solo lo guardado",
-`[0:50] Esta es la parte que habla con Telegram.
+`[0:50] Esta es la parte que habla con Telegram. Tenía dos maneras de conectarme: con una librería o directamente con su API. Elegí directamente.
 Telegram guarda cada mensaje hasta que le confirmo que lo tengo.
 Uno: primero lo guardo.
-Dos: si falla algo pasajero, como MySQL parado, no confirmo, y Telegram me lo vuelve a dar.
+Dos: si falla algo pasajero, como MySQL parado, no confirmo, y Telegram lo reenvía.
 Tres: solo cuando está guardado, confirmo.
 Cuatro: al final, respondo al empleado.
-Por esto no usé la librería más conocida: confirma antes de guardar, y si la app fallara justo entonces, se perdería el fichaje.
+No usé la librería más conocida porque confirma antes de guardar: si la app se cayera justo ahí, se perdería el fichaje.
 
-(Si preguntan qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y se descarta por repetido. El fichaje está; lo que se pierde es la confirmación al empleado.)`);
+(Si preguntan qué pasa si se cae entre guardar y confirmar: Telegram lo reenvía y, como ya está apuntado, se ignora. El fichaje está; lo que se pierde es la confirmación al empleado.)`);
 codigo(s, "infraestructura/telegram/BucleSondeo.java (resumido)", [
   "boolean atender(Update actualizacion) {",
   "  try {",
@@ -464,7 +466,7 @@ Si el administrador lo corrige, se crea una fila nueva, con quién lo cambió, c
 Uno: no depende solo de mi código. El usuario de MySQL de la aplicación solo puede insertar fichajes, y no puede borrar nada. Es el principio de mínimo privilegio.
 Dos: la hora que vale se calcula al leer, aplicando las correcciones sobre el original.
 
-(Si preguntan quién crea las tablas: otro usuario, que solo usa Flyway.)`);
+(Si preguntan quién crea las tablas: otro usuario de MySQL, fichajeapp_migra, que solo lo usa Flyway para crear y actualizar las tablas al arrancar.)`);
 caja(s, 0.6, 1.65, 3.3, 2.0, CLARO);
 texto(s, "fichaje", { x: 0.85, y: 1.78, w: 2.8, h: 0.4, fontSize: 20, bold: true, color: AZUL });
 texto(s, "Salida · 18:40", { x: 0.85, y: 2.3, w: 2.8, h: 0.5, fontSize: 24, bold: true });
@@ -499,17 +501,17 @@ codigo(s, "FichajesVigentes.java (resumido)", [
 
 s = nueva("CLARA", "Demo", "Funcionando (1/3): vincular la cuenta",
 `[0:40] En vez de una demo en directo, os enseño el ensayo completo que hice el 2 de diciembre, con una cuenta real de Telegram.
-La administradora genera el código de Carmen. Se ve una sola vez y caduca en 24 horas.
+Para usar la app, el empleado primero vincula su cuenta con un código que le da su empresa desde el panel, y que caduca a las 24 horas. Aquí lo veis (señalar la captura).
 Carmen abre el enlace y su cuenta queda vinculada. El bot le explica qué datos se guardan.`);
 foto(s, img("panel_codigo.png"), "Página del código de vinculación en el panel", 0.6, 1.6, 6.4, 2.381);
 texto(s, "El código se muestra una sola vez y caduca a las 24\u00a0horas", { x: 0.6, y: 4.3, w: 6.4, h: 0.9, fontSize: 22, bold: true });
 foto(s, img("bot_vincular.png"), "Conversación: la cuenta queda vinculada como Carmen", 7.3, 1.6, 5.4, 3.777);
 
 s = nueva("CLARA", "Demo", "Funcionando (2/3): fichar, consultar y exportar",
-`[0:40] Carmen pulsa Entrada, y el bot lo confirma.
-Con Hoy ve sus horas.
-Pulsa Salida, y le da el total del día.
-En la web, la administradora ve el tramo y exporta el CSV.`);
+`[0:40] Carmen pulsa Entrada y el bot se lo confirma.
+Con Hoy ve las horas que lleva.
+Cuando pulsa Salida, le da el total del día.
+Y la administradora ve ese tramo en el panel y lo exporta a CSV.`);
 foto(s, img("bot_fichar.png"), "Conversación: entrada, hoy y salida", 0.6, 1.6, 4.9, 3.384);
 foto(s, img("panel_fichajes.png"), "El tramo de Carmen en el panel", 5.9, 1.6, 6.8, 2.3);
 caja(s, 0.6, 5.35, 12.1, 1.2, NOCHE);

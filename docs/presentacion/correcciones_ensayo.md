@@ -59,3 +59,53 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
   administrador al iniciar sesión, y todas las consultas del panel filtran por esa empresa.»
   Si preguntan más: los controladores la sacan de la sesión con `@AuthenticationPrincipal`, los servicios
   como `EmpleadosServicio` buscan con `findByIdAndEmpresaId`, y `AislamientoIT` lo comprueba.
+
+### IA (diapositiva 6)
+
+- Mantener «todo lo que generó la IA lo he revisado, probado y sé explicarlo».
+
+### Capas (diapositiva 7)
+
+- Lo explicaste muy bien. No hace falta decir «hexagonal».
+
+### El árbitro (diapositiva 8)
+
+- Uno: juzga con la hora en que se envió el mensaje, no con la hora en que llega.
+- Dos: si hay una entrada abierta, rechaza la segunda.
+- Tres: si una entrada lleva más de 16 horas abierta, deja fichar otra con aviso, para no bloquear al empleado.
+- Cuatro: no devuelve sí o no, sino un motivo, para que el bot sepa qué contestar.
+
+### Las horas (diapositiva 9)
+
+- «Un turno de 22:00 a 6:00 dura 8 horas, pero la noche del cambio de hora de marzo dura 7 y la de octubre 9.»
+- «Guardo el momento exacto en UTC, y así el cambio de hora sale bien solo.»
+- Más de 16 horas sin salida se da por olvidada: suma cero y la hora de salida la corrige el administrador.
+
+### La transacción (diapositiva 10)
+
+- Es «transacción», no «transicional». Usar la analogía de la transferencia bancaria.
+- Sin «yo qué sé»: «Telegram puede reenviar el mismo mensaje por un fallo de red. Si ya está apuntado, se ignora.»
+- «Se guarda con persist, que falla si ya existe. Así nunca hay duplicado.»
+- Bloqueo al empleado mientras ficha, para no cruzarse con una corrección desde la web.
+
+### Confirmar a Telegram (diapositiva 11)
+
+- Empezar con: «Tenía dos maneras de conectarme: con una librería o directamente con su API. Elegí directamente.»
+- En este orden: primero guardo; si falla algo pasajero (MySQL parado), no confirmo y Telegram lo reenvía;
+  solo cuando está guardado, confirmo; al final respondo al empleado.
+- «No usé la librería más conocida porque confirma antes de guardar: si la app se cayera justo ahí, se perdería el fichaje.»
+- Si se cae entre guardar y confirmar, Telegram lo reenvía y, como ya está apuntado, se ignora.
+
+### No se reescribe (diapositiva 12)
+
+- «Se crea una fila nueva, con quién lo cambió, cuándo y por qué.»
+- El usuario de MySQL de la aplicación (`fichajeapp`) solo puede insertar fichajes y no puede borrar: mínimo privilegio.
+- El otro usuario se llama **`fichajeapp_migra`** (no «Playboy»): solo lo usa Flyway para crear y actualizar las tablas al arrancar.
+- Sin «por si tenéis curiosidad».
+
+### Funcionando (diapositivas 13 y 14)
+
+- «Para usar la app, el empleado primero vincula su cuenta con un código que le da su empresa desde el
+  panel, y que caduca a las 24 horas.» Señalar la captura. (El código lo genera la administradora en el panel.)
+- «Carmen pulsa Entrada y el bot se lo confirma. Con Hoy ve las horas que lleva. Cuando pulsa Salida, le da
+  el total del día. Y la administradora ve ese tramo en el panel y lo exporta a CSV.»
