@@ -157,12 +157,15 @@ La administradora corrige una salida y tiene que escribir el motivo, que es obli
 El original se queda, la corrección va debajo, y a Carmen le llega un aviso por Telegram.
 (Señalar la captura sin repetirlo.)
 
-## 16. 210 pruebas automáticas, todas en verde (0:40)
+## 16. 210 pruebas automáticas, todas en verde (0:50)
 
 Tengo 210 pruebas automáticas, y todas pasan.
 82 son unitarias: prueban las reglas solas, sin base de datos.
 128 son de integración: arrancan la aplicación con un MySQL de verdad.
-Además, probé a mano con Telegram, y ahí encontré fallos que las automáticas no veían, como los del CSV.
+Además, lo probé a mano con Telegram, con dos cuentas que creé, y ahí encontré fallos que las automáticas no veían, como el del CSV.
+Al sumar en la hoja de cálculo la duración de los tramos, salía un minuto menos que el total del panel, porque cada tramo se cortaba a minutos. Lo arreglé poniendo la duración en horas, minutos y segundos, y ahora cuadra.
+
+(Si preguntan por más: en Excel en la web el CSV salía todo en una columna, porque siempre separa por comas. Lo dejé así porque LibreOffice en español lo abre bien, y en Excel en la web se arregla con «Dividir texto en columnas». Correcciones del ensayo: es «CSV», no «CSW».)
 
 (Captura del aislamiento: diapositiva 22. Seguridad y RGPD: 23. Errores encontrados: 24.)
 

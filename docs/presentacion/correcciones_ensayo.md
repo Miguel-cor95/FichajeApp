@@ -116,3 +116,15 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
   queda, la corrección va debajo, y a Carmen le llega un aviso por Telegram.» Después señalar la captura sin
   repetirlo. (Comprobado en el código: `ValidadorCorreccion` rechaza la corrección sin motivo y `CorreccionServicio` envía el aviso al
   confirmar la transacción.)
+
+### Pruebas (diapositiva 16)
+
+- Tu frase está bien: «Tengo 210 pruebas automáticas y todas pasan. 82 son unitarias: prueban las reglas
+  solas, sin base de datos. Y 128 son de integración: arrancan la aplicación con un MySQL. Además, lo probé a
+  mano con Telegram, con dos cuentas que creé, y ahí encontré fallos que las automáticas no veían, como el del CSV.»
+- Es «CSV», no «CSW».
+- El fallo del CSV, para decirlo (01/12): «Al sumar en la hoja de cálculo la duración de los tramos, salía un
+  minuto menos que el total del panel, porque cada tramo se cortaba a minutos. Lo arreglé poniendo la duración
+  en horas, minutos y segundos, y ahora cuadra.»
+- Si preguntan por más: en Excel en la web el CSV salía todo en una columna (siempre separa por comas). Se dejó
+  así porque LibreOffice en español lo abre bien; en Excel en la web se arregla con «Dividir texto en columnas».
