@@ -28,11 +28,11 @@ Muchas pequeñas empresas lo llevan en papel o en una hoja de cálculo. Eso se o
 
 (Si preguntan por el teletrabajo: la ley de trabajo a distancia de 2021 también obliga a registrarlo.)
 
-## 4. Cómo lo hice: primero especificar (2:05)
+## 4. Cómo lo hice: primero especificar (2:10)
 
-Para hacerlo seguí Spec-Driven Development, o desarrollo guiado por especificaciones.
+Para hacerlo seguí el desarrollo guiado por especificaciones.
 Consiste en escribir primero qué debe hacer el software y por qué, y después implementarlo.
-Es lo contrario del vibe coding, donde se le van pidiendo cosas a la IA sobre la marcha, sin un plan.
+Es lo contrario de la programación por intuición, donde se le van pidiendo cosas a la IA sin seguir ningún plan. Abajo tenéis otras formas de trabajar, como el asistente de código o el desarrollo guiado por pruebas.
 Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrollar con la IA así, y me gustó.
 Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Es así para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables.
 Después escribí qué tenía que hacer la aplicación y por qué: la especificación.

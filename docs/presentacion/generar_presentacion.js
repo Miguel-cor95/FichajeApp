@@ -196,9 +196,9 @@ texto(s, "Estatuto de los Trabajadores, art. 34.9", { x: 1.0, y: 5.85, w: 4.8, h
 // ---------- 5. Método ----------
 
 s = nueva("CLARA", "Introducción", "Cómo lo hice: primero especificar",
-`[2:05] Para hacerlo seguí Spec-Driven Development, o desarrollo guiado por especificaciones.
+`[2:10] Para hacerlo seguí el desarrollo guiado por especificaciones.
 Consiste en escribir primero qué debe hacer el software y por qué, y después implementarlo.
-Es lo contrario del vibe coding, donde se le van pidiendo cosas a la IA sobre la marcha, sin un plan.
+Es lo contrario de la programación por intuición, donde se le van pidiendo cosas a la IA sin seguir ningún plan. Abajo tenéis otras formas de trabajar, como el asistente de código o el desarrollo guiado por pruebas.
 Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrollar con la IA así, y me gustó.
 Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Es así para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables.
 Después escribí qué tenía que hacer la aplicación y por qué: la especificación.
@@ -218,19 +218,18 @@ Por eso, si una entrada lleva más de 16 horas abierta, la app la marca como pen
   texto(s, b, { x: x + 0.2, y: 2.12, w: 2.4, h: 0.8, fontSize: 16, color: i === 1 ? BLANCO : GRIS });
   if (i < 3) linea(s, x + 2.79, 2.28, x + 3.07, 2.28);
 });
-const x0 = 3.2, dia = 0.73; // del 21/11 al 03/12 son 13 días
-const etiquetas = ["21/11", "22", "23", "24", "25", "26", "27", "28", "29", "30", "01/12", "02", "03"];
-etiquetas.forEach((d, i) => texto(s, d, { x: x0 + i * dia, y: 3.4, w: dia, h: 0.3, fontSize: 14, color: GRIS, align: "center" }));
-[["Análisis", 0, 0], ["Diseño", 1, 4], ["Implementación", 3, 10], ["Pruebas", 5, 11], ["Documentación", 0, 12], ["Evaluación", 11, 12]].forEach(([f, a, b], i) => {
-  const y = 3.78 + i * 0.44;
-  texto(s, f, { x: 0.6, y, w: 2.5, h: 0.36, fontSize: 16, bold: true, valign: "middle" });
-  s.addShape(S.roundRect, { x: x0 + a * dia + 0.04, y: y + 0.03, w: (b - a + 1) * dia - 0.08, h: 0.3, rectRadius: 0.08,
-    fill: { color: [GRIS, AZUL, NAVY, VERDE, CIELO, GRIS][i] }, line: { color: BLANCO, width: 0 }, objectName: `Fase ${f}` });
-});
-[[5, "26/11 punto de control"], [10, "01/12 código congelado"]].forEach(([d, t]) => {
-  const x = x0 + (d + 1) * dia;
-  linea(s, x, 3.72, x, 6.5, { color: AMBAR, flecha: false, dash: "dash" });
-  texto(s, t, { x: x - 2.7, y: 6.53, w: 2.75, h: 0.3, fontSize: 14, bold: true, color: NAVY, align: "right" });
+texto(s, "Formas de desarrollar software con IA", { x: 0.6, y: 3.35, w: 12.1, h: 0.45, fontSize: 22, bold: true });
+[
+  ["Programación por intuición", "vibe coding", "Se le piden cosas a la IA sobre la marcha, sin plan"],
+  ["Asistente de código", "en pareja con la IA", "Tú escribes y la IA sugiere línea a línea"],
+  ["Desarrollo guiado por pruebas", "TDD", "Primero la prueba, después el código"],
+  ["Desarrollo guiado por especificaciones", "SDD · el que he seguido", "Primero qué debe hacer y por qué; después el código"],
+].forEach(([a, b, c], i) => {
+  const x = 0.6 + i * 3.1, mio = i === 3;
+  caja(s, x, 3.9, 2.75, 2.85, mio ? NAVY : CLARO);
+  texto(s, a, { x: x + 0.2, y: 4.02, w: 2.4, h: 0.9, fontSize: 19, bold: true, color: mio ? BLANCO : NAVY, valign: "middle" });
+  texto(s, b, { x: x + 0.2, y: 4.95, w: 2.4, h: 0.4, fontSize: 14, italic: true, color: mio ? CIELO : AZUL });
+  texto(s, c, { x: x + 0.2, y: 5.4, w: 2.4, h: 1.2, fontSize: 16, color: mio ? BLANCO : GRIS });
 });
 
 // ---------- 3. Qué es ----------

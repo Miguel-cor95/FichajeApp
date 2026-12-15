@@ -147,6 +147,16 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
 - Nube: «webhook» (no «Webhub») y HTTPS, datos en la UE y cifrados, y «copias de seguridad» (no «de antaños»)
   durante cuatro años.
 
+### Formas de desarrollar con IA (diapositiva 4, añadido tras la pasada final)
+
+- Decirlo en español: «desarrollo guiado por especificaciones».
+- Frase: «Para hacerlo seguí el desarrollo guiado por especificaciones. Consiste en escribir primero qué debe
+  hacer el software y por qué, y después implementarlo. Es lo contrario de la programación por intuición, donde
+  se le van pidiendo cosas a la IA sin seguir ningún plan.»
+- En pantalla, en lugar del cronograma, cuatro formas de desarrollar con IA: programación por intuición (vibe
+  coding), asistente de código (programación en pareja con la IA), desarrollo guiado por pruebas (TDD) y
+  desarrollo guiado por especificaciones (SDD), la que he seguido. En la nota solo se nombran: no alargar.
+
 ## Pasada final (15/12)
 
 Todas las correcciones de arriba están ya en las notas de su diapositiva como frase final para leer; las notas
