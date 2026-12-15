@@ -30,8 +30,12 @@ de su diapositiva (entre paréntesis, tras «Correcciones del ensayo»), para ve
 - Decir «con la IA», no «con AIA».
 - En la regla de ejemplo, no decir «porque lo indica la ley», sino «para cumplir la ley, que obliga a
   conservar los registros cuatro años y que sean fiables».
-- El plan técnico, breve, para leer: «Después hice el plan técnico, que es el cómo. Ahí elegí la tecnología
-  y razoné 22 decisiones antes de programar. Usé Java 21 con Spring Boot, MySQL como base de datos, Flyway
-  para crear las tablas, y un panel web con Thymeleaf y Spring Security para el login. Y para Telegram,
-  llamé a su API directamente, sin librería, para asegurarme de que el fichaje se guarda antes de
-  confirmarlo.» (El plan tiene 26 decisiones: 22 aprobadas el 24/11 y 4 que salieron al programar.)
+- El plan técnico, para decirlo tal cual: «Después hice el plan técnico, que es el cómo. Ahí elegí la
+  tecnología y razoné 22 decisiones antes de programar. Usé Java 21 con Spring Boot, que ya trabajamos el
+  curso pasado, así que conozco la tecnología. MySQL como base de datos, Flyway para crear las tablas, y un
+  panel web con Thymeleaf y Spring Security para el login. Y para Telegram, llamé a su API directamente, sin
+  librería, para que el fichaje se guarde antes de confirmarlo.» (El plan tiene 26 decisiones: 22 aprobadas
+  el 24/11 y 4 que salieron al programar.)
+- «El plan técnico, que es el cómo»: en tono afirmativo, no como pregunta.
+- Thymeleaf se pronuncia «taim-lif», no «TimeLeaf».
+- Acabar siempre la frase de Telegram: «para que el fichaje se guarde antes de confirmarlo».

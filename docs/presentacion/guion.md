@@ -41,14 +41,14 @@ Lo elegí porque el profesor de Android del curso pasado nos enseñó a desarrol
 Empecé por la constitución: los principios que no cambian. Por ejemplo: «un fichaje nunca se borra ni se sobrescribe; una corrección crea un registro nuevo». Es así para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables.
 Después escribí qué tenía que hacer la aplicación y por qué: la especificación.
 Después hice el plan técnico, que es el cómo. Ahí elegí la tecnología y razoné 22 decisiones antes de programar.
-Usé Java 21 con Spring Boot, MySQL como base de datos, Flyway para crear las tablas, y un panel web con Thymeleaf y Spring Security para el login.
-Y para Telegram, llamé a su API directamente, sin librería, para asegurarme de que el fichaje se guarda antes de confirmarlo.
+Usé Java 21 con Spring Boot, que ya trabajamos el curso pasado, así que conozco la tecnología. MySQL como base de datos, Flyway para crear las tablas, y un panel web con Thymeleaf y Spring Security para el login.
+Y para Telegram, llamé a su API directamente, sin librería, para que el fichaje se guarde antes de confirmarlo.
 Luego lo dividí en 39 tareas, cada una con su prueba.
 Y solo entonces programé.
 Me sirvió para resolver las dudas antes de escribir código, por ejemplo qué pasa si alguien olvida fichar la salida.
 Pensaba que me iba a retrasar, y fue al revés: el 1 de diciembre ya tenía el código terminado.
 
-(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA». En la regla de ejemplo, no «porque lo indica la ley», sino «para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables».)
+(Correcciones del ensayo: primero decir qué es SDD y después por qué lo elegí. Al hablar de la constitución, dar siempre la regla de ejemplo. Decir «con la IA», no «con AIA». «El plan técnico, que es el cómo», en tono afirmativo, no como pregunta. Thymeleaf se pronuncia «taim-lif». Acabar siempre la frase de Telegram: «para que el fichaje se guarde antes de confirmarlo». En la regla de ejemplo, no «porque lo indica la ley», sino «para cumplir la ley, que obliga a conservar los registros cuatro años y que sean fiables».)
 
 (Si preguntan por el número de decisiones: 22 en el plan aprobado el 24/11, y cuatro más (D-23 a D-26) que salieron al programar, el 29 y el 30/11.)
 
