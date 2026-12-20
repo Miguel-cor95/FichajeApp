@@ -79,14 +79,15 @@ function cell(text, width, { header = false, shade, keep = false } = {}) {
 }
 
 // keep: mantiene la tabla entera en la misma página que su pie.
-function table(headers, rows, widths, { keep = false } = {}) {
+// keepLast: solo la última fila va con el pie, para que el pie no quede solo en otra página.
+function table(headers, rows, widths, { keep = false, keepLast = false } = {}) {
   return new Table({
     width: { size: CONTENT_W, type: WidthType.DXA },
     columnWidths: widths,
     rows: [
       new TableRow({ tableHeader: true, children: headers.map((h, i) => cell(h, widths[i], { header: true, keep })) }),
       ...rows.map((r, ri) =>
-        new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined, keep })) })
+        new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, widths[i], { shade: ri % 2 ? "F2F2F2" : undefined, keep: keep || (keepLast && ri === rows.length - 1) })) })
       ),
     ],
   });
@@ -332,7 +333,7 @@ const contenido = [
 
   // 4
   h1("4. Desarrollo del proyecto"),
-  p("En este apartado enseño las partes más importantes del código y explico cómo funcionan. El código completo lo entrego aparte, como explico en el anexo A."),
+  p("En este apartado enseño las partes más importantes del código y explico cómo funcionan. El código completo lo entrego aparte, en un archivo ZIP, como explico en el anexo A."),
   p("La aplicación tiene dos interfaces, una para cada tipo de usuario: el bot de Telegram, con el que el empleado ficha y consulta sus horas, y el panel web, con el que el administrador gestiona a los empleados y consulta, corrige y exporta los registros. El diseño completo, con el texto exacto de cada respuesta del bot y todas las pantallas, está en los apartados 7 y 8 del plan técnico (carpeta specs/)."),
   h2("4.1. Arquitectura"),
   p("FichajeApp es una sola aplicación Spring Boot que contiene tanto el bot como el panel web. Lo hice así por simplicidad: un único proyecto que construyo, pruebo y ejecuto en mi PC. Dentro, he organizado el código en tres capas, cada una en su paquete:"),
@@ -528,7 +529,7 @@ public ResultadoFichar fichar(String canal, String idExterno, TipoFichaje tipo,
     ["Servicios con MySQL (integración)", "FicharServicioIT, ConsultaHorasServicioIT, VinculacionServicioIT, CorreccionServicioIT, AvisosTramosTareaIT", "Fichar, consultar las horas, vincular la cuenta, corregir y avisar de los tramos pendientes, con los datos de verdad en MySQL.", "45"],
     ["Bot con MySQL (integración)", "BotTelegramIT", "Una prueba por cada respuesta del bot, con el texto exacto que recibiría el empleado.", "24"],
     ["Panel web (integración)", "InicioSesionIT, EmpleadosControladorIT, FichajesControladorIT, CorreccionesControladorIT, ExportacionControladorIT, RegistroAccionesIT, AislamientoIT", "Cada pantalla del panel: inicio de sesión y bloqueo, empleados y código, listado, correcciones, CSV, registro de acciones y aislamiento entre empresas.", "38"],
-  ], [1800, 2600, CONTENT_W - 1800 - 2600 - 1050, 1050]),
+  ], [1700, 3200, CONTENT_W - 1700 - 3200 - 950, 950], { keepLast: true }),
   tcap("Pruebas automáticas a 02/12/2026."),
   p("El 26/11 tenía en la planificación un punto de control: si los fichajes no se guardaban ya en la base de datos con sus pruebas, recortaba el panel. Lo alcancé ese mismo día, así que mantengo el alcance previsto."),
   h2("5.2. Casos de prueba"),
@@ -560,7 +561,7 @@ public ResultadoFichar fichar(String canal, String idExterno, TipoFichaje tipo,
     ["CP-24", "HU-07", "Corregir: añadir una salida, cambiar una hora y anular una entrada, con su historial.", "CorreccionServicioIT, CorreccionesControladorIT; panel (01/12)", "Supera"],
     ["CP-25", "HU-08", "El empleado recibe el aviso de cada corrección y ve sus últimos 30 días con /historial.", "CorreccionServicioIT, CanalTelegramTest, BotTelegramIT; bot (01/12)", "Supera"],
     ["CP-26", "HU-09", "Un tramo olvidado pasa a pendiente a las 16 horas, el bot no deja cerrarlo y avisa una sola vez.", "CalculadoraJornadasTest, AvisosTramosTareaIT; bot (01/12)", "Supera"],
-  ], [880, 880, 3450, 2560, CONTENT_W - 880 - 880 - 3450 - 2560]),
+  ], [820, 820, 3100, 3180, CONTENT_W - 820 - 820 - 3100 - 3180]),
   tcap("Casos de prueba: uno por regla de negocio y por historia de usuario."),
   h2("5.3. Pruebas funcionales y evidencias"),
   p("Las pruebas automáticas no usan Telegram de verdad, así que el 26/11 probé el bot en mi PC con dos cuentas: una vinculada como Ana y otra como Luis, de la empresa de demostración Talleres Norte. Seguí una lista de nueve pruebas: escribir sin estar vinculado, un código falso, vincular las dos cuentas (una con un código ya usado), fichar y consultar las horas, fichar dos veces la entrada, fichar con la aplicación parada, añadir el bot a un grupo y arrancar con un token incorrecto. Pasaron las nueve, y lo comprobé también en la base de datos."),
@@ -646,29 +647,30 @@ public ResultadoFichar fichar(String canal, String idExterno, TipoFichaje tipo,
   ...[
     "Agencia Estatal Boletín Oficial del Estado. (2015). Real Decreto Legislativo 2/2015, de 23 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto de los Trabajadores (art. 34.9). https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 [Consulta: 20/11/2026]",
     "Agencia Estatal Boletín Oficial del Estado. (2021). Ley 10/2021, de 9 de julio, de trabajo a distancia (art. 14). https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472 [Consulta: 20/11/2026]",
-    "Control Laboral. (2026). Control horario digital para cumplir la ley de 2026. https://controllaboral.es/ [Consulta: 03/12/2026]",
-    "Sesame HR. (s. f.). Precio y planes. https://www.sesamehr.es/precios/ [Consulta: 03/12/2026]",
-    "Sesame HR. (2026, 4 de agosto). Ficha a tu manera, ficha con Sesame. https://www.sesamehr.es/blog/control-horario/ficha-sesame-hr/ [Consulta: 03/12/2026]",
-    "Internal Comunicación Interna. (2024). ECIC 2024: Encuesta de Comunicaciones Internas (pp. 7 y 39). https://internal.cl/wp-content/uploads/2025/03/Encuesta-Comunicaciones-Internas-2024.pdf [Consulta: 03/12/2026]",
-    "Servimedia. (2024, 13 de octubre). El 79% de las empresas usan plataformas como Teams, según un estudio de IDC, Telefónica y Microsoft. https://www.servimedia.es/noticias/79-empresas-usan-plataformas-como-teams-estudio-idc-telefonica-microsoft/1410278158 [Consulta: 03/12/2026]",
-    "IAB Spain. (2026). Estudio de Redes Sociales 2026. https://iabspain.es/iab-spain-presenta-estudio-rrss-2026/ [Consulta: 20/11/2026]",
-    "MuyPymes. (2026, 24 de septiembre). ¿Cómo de importante es el teletrabajo en España? [Datos de la VI Radiografía del Teletrabajo de InfoJobs]. https://www.muypymes.com/2026/09/24/importante-teletrabajo-espana [Consulta: 20/11/2026]",
-    "Spring. (s. f.). Spring Boot documentation. https://docs.spring.io/spring-boot/ [Consulta: 20/11/2026]",
     "Apache Software Foundation. (s. f.). Maven Central Repository. https://repo.maven.apache.org/maven2/ [Consulta: 20/11/2026]",
-    "Telegram. (s. f.). Telegram Bot API. https://core.telegram.org/bots/api [Consulta: 20/11/2026]",
+    "Campus Digitech. (s. f.). Plantilla de memoria del proyecto y memoria de ejemplo [Documentación interna].",
+    "Control Laboral. (2026). Control horario digital para cumplir la ley de 2026. https://controllaboral.es/ [Consulta: 03/12/2026]",
+    "IAB Spain. (2026). Estudio de Redes Sociales 2026. https://iabspain.es/iab-spain-presenta-estudio-rrss-2026/ [Consulta: 20/11/2026]",
+    "Internal Comunicación Interna. (2024). ECIC 2024: Encuesta de Comunicaciones Internas (pp. 7 y 39). https://internal.cl/wp-content/uploads/2025/03/Encuesta-Comunicaciones-Internas-2024.pdf [Consulta: 03/12/2026]",
     "Lagus, R. (s. f.). TelegramBots [Repositorio de código]. GitHub. https://github.com/rubenlagus/TelegramBots [Consulta: 20/11/2026]",
     "Meta. (s. f.). Pricing on the WhatsApp Business Platform. Meta for Developers. https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing [Consulta: 20/11/2026]",
     "Meta. (s. f.). Upcoming pricing updates for Meta Business Agent, service and utility messages. Meta for Developers. https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages [Consulta: 20/11/2026]",
     "Microsoft. (s. f.). Azure AI Bot Service. https://azure.microsoft.com/en-us/products/ai-services/ai-bot-service [Consulta: 20/11/2026]",
-    "Microsoft. (s. f.). Upload your custom app. Microsoft Learn. https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload [Consulta: 20/11/2026]",
     "Microsoft. (s. f.). Join the Microsoft 365 Developer Program with a Visual Studio Professional or Enterprise subscription. Microsoft Learn. https://learn.microsoft.com/office/developer-program/join-with-visual-studio [Consulta: 20/11/2026]",
+    "Microsoft. (s. f.). Upload your custom app. Microsoft Learn. https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload [Consulta: 20/11/2026]",
+    "MuyPymes. (2026, 24 de septiembre). ¿Cómo de importante es el teletrabajo en España? [Datos de la VI Radiografía del Teletrabajo de InfoJobs]. https://www.muypymes.com/2026/09/24/importante-teletrabajo-espana [Consulta: 20/11/2026]",
+    "Servimedia. (2024, 13 de octubre). El 79% de las empresas usan plataformas como Teams, según un estudio de IDC, Telefónica y Microsoft. https://www.servimedia.es/noticias/79-empresas-usan-plataformas-como-teams-estudio-idc-telefonica-microsoft/1410278158 [Consulta: 03/12/2026]",
+    "Sesame HR. (s. f.). Precio y planes. https://www.sesamehr.es/precios/ [Consulta: 03/12/2026]",
+    "Sesame HR. (2026, 4 de agosto). Ficha a tu manera, ficha con Sesame. https://www.sesamehr.es/blog/control-horario/ficha-sesame-hr/ [Consulta: 03/12/2026]",
     "Slack. (s. f.). Usage limits for free workspaces. Slack Help Center. https://slack.com/help/articles/115002422943 [Consulta: 20/11/2026]",
-    "Campus Digitech. (s. f.). Plantilla de memoria del proyecto y memoria de ejemplo [Documentación interna].",
+    "Spring. (s. f.). Spring Boot documentation. https://docs.spring.io/spring-boot/ [Consulta: 20/11/2026]",
+    "Telegram. (s. f.). Telegram Bot API. https://core.telegram.org/bots/api [Consulta: 20/11/2026]",
   ].map((ref) => new Paragraph({ children: [new TextRun({ text: ref, color: "808080" })], spacing: { after: 160, line: 300 }, indent: { left: 567, hanging: 567 } })),
 
   // Anexos
   titulo("Anexo A. Código fuente", { salto: true }),
-  p("El código completo está en el repositorio público de GitHub, https://github.com/Miguel-cor95/FichajeApp, con todo su historial, y también lo entrego en un archivo ZIP. El archivo .env, con las contraseñas y el token del bot, no se incluye. Estas son las partes principales (los paquetes están en src/main/java/es/fichajeapp):", { alignment: AlignmentType.LEFT }),
+  p("Entrego el código completo en el archivo FichajeApp_codigo.zip. Al descomprimirlo sale la carpeta FichajeApp, con el proyecto, sus pruebas, la preparación de MySQL, la especificación y esta memoria. El archivo .env, con las contraseñas y el token del bot, no va dentro. El mismo código está también, con todo su historial, en el repositorio público de GitHub: https://github.com/Miguel-cor95/FichajeApp.", { alignment: AlignmentType.LEFT }),
+  p("Estas son las partes principales (los paquetes están en src/main/java/es/fichajeapp):", { alignment: AlignmentType.LEFT }),
   table(["Dónde", "Qué contiene"], [
     ["dominio", "Las reglas, sin base de datos ni Telegram: CalculadoraJornadas, ReglasFichaje, ValidadorCorreccion y ReglasCodigo."],
     ["aplicacion", "Los casos de uso: FicharServicio, ConsultaHorasServicio, VinculacionServicio, EmpleadosServicio, CorreccionServicio, ExportacionServicio y AvisosTramosTarea."],
@@ -679,18 +681,19 @@ public ResultadoFichar fichar(String canal, String idExterno, TipoFichaje tipo,
   ], [2400, CONTENT_W - 2400]),
   tcap("Partes principales del código."),
   p("Para ejecutarlo hacen falta un JDK 21 o superior, Maven y MySQL 8:"),
+  numbered("Descomprimir FichajeApp_codigo.zip y abrir una terminal en la carpeta FichajeApp.", "pasos-anexo"),
   numbered("Copiar .env.ejemplo como .env y poner las contraseñas, el token y el nombre del bot.", "pasos-anexo"),
   numbered("Crear las bases de datos y los usuarios con db/crear-usuarios.sql, como explica su cabecera.", "pasos-anexo"),
   numbered("Arrancar con los datos de demostración y el bot:", "pasos-anexo"),
   ...code("mvn spring-boot:run -Dspring-boot.run.profiles=demo"),
   numbered("Entrar en http://localhost:8080. El usuario de demostración está en el archivo V1000__datos_demo.sql.", "pasos-anexo"),
-  p("Las pruebas se lanzan con mvn verify y usan la base de datos fichajeapp_test.", { spacing: { before: 120, after: 120, line: 300 } }),
+  p("Las 82 pruebas unitarias se pueden pasar sin MySQL con mvn test. Todas, también las de integración, se lanzan con mvn verify y usan la base de datos fichajeapp_test.", { spacing: { before: 120, after: 120, line: 300 } }),
 ];
 
 // ---------- Documento ----------
 
 const doc = new Document({
-  creator: "FichajeApp",
+  creator: "Miguel Cortés Dos Santos",
   title: "Memoria del proyecto FichajeApp",
   styles: {
     default: { document: { run: { font: FONT, size: 22 } } },
