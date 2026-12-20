@@ -181,10 +181,6 @@ y solo entonces se programó.
 | [Tareas](specs/001-fichaje-mvp/tareas.md) | Los pasos de la implementación. |
 | [Memoria (PDF)](docs/memoria/Memoria_FichajeApp.pdf) | La memoria completa del proyecto. |
 
-## Autor y uso de IA
+## Autor
 
 Miguel Cortés Dos Santos.
-
-He usado Claude Code (Anthropic) como apoyo durante todo el proyecto: para debatir la arquitectura
-y las alternativas, y para hacer gran parte del código, de las pruebas y de la documentación. La
-idea, los requisitos y las decisiones son míos.
